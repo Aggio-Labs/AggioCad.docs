@@ -4,18 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Docs Conventions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="../../docs.css">
 </head>
 <body>
     <div id="header">
-        <p>DynALisp <span>Docs</span></p>
+        <a id="home" href="../index.html" title="Home"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><g fill="#E07A1F"><path d="M-47.03,9.6 A30.95,30.95 0 0 1 -38.856,-4.914 L-37.692,-6.078 A52,52 0 0 1 -6.078,-37.692 L-4.914,-38.856 A30.95,30.95 0 0 1 9.6,-47.03 A48,48 0 0 0 -47.03,9.6 Z"/><path d="M-5.268,28.673 L8.07,15.336 L-3.187,23.514 A17.15,17.15 0 0 1 -30.222,7.056 A16.55,16.55 0 0 0 -5.268,28.673 Z"/></g><g fill="#1E9592"><path d="M47.03,-9.6 A30.95,30.95 0 0 1 38.856,4.914 L37.692,6.078 A52,52 0 0 1 6.078,37.692 L4.914,38.856 A30.95,30.95 0 0 1 -9.6,47.03 A48,48 0 0 0 47.03,-9.6 Z"/><path d="M5.268,-28.673 L-8.07,-15.336 L3.187,-23.514 A17.15,17.15 0 0 1 30.222,-7.056 A16.55,16.55 0 0 0 5.268,-28.673 Z"/></g><g fill="currentColor"><path d="M-2.652,-36.593 L-36.593,-2.652 A27.75,27.75 0 0 0 2.652,36.593 L36.593,2.652 A27.75,27.75 0 0 0 -2.652,-36.593 Z M-3.005,30.936 A19.75,19.75 0 0 1 -30.936,3.005 L3.005,-30.936 A19.75,19.75 0 0 1 30.936,-3.005 L-3.005,30.936 Z" fill-rule="evenodd"/></g></svg>DynALisp <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
         <nav class="set" aria-label="Docs"><a href="../../index.html">User Guide</a><span class="on">Developers</span></nav>
     </div>
     <div id="content" class="md">
+<p class="crumbs"><a href="../index.html">Developers</a><span>/</span><a href="../conventions.html">Conventions</a></p>
 <h1 id="docs">Docs</h1>
-<p class="devnav"><strong>Developer docs</strong> &ndash; <a href="../conventions.html">Conventions</a> &middot; <a href="../Dynalisp/index.htm">Dynalisp Module – Developer docs</a> &middot; <a href="../LeeMac/index.htm">Making A Module</a> &middot; <a href="../../index.html">User Guide</a></p>
-
 <p>The Docs conventions of DynALisp, part of the <a href="../conventions.html">DynALisp Conventions</a>: read before changing a docs page, the docs website or their translation. When a new convention of this topic is agreed, add it here, with the reason for it.</p>
 <ul>
 <li>The docs are <strong>two sets</strong>, a page of each for every tool, with the same name:</li>
@@ -31,6 +34,7 @@
 <li>The <strong>Developer docs</strong> (<code>DevDocs</code>) are for whoever reads or changes the code: the source files and the data (files, dictionaries, <code>Dynalisp*</code> settings), when each part loads, each command and reactor step by step through its functions, the functions another App can call, what <code>Dyl-Diagnostics</code> checks, and the technical limits. They start with a link to their User Guide page. Layer Phase (<code>Docs\Layer\Dyl-LayerPhase.htm</code>, <code>DevDocs\Layer\Dyl-LayerPhase.htm</code>) is the model of both.</li>
 <li>A new tool gets both pages in the same change. A detail moves to the set it belongs to: how to use it in the guide, how it is made in the dev docs, never the same text in both.</li>
 <li>The developer home of the website is <code>README.md</code>, and its conventions <code>CONVENTIONS.md</code> and the files of <code>Conventions</code>, all rendered by <code>BuildSite.py</code> (<code>dev/conventions.html</code>, <code>dev/conventions/&lt;Topic&gt;.html</code>): a link of theirs to a file that is not on the website keeps its text only, and is reported.</li>
+<li><strong>Every page of the website has the same frame</strong>, made by <code>BuildSite.py</code>, never written in a page: the header (the logo, a link to the home of its set, and the two switches), the <strong>navigation column</strong> of its module (every page of the module index by group, the windows of a program under it, the page shown picked; the other modules, the conventions in the Developer docs and the <em>Licence</em> under it), the <strong>path</strong> above its title (module / group / program of a window) and the same footer linking the Licence (the credits of a page of Lee Mac kept as they are). The link back to the index at the end of a page is dropped on the website. <code>docs.css</code> lays the page out as a Swiss grid: the sections numbered in the margin under a rule, all that follows a section heading on the axis of its text, 100 px further in; a page opened from a git clone, without the frame, keeps the same look without the column. The User Guide home is the banner, what DynALisp is (the version of AutoCAD it needs, said only there), the search box, a tile per kind of tool and the modules.</li>
 <li>The <strong>website is in the colours of the windows</strong>: its dark mode has the background and the greys of DynALisp Dark, its light mode those of the light windows of DynALisp (<code>Theme</code> of <code>Installer\Windows\Engine\Session.cs</code>), so the margin of a picture melts into the page and the window sits on it as on the screen; the colours of the logo give its links and commands.</li>
 <li>The docs open on the <strong>docs website</strong>, https://samagior.github.io/DynALisp.docs/ (<code>*dyl:docsweb*</code>), never from the <code>Docs</code> folders, which the setup does not install:</li>
 <li>They are edited only in this repository, in the <code>Docs</code> and <code>DevDocs</code> folders of each module. Every push to <code>main</code> that changes them publishes them (<code>.github/workflows/docs.yml</code>; <strong>temporarily, during development, every push to any branch</strong>, the last push winning: <code>branches: ['**']</code> in <code>docs.yml</code>, back to <code>[main]</code> afterwards): <code>Installer\Docs\BuildSite.py</code> builds the website (the User Guide of each module in a folder of its own, the Developer docs under <code>dev/</code>, <code>docs.css</code> at its root, the User Guide home listing the modules at its root, with a search box that filters the tools of every module by name, command, alias or keyword (read from the module indexes and the pages and written in the home itself, so it fetches nothing), a <em>User Guide | Developers</em> switch in the header of every page leading to the same tool in the other set) and the workflow pushes it to the public repository <code>samagior/DynALisp.docs</code>, whose GitHub Pages publish it. That repository is generated: it is never edited. A page the website has is never removed from it, even when it is renamed, moved or deleted in the docs: an installed version still opens it at the path of its own list.</li>
@@ -44,8 +48,29 @@
 <li>A change to a page that has its French copy is made in both, in the same change. A new page may come in English alone: its switch shows FR greyed out until its copy is added.</li>
 <li>The Lee Mac pages of the LeeMac sample module are their author's: they stay in English.</li>
 </ul>
-<p><em>Why: a tool is learned from its User Guide and changed from its Developer docs, each written for its reader and never the same text twice; a tool is rarely used alone, so its page says what it works with and leads there, and a window opened from a program is learned with it, on its page, from the one text of the window kept on its own page; the version of AutoCAD and the licence are the same for every tool, said once; a user skims a page while drawing, so it says only what to do and what is seen, and its pictures look like the window on their screen, light or dark as the page they read; a picture of a whole large window, at its true size, was wider than the page and showed a dozen controls at once, while a section shown beside the lines that describe it is read at a glance; a picture enlarged past its size looks blurred and unlike the window on the screen, while one cut or scrolled hides part of the window, and a list of forty rows alike says nothing more than six; the docs are read in the language the user works in when it is translated, on a website that anyone can reach without installing DynALisp and that a lighter setup leaves out of the installation.</em></p>
+<p><em>Why: a tool is learned from its User Guide and changed from its Developer docs, each written for its reader and never the same text twice; a tool is rarely used alone, so its page says what it works with and leads there, and a window opened from a program is learned with it, on its page, from the one text of the window kept on its own page; the version of AutoCAD and the licence are the same for every tool, said once; every page of the website is found and read the same way, its module always beside it and its place above its title; a user skims a page while drawing, so it says only what to do and what is seen, and its pictures look like the window on their screen, light or dark as the page they read; a picture of a whole large window, at its true size, was wider than the page and showed a dozen controls at once, while a section shown beside the lines that describe it is read at a glance; a picture enlarged past its size looks blurred and unlike the window on the screen, while one cut or scrolled hides part of the window, and a list of forty rows alike says nothing more than six; the docs are read in the language the user works in when it is translated, on a website that anyone can reach without installing DynALisp and that a lighter setup leaves out of the installation.</em></p>
     </div>
-    <div id="footer"><p>DynALisp &ndash; released under the GNU General Public License v3</p></div>
+    <nav id="nav" aria-label="Pages">
+    <a class="mod" href="../index.html">Developers</a>
+    <details open><summary>Conventions</summary><ul>
+    <li><a href="../conventions.html">Core</a></li>
+    <li><a href="Claude.html">Claude</a></li>
+    <li class="on"><a href="Docs.html" aria-current="page">Docs</a></li>
+    <li><a href="PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="ProjectFiles.html">Project Files</a></li>
+    <li><a href="Ribbon.html">Ribbon</a></li>
+    <li><a href="Simulation.html">Simulation</a></li>
+    <li><a href="SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="Windows.html">Windows</a></li>
+    </ul></details>
+    <a class="mod" href="../Dynalisp/index.htm">Dynalisp Module</a>
+    <a class="mod" href="../LeeMac/index.htm">Making A Module</a>
+    <a class="mod" href="../../Dynalisp/Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../Dynalisp/Licence.htm">Licence</a></p>
+    </div>
 </body>
 </html>
