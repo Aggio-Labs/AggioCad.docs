@@ -5,18 +5,23 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Copy to Layouts</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="../../docs.css">
 </head>
 
 <body>
     <div id="header">
-        <p>DynALisp <span>Docs</span></p>
+        <a id="home" href="../../index.html" title="Home"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><g fill="#E07A1F"><path d="M-47.03,9.6 A30.95,30.95 0 0 1 -38.856,-4.914 L-37.692,-6.078 A52,52 0 0 1 -6.078,-37.692 L-4.914,-38.856 A30.95,30.95 0 0 1 9.6,-47.03 A48,48 0 0 0 -47.03,9.6 Z"/><path d="M-5.268,28.673 L8.07,15.336 L-3.187,23.514 A17.15,17.15 0 0 1 -30.222,7.056 A16.55,16.55 0 0 0 -5.268,28.673 Z"/></g><g fill="#1E9592"><path d="M47.03,-9.6 A30.95,30.95 0 0 1 38.856,4.914 L37.692,6.078 A52,52 0 0 1 6.078,37.692 L4.914,38.856 A30.95,30.95 0 0 1 -9.6,47.03 A48,48 0 0 0 47.03,-9.6 Z"/><path d="M5.268,-28.673 L-8.07,-15.336 L3.187,-23.514 A17.15,17.15 0 0 1 30.222,-7.056 A16.55,16.55 0 0 0 5.268,-28.673 Z"/></g><g fill="currentColor"><path d="M-2.652,-36.593 L-36.593,-2.652 A27.75,27.75 0 0 0 2.652,36.593 L36.593,2.652 A27.75,27.75 0 0 0 -2.652,-36.593 Z M-3.005,30.936 A19.75,19.75 0 0 1 -30.936,3.005 L3.005,-30.936 A19.75,19.75 0 0 1 30.936,-3.005 L-3.005,30.936 Z" fill-rule="evenodd"/></g></svg>DynALisp <span>Docs</span></a>
+        <a class="menu" href="#nav">Tools</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="Not translated yet">FR</span></nav>
         <nav class="set" aria-label="Docs"><span class="on">User Guide</span><a href="../../dev/LeeMac/index.htm">Developers</a></nav>
     </div>
 
     <div id="content">
-        <h1>Copy to Layouts</h1>
+        <p class="crumbs"><a href="../index.htm">Lee Mac samples</a><span>/</span><a href="../index.htm#general">General</a></p>
+<h1>Copy to Layouts</h1>
 
         <p class="note">This page is delivered for consistency purposes only, as part of the <a href="../index.htm">LeeMac sample module</a>
             of DynALisp, which shows how DynALisp turns existing AutoLISP programs into a module. The program and its
@@ -27,25 +32,30 @@
 <div class="programs">
 <table>
 <tr class="alt">
-<td>Function Syntax</td>
-<td><span class="fixw">LM-CopyToLayouts</span> &ndash; original syntax: C2L / C2AL (see <a href="#aliases">aliases</a>)</td>
+<td>Commands</td>
+<td><span class="fixw">LM-CopyToLayouts</span>, <span class="fixw">Pst-CopyToAllLayouts</span></td>
 </tr>
 <tr>
+<td>Default aliases</td>
+<td><span class="fixw alias">C2L</span>, <span class="fixw alias">C2AL</span></td>
+</tr>
+<tr class="alt">
 <td>Current Version</td>
 <td>1.2</td>
 </tr>
-
-
-<tr class="alt">
+<tr>
 <td>Compatible with AutoCAD for Mac?</td>
 <td>No</td>
 </tr>
-<tr>
+<tr class="alt">
 <td>Compatible with AutoCAD LT?</td>
 <td>Yes</td>
 </tr>
-
-<tr class="alt"><td>Original Page</td><td><a href="https://lee-mac.com/copytolayouts.html" target="_blank">lee-mac.com/copytolayouts.html</a></td></tr></table>
+<tr>
+<td>Original Page</td>
+<td><a href="https://lee-mac.com/copytolayouts.html" target="_blank">lee-mac.com/copytolayouts.html</a></td>
+</tr>
+</table>
 </div>
 <h2>Program Description</h2>
 <p>This program enables a user to quickly copy a selection of objects to all or selected layouts in a drawing.</p>
@@ -105,6 +115,122 @@
 
 
     </div>
+
+    <nav id="nav" aria-label="Tools">
+    <a class="mod" href="../index.htm">Lee Mac samples</a>
+    <details open><summary>General</summary><ul>
+    <li><a href="LM-2DProjection.htm">2D Projection</a></li>
+    <li><a href="LM-ThreePointRectangle.htm">3-Point Rectangle</a></li>
+    <li><a href="LM-AddObjectsToBlock.htm">Add Objects to Block</a></li>
+    <li><a href="LM-AddPolylineVertex.htm">Add Polyline Vertex</a></li>
+    <li><a href="LM-ObjectAlign.htm">Align Objects to Curve</a></li>
+    <li><a href="LM-AlignText.htm">Align Text</a></li>
+    <li><a href="LM-AlignTextToCurve.htm">Align Text to Curve</a></li>
+    <li><a href="LM-DynamicTextCurveAlign.htm">Align Text, MText or Attribute to Curve</a></li>
+    <li><a href="LM-AreaFieldToAttribute.htm">Area Field to Attribute</a></li>
+    <li><a href="LM-AreaLabel.htm">Area Label</a></li>
+    <li><a href="LM-AreaFieldToMtext.htm">Areas to Field</a></li>
+    <li><a href="LM-ArrowArc.htm">Arrow Arc</a></li>
+    <li><a href="LM-AssociativeCenterline.htm">Associative Centerlines</a></li>
+    <li><a href="LM-AssociativeTextbox.htm">Associative Textbox</a></li>
+    <li><a href="LM-AttributeColour.htm">Attribute Colour</a></li>
+    <li><a href="LM-AttributeModificationSuite.htm">Attribute Modification Suite</a></li>
+    <li><a href="LM-AutoBlockBreak.htm">Automatic Block Break</a></li>
+    <li><a href="LM-BackgroundMask.htm">Background Mask</a></li>
+    <li><a href="LM-BatchAttributeEditor.htm">Batch Attribute Editor</a></li>
+    <li><a href="LM-BatchFindAndReplace.htm">Batch Find &amp; Replace Text</a></li>
+    <li><a href="LM-AdvancedBlockCount.htm">Block Counter</a></li>
+    <li><a href="LM-BoundingBoxReactor.htm">Bounding Box Reactor</a></li>
+    <li><a href="LM-BoxText.htm">Box Text</a></li>
+    <li><a href="LM-BurstUpgraded.htm">Burst Upgraded</a></li>
+    <li><a href="LM-CenteredMeasure.htm">Centered Measure</a></li>
+    <li><a href="LM-Centerline.htm">Centerline</a></li>
+    <li><a href="LM-ChainLength.htm">Chain Length</a></li>
+    <li><a href="LM-ChainSelection.htm">Chain Selection</a></li>
+    <li><a href="LM-ChangeBlockBasePoint.htm">Change Block Base Point</a></li>
+    <li><a href="LM-CircleBreak.htm">Circle Break</a></li>
+    <li><a href="LM-CircleTangents.htm">Circle Tangents</a></li>
+    <li><a href="LM-CircularWipeout.htm">Circular Wipeout</a></li>
+    <li><a href="LM-CopyField.htm">Copy Field</a></li>
+    <li><a href="LM-CopyRenameBlock.htm">Copy or Rename Block Reference</a></li>
+    <li><a href="LM-CopySwapText.htm">Copy or Swap Text</a></li>
+    <li><a href="LM-CopyToDrawings.htm">Copy to Drawings</a></li>
+    <li class="on"><a href="LM-CopyToLayouts.htm" aria-current="page">Copy to Layouts</a></li>
+    <li><a href="LM-CopyToXref.htm">Copy to XRef</a></li>
+    <li><a href="LM-CountAttributeValues.htm">Count Attribute Values</a></li>
+    <li><a href="LM-CursorRotate.htm">Cursor Rotate</a></li>
+    <li><a href="LM-DeleteBlocks.htm">Delete Blocks</a></li>
+    <li><a href="LM-DimensionOverlap.htm">Dimension Overlap</a></li>
+    <li><a href="LM-DoubleExtend.htm">Double Extend</a></li>
+    <li><a href="LM-DoubleOffset.htm">Double Offset</a></li>
+    <li><a href="LM-DrawGrid.htm">Draw Grid</a></li>
+    <li><a href="LM-DynamicAttributeWidth.htm">Dynamic Attribute Width</a></li>
+    <li><a href="LM-DynamicBlockCount.htm">Dynamic Block Counter</a></li>
+    <li><a href="LM-DynamicInformation.htm">Dynamic Information Tool</a></li>
+    <li><a href="LM-DynamicTextAlign.htm">Dynamic Text Alignment</a></li>
+    <li><a href="LM-ElevationMarker.htm">Elevation Marker</a></li>
+    <li><a href="LM-EllipseToArc.htm">Ellipse to Arc</a></li>
+    <li><a href="LM-ExtractNestedBlock.htm">Extract Nested Block</a></li>
+    <li><a href="LM-FieldArithmetic.htm">Field Arithmetic</a></li>
+    <li><a href="LM-FieldFormattingCode.htm">Field Formatting Code</a></li>
+    <li><a href="LM-FieldObjects.htm">Field Objects</a></li>
+    <li><a href="LM-GlobalAttributes.htm">Global Attribute Extractor &amp; Editor</a></li>
+    <li><a href="LM-ImportBlock.htm">Import Block</a></li>
+    <li><a href="LM-IncrementalArray.htm">Incremental Array</a></li>
+    <li><a href="LM-IncrementalNumbering.htm">Incremental Numbering Suite</a></li>
+    <li><a href="LM-IsometricPolygon.htm">Isometric Polygon</a></li>
+    <li><a href="LM-JustifyBlockBasePoint.htm">Justify Block Base Point</a></li>
+    <li><a href="LM-Label.htm">Label</a></li>
+    <li><a href="LM-LDOrder.htm">Layer Draw Order</a></li>
+    <li><a href="LM-LayerExtractor.htm">Layer Extractor</a></li>
+    <li><a href="LM-PrefixSuffixLayer.htm">Layer Prefix/Suffix</a></li>
+    <li><a href="LM-LayersToDrawings.htm">Layers to Drawings</a></li>
+    <li><a href="LM-LayoutField.htm">Layout Field</a></li>
+    <li><a href="LM-LengthAreaField.htm">Length &amp; Area Field</a></li>
+    <li><a href="LM-LengthAtMidpoint.htm">Length at Midpoint</a></li>
+    <li><a href="LM-LengthBetweenIntersections.htm">Length Between Intersections</a></li>
+    <li><a href="LM-LengthFieldToAttribute.htm">Length Field to Attribute</a></li>
+    <li><a href="LM-TotalLengthPolyline.htm">Limited Length Polyline</a></li>
+    <li><a href="LM-MatchAttributes.htm">Match Attributes</a></li>
+    <li><a href="LM-MatchFieldFormatting.htm">Match Field Formatting</a></li>
+    <li><a href="LM-MatchTextProperties.htm">Match Text Properties</a></li>
+    <li><a href="LM-MinimumEnclosingCircle.htm">Minimum Enclosing Circle</a></li>
+    <li><a href="LM-ModelSpaceToPaperSpace.htm">Modelspace to Paperspace</a></li>
+    <li><a href="LM-MultiPolyline.htm">Multi-Polyline</a></li>
+    <li><a href="LM-MultilineJustification.htm">Multiline Justification</a></li>
+    <li><a href="LM-MultilinesToPolylines.htm">Multilines to Polylines</a></li>
+    <li><a href="LM-BlockCount.htm">Nested Block Counter</a></li>
+    <li><a href="LM-NestedMove.htm">Nested Move</a></li>
+    <li><a href="LM-ObjectBreak.htm">Object Break</a></li>
+    <li><a href="LM-ObjectLock.htm">Object Lock</a></li>
+    <li><a href="LM-OffsetPolylineSection.htm">Offset Polyline Section</a></li>
+    <li><a href="LM-OutlineObjects.htm">Outline Objects</a></li>
+    <li><a href="LM-PointManager.htm">Point Manager</a></li>
+    <li><a href="LM-PolylineTools.htm">Polyline Programs</a></li>
+    <li><a href="LM-PolylineTaper.htm">Polyline Taper</a></li>
+    <li><a href="LM-QuickField.htm">Quick Field</a></li>
+    <li><a href="LM-QuickMirror.htm">Quick Mirror</a></li>
+    <li><a href="LM-RenumberLayouts.htm">Renumber Layouts</a></li>
+    <li><a href="LM-ResetXrefLayers.htm">Reset XRef Layers</a></li>
+    <li><a href="LM-ScriptWriter.htm">Script Writer</a></li>
+    <li><a href="LM-SegmentCurve.htm">Segment Curve</a></li>
+    <li><a href="LM-ShowHatchText.htm">Show Hatch Text</a></li>
+    <li><a href="LM-CurveText.htm">Slinky Text</a></li>
+    <li><a href="LM-Steal.htm">Steal from Drawing</a></li>
+    <li><a href="LM-SumAttributeValues.htm">Sum Attribute Values</a></li>
+    <li><a href="LM-TabSort.htm">TabSort</a></li>
+    <li><a href="LM-TextCalculator.htm">Text Calculator</a></li>
+    <li><a href="LM-TextCount.htm">Text Counter</a></li>
+    <li><a href="LM-TextToWords.htm">Text to Words</a></li>
+    <li><a href="LM-TextToMtext.htm">Text2MText Upgraded</a></li>
+    <li><a href="LM-TotalArea.htm">Total Length &amp; Area Programs</a></li>
+    <li><a href="LM-TotalLength.htm">Total Length &amp; Area Programs</a></li>
+    <li><a href="LM-UpdateTitleblock.htm">Update Titleblock Attributes</a></li>
+    <li><a href="LM-ViewportOutline.htm">Viewport Outline</a></li>
+    </ul></details>
+    <a class="mod" href="../../Dynalisp/index.htm">Tools</a>
+    <a class="mod" href="../../Dynalisp/Licence.htm">Licence</a>
+    </nav>
 
     <div id="footer">
         <p>Author: Lee Mac, Copyright &copy; 2013 &ndash;

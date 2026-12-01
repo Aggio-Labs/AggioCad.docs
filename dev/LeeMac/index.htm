@@ -5,12 +5,16 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Making A Module &ndash; Developer docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="../../docs.css">
 </head>
 
 <body>
     <div id="header">
-        <p>DynALisp <span>Docs</span></p>
+        <a id="home" href="../index.html" title="Home"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><g fill="#E07A1F"><path d="M-47.03,9.6 A30.95,30.95 0 0 1 -38.856,-4.914 L-37.692,-6.078 A52,52 0 0 1 -6.078,-37.692 L-4.914,-38.856 A30.95,30.95 0 0 1 9.6,-47.03 A48,48 0 0 0 -47.03,9.6 Z"/><path d="M-5.268,28.673 L8.07,15.336 L-3.187,23.514 A17.15,17.15 0 0 1 -30.222,7.056 A16.55,16.55 0 0 0 -5.268,28.673 Z"/></g><g fill="#1E9592"><path d="M47.03,-9.6 A30.95,30.95 0 0 1 38.856,4.914 L37.692,6.078 A52,52 0 0 1 6.078,37.692 L4.914,38.856 A30.95,30.95 0 0 1 -9.6,47.03 A48,48 0 0 0 47.03,-9.6 Z"/><path d="M5.268,-28.673 L-8.07,-15.336 L3.187,-23.514 A17.15,17.15 0 0 1 30.222,-7.056 A16.55,16.55 0 0 0 5.268,-28.673 Z"/></g><g fill="currentColor"><path d="M-2.652,-36.593 L-36.593,-2.652 A27.75,27.75 0 0 0 2.652,36.593 L36.593,2.652 A27.75,27.75 0 0 0 -2.652,-36.593 Z M-3.005,30.936 A19.75,19.75 0 0 1 -30.936,3.005 L3.005,-30.936 A19.75,19.75 0 0 1 30.936,-3.005 L-3.005,30.936 Z" fill-rule="evenodd"/></g></svg>DynALisp <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
         <nav class="set" aria-label="Docs"><a href="../../LeeMac/index.htm">User Guide</a><span class="on">Developers</span></nav>
     </div>
@@ -22,7 +26,7 @@
 
         <p class="note">The programs and their descriptions are the work of Lee Mac (<a href="https://www.lee-mac.com" target="_blank">www.lee-mac.com</a>), who keeps all the credit for them. Their files keep their author and their licence (<span class="fixw">LEE-MAC-LICENCE.md</span>, <a href="../licences/LEE-MAC-LICENCE.html">Lee Mac licence</a>).</p>
 
-<h2>The Folders</h2>
+<h2 id="the-folders">The Folders</h2>
 <p>A module is a folder of <span class="fixw">Contents\Modules</span>. DynALisp loads and indexes every one the same way, so a new folder is all a module needs to start:</p>
 <div class="programs">
 <table>
@@ -34,7 +38,7 @@
 </div>
 <p>A module can also have <span class="fixw">Res</span> (its data files and dialogs) and <span class="fixw">Reactor</span> (its reactors, loaded only while the DynALisp reactors are on): the LeeMac module needs neither.</p>
 
-<h2>A Program File</h2>
+<h2 id="a-program-file">A Program File</h2>
 <ol>
 <li><strong>The heading</strong> &ndash; the GPL notice of DynALisp, the line saying the author's licence applies on top of it, the author and the date of the original, and the list of the changes made to integrate it. A file kept as an exact copy of the original says so: no renaming, no reformatting, no code added or removed, only the minor fixes it lists.</li>
 <li><strong>The main command</strong> &ndash; one per file, <span class="fixw">c:LM-&lt;Name&gt;</span>, named after what it does, in PascalCase and spelled out (<span class="fixw">LM-AddObjectsToBlock</span>, not <span class="fixw">ADDTOBLOCK</span>).</li>
@@ -48,29 +52,29 @@
 <li><strong>Nothing runs when the file loads</strong> &ndash; the original code that ran on load is removed: an App turned on is only autoloaded, and its functions are defined once one of its commands has run.</li>
 </ol>
 
-<h2>The Startup Suite</h2>
+<h2 id="the-startup-suite">The Startup Suite</h2>
 <p><span class="fixw">Dyl-SuiteUpdate</span> scans the Apps files of every module and writes one row per command in <span class="fixw">Resources\StartupSuite.csv</span> (your copy in <span class="fixw">User</span>):</p>
 <div class="code"><pre>Load;Command;Name;Description;File;Module;Group;Duplicate;Path
 1;C:LM-2DPROJECTION;2D Projection;Projects a selection of planar objects from one reference frame to another.;LM-2DProjection.lsp;LeeMac;General;;LeeMac\Apps\General\LM-2DProjection.lsp</pre></div>
 <p>From that index, <span class="fixw">Dyl-Suite</span> turns each file on or off (the <em>Load</em> column), and DynALisp autoloads the files turned on: their commands are known at startup, the file is loaded the first time one runs. A child is shown under its main command (<span class="fixw">[+]</span>), as the commands of the same file.</p>
 
-<h2>Aliases</h2>
+<h2 id="aliases">Aliases</h2>
 <p>The original names of a program are its short names, kept as aliases in <span class="fixw">Resources\Aliases.csv</span>, never as extra code:</p>
 <div class="code"><pre>Alias;Command
 C:ADDTOBLOCK;C:LM-ADDOBJECTSTOBLOCK</pre></div>
 <p>An alias never takes the name of a command of AutoCAD, of its Express Tools or of <span class="fixw">acad.pgp</span>: <span class="fixw">Dyl-Suite</span> refuses it, and an original name that is taken gets another alias (<span class="fixw">TXTCOUNT</span> for Lee Mac's <span class="fixw">TCOUNT</span>, <span class="fixw">ACL</span> for his <span class="fixw">CL</span>).</p>
 
-<h2>Shared Subfunctions</h2>
+<h2 id="shared-subfunctions">Shared Subfunctions</h2>
 <p>A subfunction used by several programs is loaded once, before the first program of the module runs, from <span class="fixw">Remote\LM-Sub.lsp</span>, as <span class="fixw">Remote&gt;&gt;LM:&lt;name&gt;</span>. A program that keeps its own local copy stays an exact copy of the original; a new program calls the remote one. In VS Code, the snippets <span class="fixw">LM-LocalSub</span> and <span class="fixw">LM-RemoteSub</span> insert a subfunction either way (<span class="fixw">.vscode\lmsnippets.py</span> writes them from <span class="fixw">LM-Sub.lsp</span>).</p>
 
-<h2>The Docs</h2>
+<h2 id="the-docs">The Docs</h2>
 <ul>
 <li>A User Guide page per program, named as its file (<span class="fixw">Docs\General\LM-2DProjection.htm</span>), found by <span class="fixw">Dyl-Suite</span> from the file of the command. A program without a page of its own opens the index of its group, then of the module.</li>
 <li>Each page of the LeeMac module is a copy of Lee Mac's help page, and begins with a note saying it is delivered for consistency purposes only, crediting Lee Mac and linking to the original page. <span class="fixw">Installer\Docs\BuildDocs.py</span> reports a page without it.</li>
 <li><span class="fixw">BuildDocs.py</span> writes the language switch and the list of the pages of the website; the website is built and published on every push to <span class="fixw">main</span> (see the <a href="../index.html">developer home</a>).</li>
 </ul>
 
-<h2>A Module Of Your Own</h2>
+<h2 id="a-module-of-your-own">A Module Of Your Own</h2>
 <ol>
 <li>Make a folder in <span class="fixw">Contents\Modules</span> with <span class="fixw">Apps\&lt;Group&gt;</span>; to keep it out of git, add it to <span class="fixw">.gitignore</span> as <span class="fixw">MyTools</span> is.</li>
 <li>Put one program per Lisp file, its main command named after the file, its two comment lines above each command, nothing run on load.</li>
@@ -78,12 +82,18 @@ C:ADDTOBLOCK;C:LM-ADDOBJECTSTOBLOCK</pre></div>
 <li>Add a docs page per program in <span class="fixw">Docs\&lt;Group&gt;</span>: <span class="fixw">Dyl-Suite</span> opens it from your computer (the website has only the modules of the repository).</li>
 </ol>
 
-<p><a href="../index.html">&larr; Developer home</a></p>
 
     </div>
 
+    <nav id="nav" aria-label="Pages">
+    <a class="mod on" href="index.htm" aria-current="page">Making A Module</a>
+    <a class="mod" href="../Dynalisp/index.htm">Dynalisp Module</a>
+    <a class="mod" href="../conventions.html">Conventions</a>
+    <a class="mod" href="../../Dynalisp/Licence.htm">Licence</a>
+    </nav>
+
     <div id="footer">
-        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; released under the GNU General Public License v3</p>
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../Dynalisp/Licence.htm">Licence</a></p>
     </div>
 </body>
 

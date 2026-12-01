@@ -4,18 +4,21 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Ribbon Conventions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="../../docs.css">
 </head>
 <body>
     <div id="header">
-        <p>DynALisp <span>Docs</span></p>
+        <a id="home" href="../index.html" title="Home"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><g fill="#E07A1F"><path d="M-47.03,9.6 A30.95,30.95 0 0 1 -38.856,-4.914 L-37.692,-6.078 A52,52 0 0 1 -6.078,-37.692 L-4.914,-38.856 A30.95,30.95 0 0 1 9.6,-47.03 A48,48 0 0 0 -47.03,9.6 Z"/><path d="M-5.268,28.673 L8.07,15.336 L-3.187,23.514 A17.15,17.15 0 0 1 -30.222,7.056 A16.55,16.55 0 0 0 -5.268,28.673 Z"/></g><g fill="#1E9592"><path d="M47.03,-9.6 A30.95,30.95 0 0 1 38.856,4.914 L37.692,6.078 A52,52 0 0 1 6.078,37.692 L4.914,38.856 A30.95,30.95 0 0 1 -9.6,47.03 A48,48 0 0 0 47.03,-9.6 Z"/><path d="M5.268,-28.673 L-8.07,-15.336 L3.187,-23.514 A17.15,17.15 0 0 1 30.222,-7.056 A16.55,16.55 0 0 0 5.268,-28.673 Z"/></g><g fill="currentColor"><path d="M-2.652,-36.593 L-36.593,-2.652 A27.75,27.75 0 0 0 2.652,36.593 L36.593,2.652 A27.75,27.75 0 0 0 -2.652,-36.593 Z M-3.005,30.936 A19.75,19.75 0 0 1 -30.936,3.005 L3.005,-30.936 A19.75,19.75 0 0 1 30.936,-3.005 L-3.005,30.936 Z" fill-rule="evenodd"/></g></svg>DynALisp <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
         <nav class="set" aria-label="Docs"><a href="../../index.html">User Guide</a><span class="on">Developers</span></nav>
     </div>
     <div id="content" class="md">
+<p class="crumbs"><a href="../index.html">Developers</a><span>/</span><a href="../conventions.html">Conventions</a></p>
 <h1 id="ribbon">Ribbon</h1>
-<p class="devnav"><strong>Developer docs</strong> &ndash; <a href="../conventions.html">Conventions</a> &middot; <a href="../Dynalisp/index.htm">Dynalisp Module – Developer docs</a> &middot; <a href="../LeeMac/index.htm">Making A Module</a> &middot; <a href="../../index.html">User Guide</a></p>
-
 <p>The Ribbon conventions of DynALisp, part of the <a href="../conventions.html">DynALisp Conventions</a>: read before changing the ribbon, its icons, its translations, its plugin or a right-click menu. When a new convention of this topic is agreed, add it here, with the reason for it.</p>
 <ul>
 <li>The DynALisp tab of the ribbon (<code>Contents\Resources\DynALisp.cuix</code>) is <strong>generated</strong> by <code>Installer\Ribbon\BuildRibbon.py</code>, never edited in the CUI editor: its buttons are in <code>Installer\Ribbon\Ribbon.csv</code>, their icons in <code>Installer\Ribbon\RibbonIcons.py</code>, their names, descriptions (tooltips) and children read from <code>StartupSuite.csv</code>.</li>
@@ -24,7 +27,7 @@
 <li>The children (<code>Pst-*</code>) of a tool are listed under the arrow of its button, all of them or the ones picked by patterns when they are too many for one list (Layer Transfer, Drawing Scale). A child has an icon of its own only when it tells it apart (the colour of a phase, the eye of Show / Hide); otherwise it uses the icon of its main command.</li>
 <li>That button is a split button that <strong>follows</strong> the item picked last (<code>SplitFollow</code>, the main command first, as the Circle button of AutoCAD), never one that stays on the main command (<code>SplitNoFollow</code>): the face of a split button that does not follow shows only an image of the resources of AutoCAD, never one stored in the CUIx, so it would have no icon.</li>
 <li>Items that are not commands of their own (the groups of the Quick Draw Gallery) set a Lisp variable, then run the command (<code>@*qd:gallerygroup*=All|Phase|Section</code> in the Children column): the button keeps its name (<code>SplitFollowStaticText</code>) and runs the item picked last. The command reads the variable once and clears it, so typed at the command line it opens as usual.</li>
-<li>The pictures of the Ribbon docs page (<code>Docs\Plugins\Ribbon\*.png</code>, on the ribbon in DynALisp Dark, as every picture of the docs) and its Panels section are <strong>drawn by <code>BuildRibbon.py</code></strong> (<code>Installer\Ribbon\RibbonPanels.py</code>) from the same panels and icons, never screenshots: they are committed with <code>DynALisp.cuix</code>. A drop-down added to the plugin is added to <code>PLUGIN</code> of <code>RibbonPanels.py</code> too.</li>
+<li>The pictures of the Ribbon docs page (<code>Docs\Plugins\Ribbon\*.png</code>, on the ribbon in DynALisp Dark, the windows only being drawn in the light theme as well) and its Panels section are <strong>drawn by <code>BuildRibbon.py</code></strong> (<code>Installer\Ribbon\RibbonPanels.py</code>) from the same panels and icons, never screenshots: they are committed with <code>DynALisp.cuix</code>. A drop-down added to the plugin is added to <code>PLUGIN</code> of <code>RibbonPanels.py</code> too.</li>
 <li>The tab is <strong>in the language of the AutoCAD installed</strong> (the lcid ending its product key, <code>Dyl:LangAcad</code>), never in the <em>Language</em> of Dyl-Settings, which is the language of the docs only. The CUIx is in English; the texts of another language are in <code>Installer\Ribbon\Ribbon.&lt;code&gt;.csv</code> (<code>Key;Name;Description</code>: <code>Panel:&lt;title&gt;</code>, a command, or an item of a variable, <code>PST-QUICKDRAWGALLERY=Section</code>; Name is the label shown, or the full name of a child, shortened as in English). <code>BuildRibbon.py</code> writes them by the UID of each item in <code>Contents\Resources\DynALisp.Ribbon.&lt;code&gt;.csv</code>, warns about a text missing, and draws the pictures of the docs page in each language (<code>Draw-fr.png</code>). The plugin puts them on the tab (<code>Translations.cs</code>, <code>Dyl:RibbonLang</code>, reading the lcid of the AutoCAD installed itself when it loads, and given it by <code>Dyl:LangRibbon</code> when DynALisp loads; <code>Dyl:RibbonLang</code> is on <code>LangCommands</code>, listed in <code>CommandClass</code>), again when AutoCAD makes the ribbon again, and translates its own drop-downs (<code>T.S</code>). A new button gets its row in each <code>Ribbon.&lt;code&gt;.csv</code> in the same change. In an AutoCAD older than 2025 the tab stays in English. A data file the plugin shows in a drop-down gives its text in another language in a <code>Description.&lt;code&gt;</code> column after the English <code>Description</code> (<code>Description.fr</code> in <code>Phase.csv</code>, <code>Dd1.csv</code>, <code>Dd2.csv</code>, <code>Major.csv</code> and <code>Minor.csv</code> of <code>Res\AEC\Standard</code>), read by <code>Host.Standard</code> (a field in quotes may hold a comma), the English text where a row has none; the file is UTF-8 with a BOM. A Lisp reader that shows such a text (the phases: <code>Remote&gt;&gt;Dyl:PhaseList</code>, for the status bar, the Layer Phase window and the command line) opens the file as UTF-8 (<code>(open f "r" "utf8")</code>, the code page of Windows and the English column when this AutoCAD cannot) and finds the column of the language of the AutoCAD installed (<code>Dyl:LangAcad</code>, as the tab) by its name; the other Lisp readers read the columns by position and keep the English ones.</li>
 <li>The icons are flat, as those of AutoCAD: dark outlines, light fills and the orange and teal of the logo, never a line alone in the dark ink (it disappears on the dark ribbon). Check them on both themes with <code>BuildRibbon.py --sheet</code>.</li>
 <li>A command that works on the objects selected can be added to the <strong>right-click menu</strong> of those objects in <code>Installer\Ribbon\ContextMenus.csv</code> (the alias of the object menu: <code>OBJECT_MTEXT</code> for one mtext, <code>OBJECTS_MTEXT</code> for several; AutoCAD adds them to its own menu; each menu gets a <code>POPnnn</code> alias first, as those of <code>acad.cuix</code>). Its macro has no <code>^C^C</code>, which would drop the selection, and the command reads the selection first (<code>(ssget "_I")</code>). The menu of the text editor itself cannot be changed.</li>
@@ -43,6 +46,27 @@
 </ul>
 <p><em>Why: the ribbon follows the commands of the Startup Suite with one script run, its docs pictures follow it in the same run, every tool can be found by its picture, and the CUIx stays the same file whoever builds it. The tab speaks the language of the AutoCAD around it, its panels beside those of AutoCAD, while the docs can be read in another one. A state shown in the ribbon must be the one new objects get, whoever changed it, or the user draws on the wrong phase. The ribbon changed in the middle of a command, or a drop-down set back each time the ribbon changes it, froze AutoCAD at startup. A theme changed as a whole follows the ribbon everywhere it is drawn, hover and selected states included, and can be given back exactly, which controls recoloured one by one could not; a setting Autodesk does not support may break with a new version, so it must fail quietly. Each native colour set alone redrew every palette of its theme: 1,250 redraws made the palettes flicker and AutoCAD start slower. A tab told apart by the colour of its project shows which project a drawing belongs to before it is clicked, only if a project has the same colour in every drawing, every day and for everyone in the office.</em></p>
     </div>
-    <div id="footer"><p>DynALisp &ndash; released under the GNU General Public License v3</p></div>
+    <nav id="nav" aria-label="Pages">
+    <a class="mod" href="../index.html">Developers</a>
+    <details open><summary>Conventions</summary><ul>
+    <li><a href="../conventions.html">Core</a></li>
+    <li><a href="Claude.html">Claude</a></li>
+    <li><a href="Docs.html">Docs</a></li>
+    <li><a href="PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="ProjectFiles.html">Project Files</a></li>
+    <li class="on"><a href="Ribbon.html" aria-current="page">Ribbon</a></li>
+    <li><a href="Simulation.html">Simulation</a></li>
+    <li><a href="SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="Windows.html">Windows</a></li>
+    </ul></details>
+    <a class="mod" href="../Dynalisp/index.htm">Dynalisp Module</a>
+    <a class="mod" href="../LeeMac/index.htm">Making A Module</a>
+    <a class="mod" href="../../Dynalisp/Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../Dynalisp/Licence.htm">Licence</a></p>
+    </div>
 </body>
 </html>

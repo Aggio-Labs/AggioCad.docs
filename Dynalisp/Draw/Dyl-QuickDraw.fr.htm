@@ -5,38 +5,42 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dessin rapide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="../../docs.css">
 </head>
 
 <body>
     <div id="header">
-        <p>DynALisp <span>Docs</span></p>
+        <a id="home" href="../../index.fr.html" title="Accueil"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><g fill="#E07A1F"><path d="M-47.03,9.6 A30.95,30.95 0 0 1 -38.856,-4.914 L-37.692,-6.078 A52,52 0 0 1 -6.078,-37.692 L-4.914,-38.856 A30.95,30.95 0 0 1 9.6,-47.03 A48,48 0 0 0 -47.03,9.6 Z"/><path d="M-5.268,28.673 L8.07,15.336 L-3.187,23.514 A17.15,17.15 0 0 1 -30.222,7.056 A16.55,16.55 0 0 0 -5.268,28.673 Z"/></g><g fill="#1E9592"><path d="M47.03,-9.6 A30.95,30.95 0 0 1 38.856,4.914 L37.692,6.078 A52,52 0 0 1 6.078,37.692 L4.914,38.856 A30.95,30.95 0 0 1 -9.6,47.03 A48,48 0 0 0 47.03,-9.6 Z"/><path d="M5.268,-28.673 L-8.07,-15.336 L3.187,-23.514 A17.15,17.15 0 0 1 30.222,-7.056 A16.55,16.55 0 0 0 5.268,-28.673 Z"/></g><g fill="currentColor"><path d="M-2.652,-36.593 L-36.593,-2.652 A27.75,27.75 0 0 0 2.652,36.593 L36.593,2.652 A27.75,27.75 0 0 0 -2.652,-36.593 Z M-3.005,30.936 A19.75,19.75 0 0 1 -30.936,3.005 L3.005,-30.936 A19.75,19.75 0 0 1 30.936,-3.005 L-3.005,30.936 Z" fill-rule="evenodd"/></g></svg>DynALisp <span>Docs</span></a>
+        <a class="menu" href="#nav">Outils</a>
         <nav class="lang" aria-label="Language"><a href="Dyl-QuickDraw.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
         <nav class="set" aria-label="Docs"><span class="on">Guide d'utilisation</span><a href="../../dev/Dynalisp/Draw/Dyl-QuickDraw.htm">D&eacute;veloppeurs</a></nav>
     </div>
 
     <div id="content">
-        <h1>Dessin rapide (Quick Draw)</h1>
+        <p class="crumbs"><a href="../index.fr.htm">Outils</a><span>/</span><a href="../index.fr.htm#dessin-draw">Dessin</a></p>
+<h1>Dessin rapide (Quick Draw)</h1>
 
 <div class="programs">
 <table>
 <tr class="alt">
-<td>Syntaxe</td>
-<td><span class="fixw">DYL-QUICKDRAW</span> (Quick Draw window) + 35 preset commands &ndash; see <a href="#commands">Commands</a></td>
+<td>Commandes</td>
+<td><span class="fixw">Dyl-QuickDraw</span> et 36 autres &ndash; voir les <a href="#aliases">commandes</a></td>
 </tr>
 <tr>
-<td>Requis</td>
-<td>AutoCAD 2025 ou plus récent pour Windows</td>
+<td>Alias par défaut</td>
+<td><span class="fixw alias">QDG</span>, <span class="fixw alias">QD-DEMO</span>, <span class="fixw alias">QD-XNOT</span>, <span class="fixw alias">QD-EXST</span>, <span class="fixw alias">QD-CONCRETE</span>, <span class="fixw alias">QD-LIGHTCONCRETE</span> et 30 autres &ndash; voir les <a href="#aliases">commandes</a></td>
 </tr>
 <tr class="alt">
-<td>Licence</td>
-<td>Licence publique générale GNU v3</td>
+<td>Fenêtres</td>
+<td><a href="#window-assemblypresets">Préréglages d'assemblage (Assembly Presets)</a>, <a href="#window-quickdrawbandsettings">Réglages des bandes (Band Settings)</a>, <a href="#window-quickdrawbordersettings">Border Settings</a>, <a href="#window-quickdrawhatchsettings">Hatch Settings</a>, <a href="#window-quickdrawgallery">Galerie de dessin rapide (Quick Draw Gallery)</a>, <a href="#window-presetgroups">Groupes de préréglages (Preset Groups)</a></td>
 </tr>
 </table>
 </div>
 <h2>Description</h2>
 <p>Dessinez et hachurez d'un coup : le contour, son calque et sa hachure à la bonne échelle. Trente-cinq préréglages sont prêts, béton, brique, isolant, trames de phase, et vous faites les vôtres.</p>
-<figure class="shot"><img src="images/Dyl-QuickDraw-window.png" width="1140" height="914" alt="Dessin rapide (Quick Draw): window"></figure>
 <!-- picture: images/Dyl-QuickDraw-use.gif -->
 <h2>Utilisation</h2>
 <div class="spacedbullets">
@@ -46,30 +50,119 @@
 <li>Pour changer ou ajouter un préréglage, tapez <span class="fixw">Dyl-QuickDraw</span>.</li>
 </ol>
 </div>
-<h2 id="window">Fenêtre Quick Draw</h2>
+<h2 id="workswith">Fonctionne avec</h2>
 <div class="spacedbullets">
 <ul>
-<li><strong>La liste</strong> &ndash; vos préréglages. Filtrez, triez, ou montrez un groupe. Sélectionnez-en plusieurs pour les changer ensemble.</li>
-<li><strong>Name</strong> et <strong>Group</strong> &ndash; en haut ; l'aperçu dessous.</li>
-<li><strong>Parameters</strong> &ndash; de quoi il est fait et comment il est dessiné (plus bas).</li>
-<li><strong>Aliases</strong> &ndash; les noms courts qui le dessinent.</li>
-<li><strong>New</strong>, <strong>Copy</strong>, <strong>Delete</strong>, <strong>Reset Selected</strong>, <strong>Reset All</strong>.</li>
-<li><strong>Draw</strong> enregistre et dessine, <strong>Save</strong> enregistre, <strong>Cancel</strong> abandonne les changements.</li>
+<li><a href="Dyl-Materials.fr.htm">Matériaux</a> &ndash; ce dont chaque préréglage est fait</li>
+<li><a href="Dyl-HatchPresets.fr.htm">Préréglages de hachures</a> &ndash; la hachure de chaque matériau</li>
+<li><a href="../Layer/Dyl-LayerKeys.fr.htm">Clés de calque</a> &ndash; les calques où il dessine</li>
+<li><a href="../Navigate/Dyl-SwitchDrawingScale.fr.htm">Changer l'échelle du dessin</a> &ndash; l'échelle de ses hachures</li>
+<li><a href="Dyl-Shrinkwrap.fr.htm">Contour extérieur</a> &ndash; le contour de sa méthode Shrinkwrap</li>
+<li><a href="../Analysis/Dyl-Simulation.fr.htm">Simulation</a> &ndash; simule les détails qu'il dessine</li>
+<li><a href="Dyl-Manager.fr.htm">Gestionnaire</a> &ndash; le règle dans un onglet</li>
 </ul>
 </div>
-<figure class="shot"><img src="images/Dyl-QuickDraw-assembly.png" width="1140" height="924" alt="Dessin rapide (Quick Draw): window"></figure>
-<h2 id="behaviors">Paramètres</h2>
+<h2 id="window">Fenêtre Quick Draw</h2>
+<p>Tapez <span class="fixw">Dyl-QuickDraw</span> pour l'ouvrir.</p>
+<h3 id="presets">Préréglages</h3>
+<figure class="shot"><img class="light" src="images/Dyl-QuickDraw-presets-light.png" width="464" height="389" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-QuickDraw-presets.png" width="464" height="389" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
 <div class="spacedbullets">
 <ul>
-<li id="materials"><strong>Material</strong> &ndash; de quoi il est fait, ce qui donne sa hachure. <strong>View</strong> : <em>Cut</em> en plan ou en coupe, <em>Surface</em> en élévation. Voyez <a href="Dyl-Materials.fr.htm">Matériaux</a>.</li>
+<li><strong>Filter</strong> &ndash; tapez une partie d'un nom pour raccourcir la liste. La liste à côté trie par nom ou par groupe.</li>
+<li><strong>Show</strong> &ndash; tous les préréglages, ou un groupe. <strong>Set default</strong> ouvre la fenêtre sur ce groupe la prochaine fois.</li>
+<li><strong>La liste</strong> &ndash; cliquez un préréglage pour le voir. Sélectionnez-en plusieurs pour les changer ensemble.</li>
+<li><strong>New</strong>, <strong>Copy</strong>, <strong>Delete</strong> &ndash; ajoutez un préréglage, copiez celui qui est sélectionné, supprimez un des vôtres.</li>
+</ul>
+</div>
+<h3 id="name">Nom et groupe</h3>
+<figure class="shot"><img class="light" src="images/Dyl-QuickDraw-name-light.png" width="684" height="140" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-QuickDraw-name.png" width="684" height="140" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<div class="spacedbullets">
+<ul>
+<li><strong>Name</strong> &ndash; tel que la liste et la galerie le montrent.</li>
+<li><strong>Group</strong> &ndash; où il est rangé. Le bouton à côté ouvre <a href="Dyl-PresetGroups.fr.htm">Preset Groups</a>.</li>
+<li>Dessous : si le préréglage est tel que livré, modifié ou le vôtre, et la commande qui le dessine.</li>
+</ul>
+</div>
+<h3 id="preview">Aperçu</h3>
+<figure class="shot"><img class="light" src="images/Dyl-QuickDraw-preview-light.png" width="684" height="205" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-QuickDraw-preview.png" width="684" height="205" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<p>La hachure telle qu'elle sera dessinée, ou les couches d'un assemblage avec son épaisseur.</p>
+<h3 id="behaviors">Paramètres</h3>
+<figure class="shot"><img class="light" src="images/Dyl-QuickDraw-parameters-light.png" width="684" height="505" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-QuickDraw-parameters.png" width="684" height="505" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<div class="spacedbullets">
+<ul>
+<li id="materials"><strong>Material</strong> &ndash; de quoi il est fait, ce qui donne sa hachure. <strong>Material group</strong> raccourcit la liste ; le bouton ouvre <a href="Dyl-Materials.fr.htm">Matériaux</a>. <strong>View</strong> : <em>Cut</em> en plan ou en coupe, <em>Surface</em> en élévation.</li>
 <li><strong>Default method</strong> &ndash; comment il est dessiné (plus bas), ou demandé chaque fois.</li>
+<li><strong>Sides</strong> &ndash; pour un polygone, son nombre de côtés. <strong>Gap override</strong> &ndash; pour Shrinkwrap, le plus grand écart qu'il ferme. Vide, demandé au dessin.</li>
 <li><strong>Width</strong> et <strong>Justification</strong> &ndash; pour une bande : <span class="fixw">100</span>, ou <span class="fixw">100,150,200</span> pour choisir chaque fois.</li>
-<li><strong>Assembly</strong> &ndash; une bande de plusieurs couches, comme un mur (plus bas).</li>
+<li><strong>Assembly</strong> &ndash; une bande de plusieurs couches, comme un mur (<a href="#assembly">plus bas</a>).</li>
 <li><strong>Custom band settings</strong> &ndash; les bouts et les coins d'une bande : <a href="Dyl-QuickDrawBandSettings.fr.htm">Réglages des bandes</a>.</li>
 <li><strong>Has a hatch</strong> &ndash; son calque et son allure : <a href="Dyl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a>.</li>
 <li id="border"><strong>Has a border</strong> &ndash; garde le contour : <a href="Dyl-QuickDrawBorderSettings.fr.htm">Border Settings</a>.</li>
+<li id="aliases-box"><strong>Aliases</strong> &ndash; les noms courts qui le dessinent. Tapez-en un et cliquez <strong>Add</strong> ; choisissez-en un pour le renommer (<strong>Rename</strong>) ou le retirer (<strong>Remove</strong>).</li>
 </ul>
 </div>
+<h3 id="buttons">Boutons</h3>
+<figure class="shot"><img class="light" src="images/Dyl-QuickDraw-buttons-light.png" width="1134" height="56" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-QuickDraw-buttons.png" width="1134" height="56" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<div class="spacedbullets">
+<ul>
+<li><strong>Reset Selected</strong> &ndash; remet les préréglages sélectionnés tels que livrés. <strong>Reset All</strong> le fait pour tous les préréglages livrés ; les vôtres sont gardés.</li>
+<li><strong>Draw</strong> enregistre et dessine le préréglage montré, <strong>Save</strong> enregistre, <strong>Cancel</strong> abandonne les changements.</li>
+<li><strong>Open Docs</strong> &ndash; cette page.</li>
+</ul>
+</div>
+<!-- dyl:windows -->
+<h2 id="windows">Ses fenêtres</h2>
+<h3 id="window-assemblypresets">Préréglages d'assemblage (Assembly Presets)</h3>
+<p>Créez les murs, planchers et toits que <a href="#assembly">Dessin rapide</a> dessine en une bande de plusieurs couches. Les assemblages du code du bâtiment sont prêts, avec leurs cotes de résistance au feu et d'isolement acoustique, et la fenêtre additionne leur résistance thermique.</p>
+<figure class="shot"><img class="light" src="images/Dyl-AssemblyPresets-window-light.png" width="1388" height="857" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-AssemblyPresets-window.png" width="1388" height="857" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<div class="spacedbullets">
+<ul>
+<li><strong>Assemblies</strong> &ndash; filtrez, triez, ou montrez un groupe.</li>
+<li><strong>Name</strong>, <strong>Group</strong>, <strong>Description</strong> &ndash; de l'assemblage.</li>
+<li><strong>Border lines</strong> et <strong>Dividing lines</strong> &ndash; les lignes de ses faces, et entre ses couches.</li>
+<li><strong>Variant</strong> &ndash; ses versions, chacune avec ses couches et ses cotes. <strong>New variant</strong> en ajoute une.</li>
+<li><strong>Fire-resistance rating</strong>, <strong>Sound</strong> &ndash; tels que le code les donne.</li>
+<li><strong>Exterior</strong> &ndash; quel bout des couches est dehors.</li>
+<li><strong>Layers</strong> &ndash; chaque couche : son <strong>Material</strong>, son <strong>Thickness</strong>, et si elle est porteuse (<strong>Load-bearing</strong>), a une ossature (<strong>Framing</strong> : montants avec isolant entre), une épaisseur variable (<strong>Variable thickness</strong>) ou une faible perméance (<strong>Low permeance</strong>).</li>
+<li><strong>Add</strong>, <strong>Remove</strong>, <strong>Move up</strong>, <strong>Move down</strong>, <strong>Flip</strong> &ndash; modifiez les couches. Sélectionnez-en plusieurs pour les changer ensemble.</li>
+<li><strong>Preview</strong> &ndash; l'assemblage tel qu'il se dessine.</li>
+<li><strong>Reset Selected</strong>, <strong>Reset All</strong> &ndash; rendent les assemblages du code.</li>
+</ul>
+</div>
+<p class="more"><a href="Dyl-AssemblyPresets.fr.htm">Préréglages d'assemblage (Assembly Presets) &rarr;</a></p>
+<h3 id="window-quickdrawbandsettings">Réglages des bandes (Band Settings)</h3>
+<p>Choisissez comment les bandes d'un préréglage de Quick Draw finissent, tournent leurs coins et alignent leur hachure. Un croquis montre chaque choix.</p>
+<figure class="shot"><img class="light" src="images/Dyl-QuickDrawBandSettings-window-light.png" width="808" height="583" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-QuickDrawBandSettings-window.png" width="808" height="583" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<div class="spacedbullets">
+<ul>
+<li><strong>Scale by width</strong> &ndash; la hachure grandit avec la largeur de la bande.</li>
+<li><strong>Origin on line</strong> &ndash; où le motif commence sur la ligne ; <strong>Pick...</strong> le trouve sur un échantillon.</li>
+<li><strong>Hatch aligned to</strong> &ndash; la ligne, ou le dessin pour un motif qui continue d'un coin à l'autre.</li>
+<li><strong>Ends</strong> &ndash; <em>Square</em>, <em>Open</em>, <em>Extended</em>, <em>Round</em> ou <em>Angled</em>.</li>
+<li><strong>Corners</strong> &ndash; <em>Mitered</em>, <em>Beveled</em>, <em>Round</em> ou <em>Lapped</em>.</li>
+<li><strong>Joints</strong> &ndash; une ligne entre les segments, ou aucune.</li>
+</ul>
+</div>
+<p>Voyez les croquis dans <a href="#endscorners">Dessin rapide &ndash; Bouts et coins</a>.</p>
+<p class="more"><a href="Dyl-QuickDrawBandSettings.fr.htm">Réglages des bandes (Band Settings) &rarr;</a></p>
+<h3 id="window-quickdrawbordersettings">Border Settings</h3>
+<p>Choisissez le calque, la couleur, le type de ligne, l'épaisseur et la transparence du contour d'un préréglage de Quick Draw, ou d'une couche d'un assemblage.</p>
+<figure class="shot"><img class="light" src="images/Dyl-QuickDrawBorderSettings-window-light.png" width="448" height="397" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-QuickDrawBorderSettings-window.png" width="448" height="397" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<p class="more"><a href="Dyl-QuickDrawBorderSettings.fr.htm">Border Settings &rarr;</a></p>
+<h3 id="window-quickdrawhatchsettings">Hatch Settings</h3>
+<p>Choisissez le calque, la couleur, le type de ligne, l'épaisseur et la transparence de la hachure d'un préréglage de Quick Draw, ou d'une couche d'un assemblage. Le matériau lui-même ne change pas.</p>
+<figure class="shot"><img class="light" src="images/Dyl-QuickDrawHatchSettings-window-light.png" width="448" height="397" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-QuickDrawHatchSettings-window.png" width="448" height="397" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<p class="more"><a href="Dyl-QuickDrawHatchSettings.fr.htm">Hatch Settings &rarr;</a></p>
+<h3 id="window-quickdrawgallery">Galerie de dessin rapide (Quick Draw Gallery)</h3>
+<p>Choisissez un préréglage de Quick Draw à son allure : une tuile pour chacun, sa hachure telle qu'elle s'imprime.</p>
+<figure class="shot"><img class="light" src="images/Dyl-QuickDrawGallery-window-light.png" width="1004" height="793" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-QuickDrawGallery-window.png" width="1004" height="793" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<p class="more"><a href="Dyl-QuickDrawGallery.fr.htm">Galerie de dessin rapide (Quick Draw Gallery) &rarr;</a></p>
+<h3 id="window-presetgroups">Groupes de préréglages (Preset Groups)</h3>
+<p>Classez vos préréglages et matériaux en groupes : <em>Wall</em>, <em>Section</em>, <em>Phase</em> pour les préréglages, <em>Masonry</em>, <em>Wood</em>, <em>Insulation</em> pour les matériaux.</p>
+<figure class="shot"><img class="light" src="images/Dyl-PresetGroups-window-light.png" width="698" height="547" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-PresetGroups-window.png" width="698" height="547" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<figure class="shot"><img class="light" src="images/Dyl-PresetGroups-materials-light.png" width="698" height="547" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-PresetGroups-materials.png" width="698" height="547" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
+<p class="more"><a href="Dyl-PresetGroups.fr.htm">Groupes de préréglages (Preset Groups) &rarr;</a></p>
+<!-- /dyl:windows -->
 <h2 id="drawscale">Échelle du dessin</h2>
 <p>Une hachure est réglée pour 1:1. Avec <em>Adaptive scaling</em>, elle grandit avec l'échelle du dessin : x50 à 1:50. Réglez l'échelle avec <a href="../Navigate/Dyl-SwitchDrawingScale.fr.htm">Changer l'échelle du dessin</a>. Une hachure déjà dessinée garde son échelle.</p>
 <h2 id="defaultmethod">Méthode par défaut</h2>
@@ -180,6 +273,7 @@
       </svg><figcaption><strong>Uninterrupted, drawing origin</strong> Un contour et une hachure pour toute la bande, comme si elle était dessinée en une seule polyligne fermée.</figcaption></figure></div>
 <h2 id="assembly">Assemblages</h2>
 <p>Un assemblage dessine une bande de plusieurs couches côte à côte, comme un mur : gypse, montants et isolant, revêtement intermédiaire, lame d'air, brique. Cochez <em>Assembly</em> et choisissez-le ; créez-le dans <a href="Dyl-AssemblyPresets.fr.htm">Préréglages d'assemblage</a>.</p>
+<figure class="shot"><img class="light" src="images/Dyl-QuickDraw-assembly-light.png" width="684" height="505" alt="Dessin rapide (Quick Draw): window" loading="lazy"><img class="dark" src="images/Dyl-QuickDraw-assembly.png" width="684" height="505" alt="Dessin rapide (Quick Draw): window" loading="lazy"></figure>
 <div class="sketches"><figure><svg viewBox="0 0 320 160" role="img" aria-label="Un assemblage : cinq couches côte à côte le long d'une ligne droite">
         <rect class="sk-hC" x="30" y="30" width="200" height="10"/>
         <rect class="sk-hB" x="30" y="40" width="200" height="36"/>
@@ -270,11 +364,111 @@
 </table>
 </div>
 <!-- /dyl:aliases -->
-<p><a href="../index.fr.htm">&larr; Index des docs du module Dynalisp</a></p>
     </div>
 
+    <nav id="nav" aria-label="Outils">
+    <a class="mod" href="../index.fr.htm">Outils</a>
+    <p class="sec">Bases</p>
+    <details><summary>Noyau</summary><ul>
+    <li><a href="../Core/Dyl-Settings.fr.htm">Paramètres</a></li>
+    <li><a href="../Core/Dyl-Suite.fr.htm">Suite de démarrage</a></li>
+    <li><a href="../Core/Dyl-Info.fr.htm">Info et fichiers utilisateur</a></li>
+    <li><a href="../Core/Dyl-StartPage.fr.htm">Page de démarrage</a></li>
+    <li class="window"><a href="../Core/Dyl-StartPagePreview.fr.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Modules d&#x27;extension</summary><ul>
+    <li><a href="../Plugins/Ribbon.fr.htm">Ruban</a></li>
+    <li><a href="../Plugins/CleanStartup.fr.htm">Démarrage épuré</a></li>
+    <li><a href="../Plugins/SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
+    <li><a href="../Plugins/ConvertedUnits.fr.htm">Unités converties</a></li>
+    <li><a href="../Plugins/Core.fr.htm">Cœur</a></li>
+    <li><a href="../Plugins/Windows.fr.htm">Fenêtres</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
+    </ul></details>
+    <p class="sec">Apps</p>
+    <details><summary>Analyse</summary><ul>
+    <li><a href="../Analysis/Dyl-Simulation.fr.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.fr.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Nettoyage</summary><ul>
+    <li><a href="../Cleaning/Dyl-ColorByLayer.fr.htm">Color ByLayer</a></li>
+    <li><a href="../Cleaning/Dyl-DataLinks.fr.htm">Data Links</a></li>
+    <li><a href="../Cleaning/Dyl-SetByBlock.fr.htm">Fix Blocks ByBlock</a></li>
+    </ul></details>
+    <details open><summary>Dessin</summary><ul>
+    <li><a href="Dyl-HatchPresets.fr.htm">Hatch Presets</a></li>
+    <li><a href="Dyl-Manager.fr.htm">Manager</a></li>
+    <li><a href="Dyl-Materials.fr.htm">Materials</a></li>
+    <li class="on"><a href="Dyl-QuickDraw.fr.htm" aria-current="page">Quick Draw</a></li>
+    <li class="window"><a href="Dyl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
+    <li class="window"><a href="Dyl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
+    <li class="window"><a href="Dyl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
+    <li class="window"><a href="Dyl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
+    <li class="window"><a href="Dyl-QuickDrawGallery.fr.htm">Quick Draw Gallery</a></li>
+    <li class="window"><a href="Dyl-PresetGroups.fr.htm">Preset Groups</a></li>
+    <li><a href="Dyl-QuickShape.fr.htm">Quick Shape</a></li>
+    <li><a href="Dyl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Calques</summary><ul>
+    <li><a href="../Layer/Dyl-DrawOrder.fr.htm">Draw Order</a></li>
+    <li><a href="../Layer/Dyl-LayerExportToCsv.fr.htm">Export Layers To CSV</a></li>
+    <li><a href="../Layer/Dyl-LayerImportFiltersFromDwg.fr.htm">Import Layer Filters</a></li>
+    <li><a href="../Layer/Dyl-LayerImportFromCsv.fr.htm">Import Layers From CSV</a></li>
+    <li><a href="../Layer/Dyl-LayerColorWeight.fr.htm">Layer Color Weight</a></li>
+    <li><a href="../Layer/Dyl-LayerList.fr.htm">Layer Drawing List</a></li>
+    <li><a href="../Layer/Dyl-LayerFilter.fr.htm">Layer Filters</a></li>
+    <li><a href="../Layer/Dyl-LayerGroup.fr.htm">Layer Groups</a></li>
+    <li><a href="../Layer/Dyl-LayerKeys.fr.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Dyl-LayerPenColors.fr.htm">Layer Pen Colors</a></li>
+    <li><a href="../Layer/Dyl-LayerPhase.fr.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Dyl-LayerTransfer.fr.htm">Layer Transfer</a></li>
+    <li><a href="../Layer/Dyl-LayerMake.fr.htm">Make Layers</a></li>
+    <li><a href="../Layer/Dyl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Navigation</summary><ul>
+    <li><a href="../Navigate/Dyl-SwitchDrawingScale.fr.htm">Switch Drawing Scale</a></li>
+    </ul></details>
+    <details><summary>Sortie</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.fr.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.fr.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Configuration</summary><ul>
+    <li><a href="../Setup/Dyl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Dyl-SetUnits.fr.htm">Set Units</a></li>
+    <li><a href="../Setup/Dyl-StandardGrid.fr.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Dyl-SysVars.fr.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Dépannage</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.fr.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilitaires</summary><ul>
+    <li><a href="../Utilities/Dyl-AddPrefixSuffix.fr.htm">Add Prefix / Suffix</a></li>
+    <li><a href="../Utilities/Dyl-Assistant.fr.htm">Assistant</a></li>
+    <li><a href="../Utilities/Dyl-BatchInsert.fr.htm">Batch Insert</a></li>
+    <li><a href="../Utilities/Dyl-TextFix.fr.htm">Text Fix</a></li>
+    <li><a href="../Utilities/Dyl-CountByLayers.fr.htm">Count by Layers</a></li>
+    <li><a href="../Utilities/Dyl-Dictionary.fr.htm">Dictionary</a></li>
+    <li><a href="../Utilities/Dyl-GroupCluster.fr.htm">Group Cluster</a></li>
+    <li><a href="../Utilities/Dyl-LayerColorToObject.fr.htm">Layer Color To Object</a></li>
+    <li><a href="../Utilities/Dyl-LineToPolyline.fr.htm">Line To Polyline</a></li>
+    <li><a href="../Utilities/Dyl-MultileaderList.fr.htm">Multileader List</a></li>
+    <li><a href="../Utilities/Dyl-OpenFolder.fr.htm">Open Folder</a></li>
+    <li><a href="../Utilities/Dyl-QuickAddPrefixSuffix.fr.htm">Quick Add Prefix / Suffix</a></li>
+    <li><a href="../Utilities/Dyl-QuickSelectSimilar.fr.htm">Quick Select Similar</a></li>
+    <li><a href="../Utilities/Dyl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
+    <li><a href="../Utilities/Dyl-ResetLinetypeScale.fr.htm">Reset Linetype Scale</a></li>
+    <li><a href="../Utilities/Dyl-UngroupNext.fr.htm">Ungroup Nested</a></li>
+    <li><a href="../Utilities/Dyl-ViewportToPaperSpace.fr.htm">Viewport To Paper Space</a></li>
+    </ul></details>
+    <a class="mod" href="../../LeeMac/index.htm">Exemples Lee Mac</a>
+    <a class="mod" href="../Licence.fr.htm">Licence</a>
+    </nav>
+
     <div id="footer">
-        <p>Auteur : Samuel Martineau, Copyright &copy; 2023 &ndash; publié sous la licence publique générale GNU v3</p>
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2023 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
     </div>
 </body>
 
