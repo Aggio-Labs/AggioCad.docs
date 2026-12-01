@@ -4,21 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>DynALisp Conventions</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="../docs.css">
 </head>
 <body>
     <div id="header">
-        <a id="home" href="index.html" title="Home"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><g fill="#E07A1F"><path d="M-47.03,9.6 A30.95,30.95 0 0 1 -38.856,-4.914 L-37.692,-6.078 A52,52 0 0 1 -6.078,-37.692 L-4.914,-38.856 A30.95,30.95 0 0 1 9.6,-47.03 A48,48 0 0 0 -47.03,9.6 Z"/><path d="M-5.268,28.673 L8.07,15.336 L-3.187,23.514 A17.15,17.15 0 0 1 -30.222,7.056 A16.55,16.55 0 0 0 -5.268,28.673 Z"/></g><g fill="#1E9592"><path d="M47.03,-9.6 A30.95,30.95 0 0 1 38.856,4.914 L37.692,6.078 A52,52 0 0 1 6.078,37.692 L4.914,38.856 A30.95,30.95 0 0 1 -9.6,47.03 A48,48 0 0 0 47.03,-9.6 Z"/><path d="M5.268,-28.673 L-8.07,-15.336 L3.187,-23.514 A17.15,17.15 0 0 1 30.222,-7.056 A16.55,16.55 0 0 0 5.268,-28.673 Z"/></g><g fill="currentColor"><path d="M-2.652,-36.593 L-36.593,-2.652 A27.75,27.75 0 0 0 2.652,36.593 L36.593,2.652 A27.75,27.75 0 0 0 -2.652,-36.593 Z M-3.005,30.936 A19.75,19.75 0 0 1 -30.936,3.005 L3.005,-30.936 A19.75,19.75 0 0 1 30.936,-3.005 L-3.005,30.936 Z" fill-rule="evenodd"/></g></svg>DynALisp <span>Docs</span></a>
-        <a class="menu" href="#nav">Pages</a>
+        <p>DynALisp <span>Docs</span></p>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
         <nav class="set" aria-label="Docs"><a href="../index.html">User Guide</a><span class="on">Developers</span></nav>
     </div>
     <div id="content" class="md">
-<p class="crumbs"><a href="index.html">Developers</a></p>
 <h1 id="dynalisp-conventions">DynALisp Conventions</h1>
+<p class="devnav"><strong>Developer docs</strong> &ndash; <a href="conventions.html">Conventions</a> &middot; <a href="Dynalisp/index.htm">Dynalisp Module – Developer docs</a> &middot; <a href="LeeMac/index.htm">Making A Module</a> &middot; <a href="../index.html">User Guide</a></p>
+
 <p>The rules every program, window and data file of DynALisp follows. This file is the core, read for every change: the rules of the smaller topics in full, and for each larger topic its main rules and the file of <code>Conventions</code> that holds all of them, to read before changing what it covers. When a new convention is agreed, add it here or to the file of its topic, in its section, with the reason for it.</p>
 <p><em>Why: this file is read for every change, so it holds only what every change must know; the rules of a topic are read when work on it starts, and a session carries only the rules of its work.</em></p>
 <table>
@@ -81,10 +78,9 @@
 <li><strong>DevDocs</strong> - the <strong>Developer docs</strong> of the module: the same group folders and page names (<code>DevDocs\Draw\Dyl-QuickDraw.htm</code>), plus <code>index.htm</code>.</li>
 <li>Both are published on the docs website (see <a href="conventions/Docs.html">Docs</a>) and neither is installed by the setup: only a git clone has them.</li>
 <li>The index of the Dynalisp module has two sections. <strong>DynALisp</strong> holds what every module shares, which is not an App: <code>Core</code> (the windows of the core), <code>Plugins</code> (the ribbon, the .NET plugins) and <code>Conventions</code> (the standards the programs follow, <code>LayerNaming.htm</code>). <strong>Apps</strong> holds the programs, one sub-heading per group folder.</li>
-<li>A page that is not an App goes in the folder named after its sub-heading of the DynALisp section, never in a group folder of Apps. A new part of the core (a plugin, a standard) gets its page there and its row in that sub-heading. A sub-window of an App (the Band Settings of Quick Draw) is part of that program: its page goes beside the page of the App, in its group folder, named after its window file (<code>Docs\Draw\Dyl-QuickDrawBandSettings.htm</code> for <code>Res\Dyl-QuickDrawBandSettings.xaml</code>), and the page of the App shows it under <em>Its Windows</em> (see <a href="conventions/Docs.html">Docs</a>). The index of the module lists it too, in the rows just under its App (<code>&lt;tr class="window"&gt;</code>, indented, <em>Window of Quick Draw</em> in place of its syntax), in the User Guide as in the Developer docs, so every page can be reached from the index.</li>
+<li>A page that is not an App goes in the folder named after its sub-heading of the DynALisp section, never in a group folder of Apps. A new part of the core (a plugin, a standard) gets its page there and its row in that sub-heading. A sub-window of an App (the Band Settings of Quick Draw) is part of that program: its page goes beside the page of the App, in its group folder, named after its window file (<code>Docs\Draw\Dyl-QuickDrawBandSettings.htm</code> for <code>Res\Dyl-QuickDrawBandSettings.xaml</code>), and the page of the App links to it. The index of the module lists it too, in the rows just under its App (<code>&lt;tr class="window"&gt;</code>, indented, <em>Window of Quick Draw</em> in place of its syntax), in the User Guide as in the Developer docs, so every page can be reached from the index.</li>
 </ul>
 <p><code>Contents\Resources</code> is kept for the core of DynALisp itself: <code>dynalisp.mnl</code>, the Startup Suite (<code>StartupSuite.csv</code>, <code>Aliases.csv</code>), the ribbon (<code>DynALisp.cuix</code>, <code>DynALisp.Ribbon.dll</code>), the core dialogs and <code>docs.css</code>. A file that belongs to a module never goes there.</p>
-<p>The <strong>logo</strong> (<code>Contents\Resources\Icons\dynalisp-logo.svg</code>, <code>-white</code>, <code>-mono</code>) and the banner of the README (<code>dynalisp-banner-readme.svg</code>) are drawn by <code>Installer\Logo\BuildLogo.py</code>, never edited by hand: its orange and teal are the colours of DynALisp, in the docs website and the ribbon icons as well.</p>
 <p>The <strong>LeeMac</strong> module is the <strong>sample module</strong>: in its docs index, its pages, the README and the core windows it is described as a sample that showcases what DynALisp does with existing AutoLISP programs (indexed in the Startup Suite, main and child commands, aliases, shared subfunctions, a docs page per program), and the model for a module of one's own. Its programs keep their author and licence.</p>
 <p><em>Why: a module stays self-contained, and the core holds only what runs every module. A drawing that runs only the tools of Dynalisp never reads the libraries of the other modules, so it opens faster. The user decides which Apps are turned on, and an App turned on is only autoloaded: its functions are defined once one of its commands has run. The LeeMac module shows, with real programs, how any collection of AutoLISP code becomes a DynALisp module. In the docs, what runs every module is kept apart from the Apps, so a page found in a group folder is always the page of a program or of one of its windows, and a window is found under its program.</em></p>
 <h2 id="commands">Commands</h2>
@@ -128,8 +124,8 @@
 <p>The rest: <a href="conventions/Simulation.html">Conventions/Simulation.md</a>, read before changing the simulation, its zones, its climates or what it shows.</p>
 <h2 id="settings">Settings</h2>
 <ul>
-<li>Every setting is in the <strong>Settings window</strong> (<code>Dyl-Settings</code>, Settings region of <code>dynalisp.mnl</code>, <code>Modules\Dynalisp\Res\Dyl-Settings.xaml</code>), never in a separate dialog or command of its own. It holds settings only, no list of commands to run.</li>
-<li>The window keeps <strong>on/off toggles</strong>, in the sections after <strong>Environment</strong>: <strong>Reactors</strong> (the master switch, then one toggle per reactor, each with a short grey description under it), <strong>Assistant</strong> (what Claude may do in the drawing: <em>Allow Lisp</em>), <strong>Overrides</strong> (Drawing Settings, Commands, File Preferences, System variables, Display), <strong>Layer keys</strong> and <strong>Updates</strong> (Install updates automatically). A toggle with more settings has a small square <em>open</em> button that opens them in their own window, greyed out while the toggle is off.</li>
+<li>Every setting is in the <strong>Settings window</strong> (<code>Dyl-Settings</code>, Settings region of <code>dynalisp.mnl</code>, <code>Modules\Dynalisp\Res\Dyl-Settings.xaml</code>), never in a separate dialog or command of its own. It holds settings only, no list of commands to run. The Assistant, a plugin of its own in the making, keeps its settings in the menu of its palette (<em>Allow Lisp</em>, see <a href="conventions/Claude.html">Claude</a>).</li>
+<li>The window keeps <strong>on/off toggles</strong>, in the sections after <strong>Environment</strong>: <strong>Reactors</strong> (the master switch, then one toggle per reactor, each with a short grey description under it), <strong>Overrides</strong> (Drawing Settings, Commands, File Preferences, System variables, Display), <strong>Layer keys</strong> and <strong>Updates</strong> (Install updates automatically). A toggle with more settings has a small square <em>open</em> button that opens them in their own window, greyed out while the toggle is off.</li>
 <li>Every setting applies to <strong>all drawings</strong>, never to one drawing only: it is a <code>Dynalisp*</code> user setting (<code>getenv</code> / <code>setenv</code>). Open drawings catch up when they become current (Settings sync), applying only what changed since they last synced. Where a value can also be chosen per drawing (the draw order preset), the setting is the preferred default.</li>
 <li>Every on/off setting is <strong>off on a new installation</strong>, and on only once the user turns it on: read it with <code>(= "1" (getenv "Dynalisp..."))</code>, never <code>(/= "0" ...)</code>.</li>
 <li><strong>Environment</strong>, the first section, holds the choices about DynALisp itself, not the drawings: the <strong>Language</strong> of DynALisp (<code>DynalispLanguage</code>, <code>Dyl:Lang</code> at the top of the Docs region of <code>dynalisp.mnl</code>, defined before the startup steps that open a window), the language its docs open in, and nothing else: the ribbon and the phases are always in the language of the AutoCAD installed (<code>Dyl:LangAcad</code>, see <a href="conventions/Ribbon.html">Ribbon</a>). A popup, not a toggle: until it is saved, it is the language of the AutoCAD installed (the lcid ending its product key), English for a language DynALisp does not have yet. It is never the Language of the File Preferences (<code>DynalispPrefLanguage</code>), which sets the content folders and dictionaries of the drawings: the two are chosen apart. A new language is a row of <code>*dyl:langs*</code> (and of <code>LANGS</code> in <code>Installer\Docs\BuildDocs.py</code> for its docs, its footer in <code>FOOTER</code> of <code>Installer\Docs\BuildSite.py</code> for the home page of the website, <code>index.&lt;code&gt;.html</code>).</li>
@@ -216,13 +212,14 @@
 <h2 id="docs">Docs</h2>
 <ul>
 <li>Every tool has two pages of the same name, its <strong>User Guide</strong> (<code>Docs</code>, for the user, English and French) and its <strong>Developer docs</strong> (<code>DevDocs</code>, for the code, English only), made in the same change as the tool.</li>
-<li>A page that has its French copy is changed in both; run <code>python Installer\Docs\BuildDocs.py</code> after adding, moving or translating a page, or changing a command or a default alias (it writes the commands of each page), and commit what it changed.</li>
-<li>A User Guide page is short and plain: what the user does and sees in AutoCAD, never a programming language, plugin, file format or other technical word (they go in the Developer docs); its pictures at their true size, never enlarged to fill the column but scaled down when wider than it, drawn twice, in DynALisp Dark for the dark mode of the website and in the light theme for its light mode, without the title bar of the window; a large window of several sections gets one picture per section, each with its buttons described under it.</li>
+<li>A page that has its French copy is changed in both; run <code>python Installer\Docs\BuildDocs.py</code> after adding, moving or translating a page, and commit what it changed.</li>
+<li>A User Guide page is short and plain: what the user does and sees in AutoCAD, never a programming language, plugin, file format or other technical word (they go in the Developer docs); its pictures at their true size, never stretched to the column, drawn in DynALisp Dark only.</li>
 </ul>
 <p>The rest: <a href="conventions/Docs.html">Conventions/Docs.md</a>, read before changing a docs page, the docs website or their translation.</p>
 <h2 id="claude">Claude</h2>
 <ul>
 <li>A tool that asks Claude goes through Claude Code, signed in by the user, run isolated, never the API with a key of the user; it is off on a new installation, and every change it makes to a drawing is approved by the user first.</li>
+<li>The Assistant is a plugin of its own in the making (<code>AggioLabs:</code> functions, <code>AGLB</code> commands, its <code>Core</code> without AutoCAD): DynALisp is its extension, never a part of it.</li>
 </ul>
 <p>The rest: <a href="conventions/Claude.html">Conventions/Claude.md</a>, read before changing the Assistant, Text Fix or anything that asks Claude.</p>
 <h2 id="diagnostics">Diagnostics</h2>
@@ -240,27 +237,6 @@
 </ul>
 <p>The rest: <a href="conventions/SpellDictionaries.html">Conventions/SpellDictionaries.md</a>, read before changing a spell dictionary.</p>
     </div>
-    <nav id="nav" aria-label="Pages">
-    <a class="mod" href="index.html">Developers</a>
-    <details open><summary>Conventions</summary><ul>
-    <li class="on"><a href="conventions.html" aria-current="page">Core</a></li>
-    <li><a href="conventions/Claude.html">Claude</a></li>
-    <li><a href="conventions/Docs.html">Docs</a></li>
-    <li><a href="conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
-    <li><a href="conventions/ProjectFiles.html">Project Files</a></li>
-    <li><a href="conventions/Ribbon.html">Ribbon</a></li>
-    <li><a href="conventions/Simulation.html">Simulation</a></li>
-    <li><a href="conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
-    <li><a href="conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
-    <li><a href="conventions/Windows.html">Windows</a></li>
-    </ul></details>
-    <a class="mod" href="Dynalisp/index.htm">Dynalisp Module</a>
-    <a class="mod" href="LeeMac/index.htm">Making A Module</a>
-    <a class="mod" href="../Dynalisp/Licence.htm">Licence</a>
-    </nav>
-
-    <div id="footer">
-        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../Dynalisp/Licence.htm">Licence</a></p>
-    </div>
+    <div id="footer"><p>DynALisp &ndash; released under the GNU General Public License v3</p></div>
 </body>
 </html>

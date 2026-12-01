@@ -1,6 +1,6 @@
 # DynALisp Docs
 
-The documentation of [DynALisp](https://github.com/samagior/DynALisp), published at
+The documentation of [DynALisp](https://github.com/samagior/DynALisp.release), published at
 https://samagior.github.io/DynALisp.docs/: the **User Guide** (what each tool does and how to use it) and the **Developer docs**
 (`dev/`: how the code works).
 

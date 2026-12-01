@@ -5,33 +5,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Importer des filtres de calques</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="../../docs.css">
 </head>
 
 <body>
     <div id="header">
-        <a id="home" href="../../index.fr.html" title="Accueil"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><g fill="#E07A1F"><path d="M-47.03,9.6 A30.95,30.95 0 0 1 -38.856,-4.914 L-37.692,-6.078 A52,52 0 0 1 -6.078,-37.692 L-4.914,-38.856 A30.95,30.95 0 0 1 9.6,-47.03 A48,48 0 0 0 -47.03,9.6 Z"/><path d="M-5.268,28.673 L8.07,15.336 L-3.187,23.514 A17.15,17.15 0 0 1 -30.222,7.056 A16.55,16.55 0 0 0 -5.268,28.673 Z"/></g><g fill="#1E9592"><path d="M47.03,-9.6 A30.95,30.95 0 0 1 38.856,4.914 L37.692,6.078 A52,52 0 0 1 6.078,37.692 L4.914,38.856 A30.95,30.95 0 0 1 -9.6,47.03 A48,48 0 0 0 47.03,-9.6 Z"/><path d="M5.268,-28.673 L-8.07,-15.336 L3.187,-23.514 A17.15,17.15 0 0 1 30.222,-7.056 A16.55,16.55 0 0 0 5.268,-28.673 Z"/></g><g fill="currentColor"><path d="M-2.652,-36.593 L-36.593,-2.652 A27.75,27.75 0 0 0 2.652,36.593 L36.593,2.652 A27.75,27.75 0 0 0 -2.652,-36.593 Z M-3.005,30.936 A19.75,19.75 0 0 1 -30.936,3.005 L3.005,-30.936 A19.75,19.75 0 0 1 30.936,-3.005 L-3.005,30.936 Z" fill-rule="evenodd"/></g></svg>DynALisp <span>Docs</span></a>
-        <a class="menu" href="#nav">Outils</a>
+        <p>DynALisp <span>Docs</span></p>
         <nav class="lang" aria-label="Language"><a href="Dyl-LayerImportFiltersFromDwg.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
         <nav class="set" aria-label="Docs"><span class="on">Guide d'utilisation</span><a href="../../dev/Dynalisp/Layer/Dyl-LayerImportFiltersFromDwg.htm">D&eacute;veloppeurs</a></nav>
     </div>
 
     <div id="content">
-        <p class="crumbs"><a href="../index.fr.htm">Outils</a><span>/</span><a href="../index.fr.htm#calques-layer">Calques</a></p>
-<h1>Importer des filtres de calques (Import Layer Filters)</h1>
+        <h1>Importer des filtres de calques (Import Layer Filters)</h1>
 
 <div class="programs">
 <table>
 <tr class="alt">
-<td>Commandes</td>
-<td><span class="fixw">Dyl-LayerImportFiltersFromDwg</span>, <span class="fixw">Pst-ListLayerFilters</span></td>
+<td>Syntaxe</td>
+<td><span class="fixw">LFIMP</span>, <span class="fixw">LFLIST</span>, <span class="fixw">IMPORTLAYERFILTER</span></td>
 </tr>
 <tr>
-<td>Alias par défaut</td>
-<td><span class="fixw alias">IMPORTLAYERFILTER</span>, <span class="fixw alias">LFIMP</span>, <span class="fixw alias">LFLIST</span></td>
+<td>Requis</td>
+<td>AutoCAD 2025 ou plus récent pour Windows</td>
+</tr>
+<tr class="alt">
+<td>Licence</td>
+<td>Licence publique générale GNU v3</td>
 </tr>
 </table>
 </div>
@@ -66,110 +65,11 @@
 </table>
 </div>
 <!-- /dyl:aliases -->
+<p><a href="../index.fr.htm">&larr; Index des docs du module Dynalisp</a></p>
     </div>
 
-    <nav id="nav" aria-label="Outils">
-    <a class="mod" href="../index.fr.htm">Outils</a>
-    <p class="sec">Bases</p>
-    <details><summary>Noyau</summary><ul>
-    <li><a href="../Core/Dyl-Settings.fr.htm">Paramètres</a></li>
-    <li><a href="../Core/Dyl-Suite.fr.htm">Suite de démarrage</a></li>
-    <li><a href="../Core/Dyl-Info.fr.htm">Info et fichiers utilisateur</a></li>
-    <li><a href="../Core/Dyl-StartPage.fr.htm">Page de démarrage</a></li>
-    <li class="window"><a href="../Core/Dyl-StartPagePreview.fr.htm">Preview Picture</a></li>
-    </ul></details>
-    <details><summary>Modules d&#x27;extension</summary><ul>
-    <li><a href="../Plugins/Ribbon.fr.htm">Ruban</a></li>
-    <li><a href="../Plugins/CleanStartup.fr.htm">Démarrage épuré</a></li>
-    <li><a href="../Plugins/SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
-    <li><a href="../Plugins/Core.fr.htm">Cœur</a></li>
-    <li><a href="../Plugins/Windows.fr.htm">Fenêtres</a></li>
-    </ul></details>
-    <details><summary>Conventions</summary><ul>
-    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
-    </ul></details>
-    <p class="sec">Apps</p>
-    <details><summary>Analyse</summary><ul>
-    <li><a href="../Analysis/Dyl-Simulation.fr.htm">Simulation</a></li>
-    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.fr.htm">Months</a></li>
-    </ul></details>
-    <details><summary>Nettoyage</summary><ul>
-    <li><a href="../Cleaning/Dyl-ColorByLayer.fr.htm">Color ByLayer</a></li>
-    <li><a href="../Cleaning/Dyl-DataLinks.fr.htm">Data Links</a></li>
-    <li><a href="../Cleaning/Dyl-SetByBlock.fr.htm">Fix Blocks ByBlock</a></li>
-    </ul></details>
-    <details><summary>Dessin</summary><ul>
-    <li><a href="../Draw/Dyl-HatchPresets.fr.htm">Hatch Presets</a></li>
-    <li><a href="../Draw/Dyl-Manager.fr.htm">Manager</a></li>
-    <li><a href="../Draw/Dyl-Materials.fr.htm">Materials</a></li>
-    <li><a href="../Draw/Dyl-QuickDraw.fr.htm">Quick Draw</a></li>
-    <li class="window"><a href="../Draw/Dyl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
-    <li class="window"><a href="../Draw/Dyl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
-    <li class="window"><a href="../Draw/Dyl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
-    <li class="window"><a href="../Draw/Dyl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
-    <li class="window"><a href="../Draw/Dyl-QuickDrawGallery.fr.htm">Quick Draw Gallery</a></li>
-    <li class="window"><a href="../Draw/Dyl-PresetGroups.fr.htm">Preset Groups</a></li>
-    <li><a href="../Draw/Dyl-QuickShape.fr.htm">Quick Shape</a></li>
-    <li><a href="../Draw/Dyl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
-    </ul></details>
-    <details open><summary>Calques</summary><ul>
-    <li><a href="Dyl-DrawOrder.fr.htm">Draw Order</a></li>
-    <li><a href="Dyl-LayerExportToCsv.fr.htm">Export Layers To CSV</a></li>
-    <li class="on"><a href="Dyl-LayerImportFiltersFromDwg.fr.htm" aria-current="page">Import Layer Filters</a></li>
-    <li><a href="Dyl-LayerImportFromCsv.fr.htm">Import Layers From CSV</a></li>
-    <li><a href="Dyl-LayerColorWeight.fr.htm">Layer Color Weight</a></li>
-    <li><a href="Dyl-LayerList.fr.htm">Layer Drawing List</a></li>
-    <li><a href="Dyl-LayerFilter.fr.htm">Layer Filters</a></li>
-    <li><a href="Dyl-LayerGroup.fr.htm">Layer Groups</a></li>
-    <li><a href="Dyl-LayerKeys.fr.htm">Layer Keys</a></li>
-    <li><a href="Dyl-LayerPenColors.fr.htm">Layer Pen Colors</a></li>
-    <li><a href="Dyl-LayerPhase.fr.htm">Layer Phase</a></li>
-    <li><a href="Dyl-LayerTransfer.fr.htm">Layer Transfer</a></li>
-    <li><a href="Dyl-LayerMake.fr.htm">Make Layers</a></li>
-    <li><a href="Dyl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
-    </ul></details>
-    <details><summary>Navigation</summary><ul>
-    <li><a href="../Navigate/Dyl-SwitchDrawingScale.fr.htm">Switch Drawing Scale</a></li>
-    </ul></details>
-    <details><summary>Sortie</summary><ul>
-    <li><a href="../Output/Dyl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
-    <li><a href="../Output/Dyl-PrepDrawing.fr.htm">Prep Drawing</a></li>
-    <li><a href="../Output/Dyl-Revisions.fr.htm">Revisions</a></li>
-    </ul></details>
-    <details><summary>Configuration</summary><ul>
-    <li><a href="../Setup/Dyl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
-    <li><a href="../Setup/Dyl-SetUnits.fr.htm">Set Units</a></li>
-    <li><a href="../Setup/Dyl-StandardGrid.fr.htm">Standard Grid</a></li>
-    <li><a href="../Setup/Dyl-SysVars.fr.htm">System Variables</a></li>
-    </ul></details>
-    <details><summary>Dépannage</summary><ul>
-    <li><a href="../Troubleshooting/Dyl-Diagnostics.fr.htm">Diagnostics</a></li>
-    </ul></details>
-    <details><summary>Utilitaires</summary><ul>
-    <li><a href="../Utilities/Dyl-AddPrefixSuffix.fr.htm">Add Prefix / Suffix</a></li>
-    <li><a href="../Utilities/Dyl-Assistant.fr.htm">Assistant</a></li>
-    <li><a href="../Utilities/Dyl-BatchInsert.fr.htm">Batch Insert</a></li>
-    <li><a href="../Utilities/Dyl-TextFix.fr.htm">Text Fix</a></li>
-    <li><a href="../Utilities/Dyl-CountByLayers.fr.htm">Count by Layers</a></li>
-    <li><a href="../Utilities/Dyl-Dictionary.fr.htm">Dictionary</a></li>
-    <li><a href="../Utilities/Dyl-GroupCluster.fr.htm">Group Cluster</a></li>
-    <li><a href="../Utilities/Dyl-LayerColorToObject.fr.htm">Layer Color To Object</a></li>
-    <li><a href="../Utilities/Dyl-LineToPolyline.fr.htm">Line To Polyline</a></li>
-    <li><a href="../Utilities/Dyl-MultileaderList.fr.htm">Multileader List</a></li>
-    <li><a href="../Utilities/Dyl-OpenFolder.fr.htm">Open Folder</a></li>
-    <li><a href="../Utilities/Dyl-QuickAddPrefixSuffix.fr.htm">Quick Add Prefix / Suffix</a></li>
-    <li><a href="../Utilities/Dyl-QuickSelectSimilar.fr.htm">Quick Select Similar</a></li>
-    <li><a href="../Utilities/Dyl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
-    <li><a href="../Utilities/Dyl-ResetLinetypeScale.fr.htm">Reset Linetype Scale</a></li>
-    <li><a href="../Utilities/Dyl-UngroupNext.fr.htm">Ungroup Nested</a></li>
-    <li><a href="../Utilities/Dyl-ViewportToPaperSpace.fr.htm">Viewport To Paper Space</a></li>
-    </ul></details>
-    <a class="mod" href="../../LeeMac/index.htm">Exemples Lee Mac</a>
-    <a class="mod" href="../Licence.fr.htm">Licence</a>
-    </nav>
-
     <div id="footer">
-        <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; publié sous la licence publique générale GNU v3</p>
     </div>
 </body>
 

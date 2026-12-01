@@ -4,21 +4,18 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Project Files Conventions</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="../../docs.css">
 </head>
 <body>
     <div id="header">
-        <a id="home" href="../index.html" title="Home"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><g fill="#E07A1F"><path d="M-47.03,9.6 A30.95,30.95 0 0 1 -38.856,-4.914 L-37.692,-6.078 A52,52 0 0 1 -6.078,-37.692 L-4.914,-38.856 A30.95,30.95 0 0 1 9.6,-47.03 A48,48 0 0 0 -47.03,9.6 Z"/><path d="M-5.268,28.673 L8.07,15.336 L-3.187,23.514 A17.15,17.15 0 0 1 -30.222,7.056 A16.55,16.55 0 0 0 -5.268,28.673 Z"/></g><g fill="#1E9592"><path d="M47.03,-9.6 A30.95,30.95 0 0 1 38.856,4.914 L37.692,6.078 A52,52 0 0 1 6.078,37.692 L4.914,38.856 A30.95,30.95 0 0 1 -9.6,47.03 A48,48 0 0 0 47.03,-9.6 Z"/><path d="M5.268,-28.673 L-8.07,-15.336 L3.187,-23.514 A17.15,17.15 0 0 1 30.222,-7.056 A16.55,16.55 0 0 0 5.268,-28.673 Z"/></g><g fill="currentColor"><path d="M-2.652,-36.593 L-36.593,-2.652 A27.75,27.75 0 0 0 2.652,36.593 L36.593,2.652 A27.75,27.75 0 0 0 -2.652,-36.593 Z M-3.005,30.936 A19.75,19.75 0 0 1 -30.936,3.005 L3.005,-30.936 A19.75,19.75 0 0 1 30.936,-3.005 L-3.005,30.936 Z" fill-rule="evenodd"/></g></svg>DynALisp <span>Docs</span></a>
-        <a class="menu" href="#nav">Pages</a>
+        <p>DynALisp <span>Docs</span></p>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
         <nav class="set" aria-label="Docs"><a href="../../index.html">User Guide</a><span class="on">Developers</span></nav>
     </div>
     <div id="content" class="md">
-<p class="crumbs"><a href="../index.html">Developers</a><span>/</span><a href="../conventions.html">Conventions</a></p>
 <h1 id="project-files">Project Files</h1>
+<p class="devnav"><strong>Developer docs</strong> &ndash; <a href="../conventions.html">Conventions</a> &middot; <a href="../Dynalisp/index.htm">Dynalisp Module – Developer docs</a> &middot; <a href="../LeeMac/index.htm">Making A Module</a> &middot; <a href="../../index.html">User Guide</a></p>
+
 <p>The Project Files conventions of DynALisp, part of the <a href="../conventions.html">DynALisp Conventions</a>: read before changing data kept with a project (the revisions). When a new convention of this topic is agreed, add it here, with the reason for it.</p>
 <ul>
 <li>Data that belongs to a <strong>project</strong> (its revisions, the revisions of its sheets) is kept in the project itself, in a <code>DynALisp</code> folder beside the <code>.apj</code> of its Project Navigator project (<code>&lt;project&gt;\DynALisp\Revisions.csv</code>), never in a <code>Dynalisp*</code> setting or the <code>User</code> folder. The project of a drawing is the first folder holding a <code>.apj</code>, from the folder of the drawing up (<code>Remote&gt;&gt;Dyl:RevProject</code>); its sheets are the drawings of its sheet folder (<code>SheetLocation</code> of the <code>.apj</code>).</li>
@@ -33,27 +30,6 @@
 </ul>
 <p><em>Why: everyone who works on a project must see the same revisions, numbered the same way, wherever DynALisp is installed, and the data must move with the project, not with the computer. A project on a server is written by several users at once: a file read long before it is written would lose the work of the others.</em></p>
     </div>
-    <nav id="nav" aria-label="Pages">
-    <a class="mod" href="../index.html">Developers</a>
-    <details open><summary>Conventions</summary><ul>
-    <li><a href="../conventions.html">Core</a></li>
-    <li><a href="Claude.html">Claude</a></li>
-    <li><a href="Docs.html">Docs</a></li>
-    <li><a href="PresetsAndMaterials.html">Presets And Materials</a></li>
-    <li class="on"><a href="ProjectFiles.html" aria-current="page">Project Files</a></li>
-    <li><a href="Ribbon.html">Ribbon</a></li>
-    <li><a href="Simulation.html">Simulation</a></li>
-    <li><a href="SpellDictionaries.html">Spell Dictionaries</a></li>
-    <li><a href="VersionsAndUpdates.html">Versions And Updates</a></li>
-    <li><a href="Windows.html">Windows</a></li>
-    </ul></details>
-    <a class="mod" href="../Dynalisp/index.htm">Dynalisp Module</a>
-    <a class="mod" href="../LeeMac/index.htm">Making A Module</a>
-    <a class="mod" href="../../Dynalisp/Licence.htm">Licence</a>
-    </nav>
-
-    <div id="footer">
-        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../Dynalisp/Licence.htm">Licence</a></p>
-    </div>
+    <div id="footer"><p>DynALisp &ndash; released under the GNU General Public License v3</p></div>
 </body>
 </html>

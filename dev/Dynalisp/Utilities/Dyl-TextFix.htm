@@ -5,37 +5,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Text Fix &ndash; Developer docs</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
     <link rel="stylesheet" href="../../../docs.css">
 </head>
 
 <body>
     <div id="header">
-        <a id="home" href="../../index.html" title="Home"><svg class="mark" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100"><g fill="#E07A1F"><path d="M-47.03,9.6 A30.95,30.95 0 0 1 -38.856,-4.914 L-37.692,-6.078 A52,52 0 0 1 -6.078,-37.692 L-4.914,-38.856 A30.95,30.95 0 0 1 9.6,-47.03 A48,48 0 0 0 -47.03,9.6 Z"/><path d="M-5.268,28.673 L8.07,15.336 L-3.187,23.514 A17.15,17.15 0 0 1 -30.222,7.056 A16.55,16.55 0 0 0 -5.268,28.673 Z"/></g><g fill="#1E9592"><path d="M47.03,-9.6 A30.95,30.95 0 0 1 38.856,4.914 L37.692,6.078 A52,52 0 0 1 6.078,37.692 L4.914,38.856 A30.95,30.95 0 0 1 -9.6,47.03 A48,48 0 0 0 47.03,-9.6 Z"/><path d="M5.268,-28.673 L-8.07,-15.336 L3.187,-23.514 A17.15,17.15 0 0 1 30.222,-7.056 A16.55,16.55 0 0 0 5.268,-28.673 Z"/></g><g fill="currentColor"><path d="M-2.652,-36.593 L-36.593,-2.652 A27.75,27.75 0 0 0 2.652,36.593 L36.593,2.652 A27.75,27.75 0 0 0 -2.652,-36.593 Z M-3.005,30.936 A19.75,19.75 0 0 1 -30.936,3.005 L3.005,-30.936 A19.75,19.75 0 0 1 30.936,-3.005 L-3.005,30.936 Z" fill-rule="evenodd"/></g></svg>DynALisp <span>Docs</span></a>
-        <a class="menu" href="#nav">Pages</a>
+        <p>DynALisp <span>Docs</span></p>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
         <nav class="set" aria-label="Docs"><a href="../../../Dynalisp/Utilities/Dyl-TextFix.htm">User Guide</a><span class="on">Developers</span></nav>
     </div>
 
     <div id="content">
-        <p class="crumbs"><a href="../index.htm">Dynalisp Module</a><span>/</span><a href="../index.htm#utilities">Utilities</a></p>
-<h1>Text Fix</h1>
+        <h1>Text Fix</h1>
 
 <p class="note">The developer docs of Text Fix: its files and how its code works. What it does and how to use it are in its <a href="../../../Dynalisp/Utilities/Dyl-TextFix.htm">User Guide</a> page.</p>
 <div class="programs">
 <table>
 <tr class="alt"><td>Source Files</td><td><span class="fixw">Modules\Dynalisp\Apps\Utilities\Dyl-TextFix.lsp</span></td></tr>
-<tr><td>Needs</td><td><span class="fixw">Dyl:ClaudeRun</span> of <span class="fixw">DynALisp.Assistant.dll</span> (see <a href="Dyl-Assistant.htm">Assistant</a>), Claude Code installed and signed in by the user</td></tr>
+<tr><td>Needs</td><td><span class="fixw">AggioLabs:Run</span> of the plugin of the Assistant, <span class="fixw">DynALisp.Assistant.dll</span> (see <a href="Dyl-Assistant.htm">Assistant</a>), Claude Code installed and signed in by the user</td></tr>
 <tr class="alt"><td>Sends</td><td>The texts of the objects selected, to Anthropic through Claude Code; nothing is saved</td></tr>
 </table>
 </div>
 <h2>How It Works</h2>
 <div class="spacedbullets">
 <ol>
-<li><span class="fixw">c:Dyl-TextFix</span> checks that <span class="fixw">Dyl:ClaudeRun</span> is defined, then takes the objects selected before the command (right-click menu), else asks for a selection: <span class="fixw">TEXT</span>, <span class="fixw">MTEXT</span> and <span class="fixw">MULTILEADER</span>.</li>
-<li>The texts are sent together, one request for at most <span class="fixw">*ctf:batch-max*</span> texts (40) and <span class="fixw">*ctf:batch-chars*</span> characters (6000), a longer selection in a few (<span class="fixw">ctf:batches</span>). Each request is <span class="fixw">(Dyl:ClaudeRun input system "haiku" schema 180)</span>: the input <span class="fixw">{"texts":["...", ...]}</span>, the instructions <span class="fixw">*ctf:system-prompt*</span> (correct, never translate, keep terms, codes and lines, one text per text in the same order), the JSON schema <span class="fixw">*ctf:schema*</span> (an object with a <span class="fixw">texts</span> array of strings). AutoCAD waits for the answer.</li>
+<li><span class="fixw">c:Dyl-TextFix</span> checks that <span class="fixw">AggioLabs:Run</span> is defined, then takes the objects selected before the command (right-click menu), else asks for a selection: <span class="fixw">TEXT</span>, <span class="fixw">MTEXT</span> and <span class="fixw">MULTILEADER</span>.</li>
+<li>The texts are sent together, one request for at most <span class="fixw">*ctf:batch-max*</span> texts (40) and <span class="fixw">*ctf:batch-chars*</span> characters (6000), a longer selection in a few (<span class="fixw">ctf:batches</span>). Each request is <span class="fixw">(AggioLabs:Run input system "haiku" schema 180)</span>: the input <span class="fixw">{"texts":["...", ...]}</span>, the instructions <span class="fixw">*ctf:system-prompt*</span> (correct, never translate, keep terms, codes and lines, one text per text in the same order), the JSON schema <span class="fixw">*ctf:schema*</span> (an object with a <span class="fixw">texts</span> array of strings). AutoCAD waits for the answer.</li>
 <li>The answer is the JSON of its <span class="fixw">structured_output</span>, read by <span class="fixw">ctf:json-strings</span>; a request whose answer has not one text per text sent fails as a whole (its texts counted <em>failed</em>). An error that speaks of a sign-in adds that <span class="fixw">Dyl-Assistant</span> signs Claude Code in.</li>
 <li>When a text changes, the original and the corrected text are shown (<span class="fixw">Avant</span> / <span class="fixw">Apres</span>) and the command asks <span class="fixw">Appliquer la correction ? [Oui/Non/Tous/Quitter] &lt;Oui&gt;</span>: <em>Oui</em> replaces it, <em>Non</em> keeps it, <em>Tous</em> replaces it and every next correction without asking, <em>Quitter</em> stops.</li>
 <li>The corrections are written with ActiveX, so objects on locked layers are corrected too. The whole command is one undo step, and a summary gives the objects checked, corrected and failed.</li>
@@ -44,119 +39,18 @@
 <h2>The Code</h2>
 <div class="spacedbullets">
 <ul>
-<li><strong>Claude</strong> &ndash; <span class="fixw">ctf:correct-texts</span> writes the input (<span class="fixw">ctf:json-escape</span>), calls <span class="fixw">Dyl:ClaudeRun</span> and returns <span class="fixw">(T corrected ...)</span> or <span class="fixw">(nil error)</span>. No API key or token is read or kept: the sign-in is Claude Code's own (the <a href="../../conventions/Claude.html">Claude</a> convention).</li>
+<li><strong>Claude</strong> &ndash; <span class="fixw">ctf:correct-texts</span> writes the input (<span class="fixw">ctf:json-escape</span>), calls <span class="fixw">AggioLabs:Run</span> and returns <span class="fixw">(T corrected ...)</span> or <span class="fixw">(nil error)</span>. No API key or token is read or kept: the sign-in is Claude Code's own (the <a href="../../conventions/Claude.html">Claude</a> convention).</li>
 <li><strong>JSON</strong> &ndash; <span class="fixw">ctf:json-strings</span> and <span class="fixw">ctf:json-string-at</span> read the array of the answer (<span class="fixw">ctf:unicode-to-char</span> for the <span class="fixw">\uXXXX</span> escapes: any character in AutoCAD 2021 and later, <span class="fixw">?</span> outside the code page in an older one).</li>
 <li><strong>The texts</strong> &ndash; <span class="fixw">ctf:get-selection</span>, <span class="fixw">ctf:text-editable-p</span>, <span class="fixw">ctf:print-change</span> and <span class="fixw">ctf:ask-confirmation</span>, then <span class="fixw">ctf:apply-text</span> through ActiveX; <span class="fixw">ctf:process-selection</span> runs them in one undo mark.</li>
 </ul>
 </div>
 <p><span class="fixw">Dyl-Diagnostics</span> checks Claude Code when Text Fix is turned on (<span class="fixw">dg:dyl-assistant</span>).</p>
+<p><a href="../index.htm">&larr; Dynalisp developer docs</a></p>
 
     </div>
 
-    <nav id="nav" aria-label="Pages">
-    <a class="mod" href="../index.htm">Dynalisp Module</a>
-    <p class="sec">Basics</p>
-    <details><summary>Core</summary><ul>
-    <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
-    <li><a href="../Core/Dyl-StartPage.htm">Start Page</a></li>
-    <li class="window"><a href="../Core/Dyl-StartPagePreview.htm">Preview Picture</a></li>
-    <li><a href="../Core/Dyl-Settings.htm">Settings</a></li>
-    <li><a href="../Core/Dyl-Suite.htm">Startup Suite</a></li>
-    </ul></details>
-    <details><summary>Plugins</summary><ul>
-    <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
-    <li><a href="../Plugins/Core.htm">Core</a></li>
-    <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
-    <li><a href="../Plugins/Ribbon.htm">Ribbon</a></li>
-    <li><a href="../Plugins/Windows.htm">Windows</a></li>
-    </ul></details>
-    <details><summary>Conventions</summary><ul>
-    <li><a href="../Conventions/LayerNaming.htm">Layer Naming</a></li>
-    </ul></details>
-    <p class="sec">Apps</p>
-    <details><summary>Analysis</summary><ul>
-    <li><a href="../Analysis/Dyl-Simulation.htm">Simulation</a></li>
-    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.htm">Months</a></li>
-    </ul></details>
-    <details><summary>Cleaning</summary><ul>
-    <li><a href="../Cleaning/Dyl-ColorByLayer.htm">Color ByLayer</a></li>
-    <li><a href="../Cleaning/Dyl-DataLinks.htm">Data Links</a></li>
-    <li><a href="../Cleaning/Dyl-SetByBlock.htm">Fix Blocks ByBlock</a></li>
-    </ul></details>
-    <details><summary>Draw</summary><ul>
-    <li><a href="../Draw/Dyl-HatchPresets.htm">Hatch Presets</a></li>
-    <li><a href="../Draw/Dyl-Manager.htm">Manager</a></li>
-    <li><a href="../Draw/Dyl-Materials.htm">Materials</a></li>
-    <li><a href="../Draw/Dyl-MaterialAssign.htm">Assign Material</a></li>
-    <li><a href="../Draw/Dyl-QuickDraw.htm">Quick Draw</a></li>
-    <li class="window"><a href="../Draw/Dyl-AssemblyPresets.htm">Assembly Presets</a></li>
-    <li class="window"><a href="../Draw/Dyl-QuickDrawBandSettings.htm">Band Settings</a></li>
-    <li class="window"><a href="../Draw/Dyl-QuickDrawBorderSettings.htm">Border Settings</a></li>
-    <li class="window"><a href="../Draw/Dyl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
-    <li class="window"><a href="../Draw/Dyl-QuickDrawGallery.htm">Quick Draw Gallery</a></li>
-    <li class="window"><a href="../Draw/Dyl-PresetGroups.htm">Preset Groups</a></li>
-    <li><a href="../Draw/Dyl-QuickShape.htm">Quick Shape</a></li>
-    <li><a href="../Draw/Dyl-Shrinkwrap.htm">Shrinkwrap</a></li>
-    </ul></details>
-    <details><summary>Layer</summary><ul>
-    <li><a href="../Layer/Dyl-DrawOrder.htm">Draw Order</a></li>
-    <li><a href="../Layer/Dyl-LayerColorWeight.htm">Layer Color Weight</a></li>
-    <li><a href="../Layer/Dyl-LayerExportToCsv.htm">Export Layers To CSV</a></li>
-    <li><a href="../Layer/Dyl-LayerFilter.htm">Layer Filters</a></li>
-    <li><a href="../Layer/Dyl-LayerGroup.htm">Layer Groups</a></li>
-    <li><a href="../Layer/Dyl-LayerImportFiltersFromDwg.htm">Import Layer Filters</a></li>
-    <li><a href="../Layer/Dyl-LayerImportFromCsv.htm">Import Layers From CSV</a></li>
-    <li><a href="../Layer/Dyl-LayerKeys.htm">Layer Keys</a></li>
-    <li><a href="../Layer/Dyl-LayerList.htm">Layer Drawing List</a></li>
-    <li><a href="../Layer/Dyl-LayerMake.htm">Make Layers</a></li>
-    <li><a href="../Layer/Dyl-LayerPenColors.htm">Layer Pen Colors</a></li>
-    <li><a href="../Layer/Dyl-LayerPhase.htm">Layer Phase</a></li>
-    <li><a href="../Layer/Dyl-LayerTransfer.htm">Layer Transfer</a></li>
-    <li><a href="../Layer/Dyl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
-    </ul></details>
-    <details><summary>Navigate</summary><ul>
-    <li><a href="../Navigate/Dyl-SwitchDrawingScale.htm">Switch Drawing Scale</a></li>
-    </ul></details>
-    <details><summary>Output</summary><ul>
-    <li><a href="../Output/Dyl-CmdOptimizer.htm">Command Optimizer</a></li>
-    <li><a href="../Output/Dyl-PrepDrawing.htm">Prep Drawing</a></li>
-    <li><a href="../Output/Dyl-Revisions.htm">Revisions</a></li>
-    </ul></details>
-    <details><summary>Setup</summary><ul>
-    <li><a href="../Setup/Dyl-SetFilePrefs.htm">Set File Preferences</a></li>
-    <li><a href="../Setup/Dyl-SetUnits.htm">Set Units</a></li>
-    <li><a href="../Setup/Dyl-StandardGrid.htm">Standard Grid</a></li>
-    <li><a href="../Setup/Dyl-SysVars.htm">System Variables</a></li>
-    </ul></details>
-    <details><summary>Troubleshooting</summary><ul>
-    <li><a href="../Troubleshooting/Dyl-Diagnostics.htm">Diagnostics</a></li>
-    </ul></details>
-    <details open><summary>Utilities</summary><ul>
-    <li><a href="Dyl-AddPrefixSuffix.htm">Add Prefix / Suffix</a></li>
-    <li><a href="Dyl-Assistant.htm">Assistant</a></li>
-    <li><a href="Dyl-BatchInsert.htm">Batch Insert</a></li>
-    <li class="on"><a href="Dyl-TextFix.htm" aria-current="page">Text Fix</a></li>
-    <li><a href="Dyl-CountByLayers.htm">Count by Layers</a></li>
-    <li><a href="Dyl-Dictionary.htm">Dictionary</a></li>
-    <li><a href="Dyl-GroupCluster.htm">Group Cluster</a></li>
-    <li><a href="Dyl-LayerColorToObject.htm">Layer Color To Object</a></li>
-    <li><a href="Dyl-LineToPolyline.htm">Line To Polyline</a></li>
-    <li><a href="Dyl-MultileaderList.htm">Multileader List</a></li>
-    <li><a href="Dyl-OpenFolder.htm">Open Folder</a></li>
-    <li><a href="Dyl-QuickAddPrefixSuffix.htm">Quick Add Prefix / Suffix</a></li>
-    <li><a href="Dyl-QuickSelectSimilar.htm">Quick Select Similar</a></li>
-    <li><a href="Dyl-RebuildPat.htm">Rebuild Patterns</a></li>
-    <li><a href="Dyl-ResetLinetypeScale.htm">Reset Linetype Scale</a></li>
-    <li><a href="Dyl-UngroupNext.htm">Ungroup Nested</a></li>
-    <li><a href="Dyl-ViewportToPaperSpace.htm">Viewport To Paper Space</a></li>
-    </ul></details>
-    <a class="mod" href="../../LeeMac/index.htm">Making A Module</a>
-    <a class="mod" href="../../conventions.html">Conventions</a>
-    <a class="mod" href="../../../Dynalisp/Licence.htm">Licence</a>
-    </nav>
-
     <div id="footer">
-        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../../Dynalisp/Licence.htm">Licence</a></p>
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; released under the GNU General Public License v3</p>
     </div>
 </body>
 
