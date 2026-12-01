@@ -25,18 +25,14 @@
 <td><span class="fixw">DYL-HATCHPRESETS</span></td>
 </tr>
 <tr>
-<td>Requis</td>
-<td>AutoCAD 2025 ou plus récent pour Windows</td>
-</tr>
-<tr class="alt">
-<td>Licence</td>
-<td>Licence publique générale GNU v3</td>
+<td>Fenêtres</td>
+<td><a href="#window-presetgroups">Groupes de préréglages (Preset Groups)</a></td>
 </tr>
 </table>
 </div>
 <h2>Description</h2>
 <p>Gardez les hachures de vos matériaux au même endroit : motif, échelle, angle, calque et couleurs. Changez-en une, et chaque matériau qui l'utilise suit.</p>
-<figure class="shot"><img src="images/Dyl-HatchPresets-window.png" width="1100" height="890" alt="Préréglages de hachures (Hatch Presets): window"></figure>
+<figure class="shot"><img class="light" src="images/Dyl-HatchPresets-window-light.png" width="1098" height="856" alt="Préréglages de hachures (Hatch Presets): window" loading="lazy"><img class="dark" src="images/Dyl-HatchPresets-window.png" width="1098" height="856" alt="Préréglages de hachures (Hatch Presets): window" loading="lazy"></figure>
 <!-- picture: images/Dyl-HatchPresets-use.gif -->
 <h2>Utilisation</h2>
 <div class="spacedbullets">
@@ -45,6 +41,15 @@
 <li>Choisissez un préréglage de hachure, ou cliquez <strong>New</strong> ou <strong>Copy</strong>.</li>
 <li>Changez son motif, son échelle et sa clé de calque, puis cliquez <strong>OK</strong>.</li>
 </ol>
+</div>
+<h2 id="workswith">Fonctionne avec</h2>
+<div class="spacedbullets">
+<ul>
+<li><a href="Dyl-Materials.fr.htm">Matériaux</a> &ndash; les matériaux qui les utilisent</li>
+<li><a href="../Layer/Dyl-LayerKeys.fr.htm">Clés de calque</a> &ndash; le calque de chaque hachure</li>
+<li><a href="../Utilities/Dyl-RebuildPat.fr.htm">Reconstruire les motifs</a> &ndash; récupère un motif manquant</li>
+<li><a href="Dyl-Manager.fr.htm">Gestionnaire</a> &ndash; le règle dans un onglet</li>
+</ul>
 </div>
 <h2 id="window">La fenêtre</h2>
 <div class="spacedbullets">
@@ -56,6 +61,14 @@
 <li><strong>Draw legend...</strong> &ndash; dessine une case de chaque hachure choisie, avec son nom.</li>
 </ul>
 </div>
+<!-- dyl:windows -->
+<h2 id="windows">Ses fenêtres</h2>
+<h3 id="window-presetgroups">Groupes de préréglages (Preset Groups)</h3>
+<p>Classez vos préréglages et matériaux en groupes : <em>Wall</em>, <em>Section</em>, <em>Phase</em> pour les préréglages, <em>Masonry</em>, <em>Wood</em>, <em>Insulation</em> pour les matériaux.</p>
+<figure class="shot"><img class="light" src="images/Dyl-PresetGroups-window-light.png" width="698" height="547" alt="Préréglages de hachures (Hatch Presets): window" loading="lazy"><img class="dark" src="images/Dyl-PresetGroups-window.png" width="698" height="547" alt="Préréglages de hachures (Hatch Presets): window" loading="lazy"></figure>
+<figure class="shot"><img class="light" src="images/Dyl-PresetGroups-materials-light.png" width="698" height="547" alt="Préréglages de hachures (Hatch Presets): window" loading="lazy"><img class="dark" src="images/Dyl-PresetGroups-materials.png" width="698" height="547" alt="Préréglages de hachures (Hatch Presets): window" loading="lazy"></figure>
+<p class="more"><a href="Dyl-PresetGroups.fr.htm">Groupes de préréglages (Preset Groups) &rarr;</a></p>
+<!-- /dyl:windows -->
 <h2 id="parameters">Bon à savoir</h2>
 <div class="spacedbullets">
 <ul>
@@ -68,7 +81,7 @@
 <h2 id="older">Matériaux d'une version antérieure</h2>
 <p>Les matériaux de DynALisp 1.1 ou plus ancien reçoivent d'eux-mêmes leurs préréglages de hachure, vos changements gardés.</p>
 <p><a href="../index.fr.htm">&larr; Index des docs du module Dynalisp</a></p>
-    </div>
+</div>
 
     <div id="footer">
         <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; publié sous la licence publique générale GNU v3</p>
