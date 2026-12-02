@@ -128,7 +128,7 @@
 <p>The rest: <a href="conventions/Simulation.html">Conventions/Simulation.md</a>, read before changing the simulation, its zones, its climates or what it shows.</p>
 <h2 id="settings">Settings</h2>
 <ul>
-<li>Every setting is in the <strong>Settings window</strong> (<code>Dyl-Settings</code>, Settings region of <code>dynalisp.mnl</code>, <code>Modules\Dynalisp\Res\Dyl-Settings.xaml</code>), never in a separate dialog or command of its own. It holds settings only, no list of commands to run. The Assistant, a plugin of its own in the making, keeps its settings in the menu of its palette (<em>Allow Lisp</em>, see <a href="conventions/Claude.html">Claude</a>).</li>
+<li>Every setting is in the <strong>Settings window</strong> (<code>Dyl-Settings</code>, Settings region of <code>dynalisp.mnl</code>, <code>Modules\Dynalisp\Res\Dyl-Settings.xaml</code>), never in a separate dialog or command of its own. It holds settings only, no list of commands to run. The Assistant, a plugin of its own (the Aggio Labs Assistant for AutoCAD), keeps its settings in the menu of its palette (<em>Allow Lisp</em>, see <a href="conventions/Claude.html">Claude</a>).</li>
 <li>The window keeps <strong>on/off toggles</strong>, in the sections after <strong>Environment</strong>: <strong>Reactors</strong> (the master switch, then one toggle per reactor, each with a short grey description under it), <strong>Overrides</strong> (Drawing Settings, Commands, File Preferences, System variables, Display), <strong>Layer keys</strong> and <strong>Updates</strong> (Install updates automatically). A toggle with more settings has a small square <em>open</em> button that opens them in their own window, greyed out while the toggle is off.</li>
 <li>Every setting applies to <strong>all drawings</strong>, never to one drawing only: it is a <code>Dynalisp*</code> user setting (<code>getenv</code> / <code>setenv</code>). Open drawings catch up when they become current (Settings sync), applying only what changed since they last synced. Where a value can also be chosen per drawing (the draw order preset), the setting is the preferred default.</li>
 <li>Every on/off setting is <strong>off on a new installation</strong>, and on only once the user turns it on: read it with <code>(= "1" (getenv "Dynalisp..."))</code>, never <code>(/= "0" ...)</code>.</li>
@@ -223,7 +223,7 @@
 <h2 id="claude">Claude</h2>
 <ul>
 <li>A tool that asks Claude goes through Claude Code, signed in by the user, run isolated, never the API with a key of the user; it is off on a new installation, and every change it makes to a drawing is approved by the user first.</li>
-<li>The Assistant is a plugin of its own in the making (<code>AggioLabs:</code> functions, <code>AGLB</code> commands, its <code>Core</code> without AutoCAD): DynALisp is its extension, never a part of it.</li>
+<li>The Assistant is a plugin of its own, the Aggio Labs Assistant for AutoCAD (<code>Aggio-Labs/Assistant-forAutocad</code>, <code>AggioLabs:</code> functions, <code>AGLB</code> commands), installed apart: DynALisp is its extension, never a part of it, and a tool that needs it says so when it is missing.</li>
 </ul>
 <p>The rest: <a href="conventions/Claude.html">Conventions/Claude.md</a>, read before changing the Assistant, Text Fix or anything that asks Claude.</p>
 <h2 id="diagnostics">Diagnostics</h2>
