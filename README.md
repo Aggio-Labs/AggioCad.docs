@@ -1,7 +1,7 @@
 # DynALisp Docs
 
-The documentation of [DynALisp](https://github.com/samagior/DynALisp), published at
-https://samagior.github.io/DynALisp.docs/: the **User Guide** (what each tool does and how to use it) and the **Developer docs**
+The documentation of [DynALisp](https://github.com/Aggio-Labs/AggioCad), published at
+https://aggio-labs.github.io/AggioCad.docs/: the **User Guide** (what each tool does and how to use it) and the **Developer docs**
 (`dev/`: how the code works).
 
 This repository is **generated**: every push to the main branch of the DynALisp source

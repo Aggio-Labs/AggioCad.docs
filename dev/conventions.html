@@ -18,8 +18,8 @@
     </div>
     <div id="content" class="md">
 <p class="crumbs"><a href="index.html">Developers</a></p>
-<h1 id="dynalisp-conventions">DynALisp Conventions</h1>
-<p>The rules every program, window and data file of DynALisp follows. This file is the core, read for every change: the rules of the smaller topics in full, and for each larger topic its main rules and the file of <code>Conventions</code> that holds all of them, to read before changing what it covers. When a new convention is agreed, add it here or to the file of its topic, in its section, with the reason for it.</p>
+<h1 id="aggiocad-conventions">AggioCad Conventions</h1>
+<p>The rules every program, window and data file of AggioCad (formerly DynALisp) follows. This file is the core, read for every change: the rules of the smaller topics in full, and for each larger topic its main rules and the file of <code>Conventions</code> that holds all of them, to read before changing what it covers. When a new convention is agreed, add it here or to the file of its topic, in its section, with the reason for it.</p>
 <p><em>Why: this file is read for every change, so it holds only what every change must know; the rules of a topic are read when work on it starts, and a session carries only the rules of its work.</em></p>
 <table>
 <thead>
@@ -67,6 +67,14 @@
 </tr>
 </tbody>
 </table>
+<h2 id="aggiocad-and-dynalisp">AggioCad And DynALisp</h2>
+<ul>
+<li>The product is <strong>AggioCad</strong>, by Aggio Labs (repositories <code>Aggio-Labs/AggioCad.bundle</code>, <code>AggioCad</code>, <code>AggioCad.docs</code>; installed as <code>AggioCad.bundle</code>). It is the frame: <code>Contents\Resources</code> (the ribbon, <code>dynalisp.mnl</code>, the Startup Suite, the .NET plugins), the Settings, the Manager, the updates. Its tools come in modules; <strong>DynALisp</strong> is the module <code>Modules\Dynalisp</code>, beside LeeMac and gileCAD.</li>
+<li>What the user sees names the product AggioCad: the ribbon tab and its core panel, the window titles (<code>AggioCad - &lt;window&gt;</code>), the messages of the core, the setup, the releases, the docs website. A tool of the DynALisp module keeps its name and its commands (<code>Dyl-*</code>, <code>Pst-*</code>, their aliases).</li>
+<li>The names inside the code keep DynALisp for now, and are renamed one at a time, each with what it needs to carry over: the <code>Dyl:</code> functions, the <code>Dynalisp*</code> settings, the <code>DynALisp.*.dll</code> plugins, <code>dynalisp.mnl</code>, <code>DYLB.txt</code>, the menu group <code>DYNALISP</code> and the UIDs <code>RBN_DYL_*</code> of the ribbon, the saved settings (<code>DynALisp Settings &lt;date&gt;</code>, <code>DynALisp-Settings.txt</code>) and the profile <code>DynALisp</code>. A line of the core that other code reads keeps reading its former name too (<code>DynALisp loaded</code> in the clean startup, the title <code>DynALisp</code> of the tab).</li>
+<li>The branch <code>release/1.x</code> (AutoCAD 2015 to 2024) stays DynALisp 1.x.</li>
+</ul>
+<p><em>Why: DynALisp moved to Aggio Labs as AggioCad (Samuel, 2026-12-03) to hold more modules than the tools of DynALisp; renaming only what the user sees first keeps every command, setting and file of a user working, and lets each internal name be renamed with its own migration and test.</em></p>
 <h2 id="folders">Folders</h2>
 <p>Each module is a folder of <code>Contents\Modules\&lt;Module&gt;</code> (Dynalisp, LeeMac...), with these sub-folders:</p>
 <ul>
@@ -159,7 +167,7 @@
 <li><code>Dyl-UserFiles</code> lists the copies, resets them, or makes one the default (how an edit is published to the committed defaults).</li>
 <li>What DynALisp records for the user, that is not a copy of a default (the active time, the pins, the previews chosen and the tasks not shared of the Start page, <code>Activity.cs</code>, <code>Previews.cs</code>, <code>Tasks.cs</code>), goes in a folder of its own under <code>User</code> (<code>User\Start</code>): kept with the user's files by Saved settings and the setup, never listed by <code>Dyl-UserFiles</code>, never made a default, never in a report.</li>
 <li>
-<p><strong>Saved settings</strong> are a <code>DynALisp Settings &lt;date&gt;</code> folder: <code>DynALisp-Settings.txt</code> (the <code>Dynalisp*</code> user settings as <code>Name=Value</code> lines), <code>User\</code> and <code>Modules\MyTools\</code>. Export settings / Import settings of Dyl-UserFiles (<code>Dyl:SetsExport</code> / <code>Dyl:SetsImport</code>), the uninstall and the setup read and write the same format: change <code>dynalisp.mnl</code> and <code>Installer\DynALisp.iss</code> together. A setting that only means something on this computer (a stamp, a profile name, a path) goes in <code>*dyl:setslocal*</code> and <code>LocalSettings</code>, never saved.</p>
+<p><strong>Saved settings</strong> are a <code>DynALisp Settings &lt;date&gt;</code> folder: <code>DynALisp-Settings.txt</code> (the <code>Dynalisp*</code> user settings as <code>Name=Value</code> lines), <code>User\</code> and <code>Modules\MyTools\</code>. Export settings / Import settings of Dyl-UserFiles (<code>Dyl:SetsExport</code> / <code>Dyl:SetsImport</code>), the uninstall and the setup read and write the same format: change <code>dynalisp.mnl</code> and <code>Installer\AggioCad.iss</code> together. A setting that only means something on this computer (a stamp, a profile name, a path) goes in <code>*dyl:setslocal*</code> and <code>LocalSettings</code>, never saved.</p>
 </li>
 <li>
 <p>A data file read again and again (the presets, the layer keys) is <strong>kept in memory</strong> with the date and size of its files (<code>*pst:readcache*</code>, <code>*lk:readcache*</code>), read again only when one changed, and dropped by every writer of DynALisp (<code>Remote&gt;&gt;Dyl:PresetWrite</code>, <code>Remote&gt;&gt;Dyl:LayerKeyWrite</code>, <code>Remote&gt;&gt;Dyl:GroupsWriteOf</code>). A cache never outlives a change it cannot see: a file changed by hand or by another drawing has another date or size.</p>

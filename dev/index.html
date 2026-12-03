@@ -17,19 +17,19 @@
         <nav class="set" aria-label="Docs"><a href="../index.html">User Guide</a><span class="on">Developers</span></nav>
     </div>
     <div id="content" class="md">
-<h1 id="_1"><img alt="DynALisp Banner" src="../images/dynalisp-banner.svg" title="DynALisp Banner" /></h1>
+<h1 id="_1"><img alt="AggioCad" src="../images/dynalisp-banner.svg" title="AggioCad, formerly DynALisp" /></h1>
 <p><a href="https://discord.gg/hP2UEVpK"><img alt="Discord Server" src="https://img.shields.io/discord/1181042941859467284?logo=discord&amp;logoColor=white" /></a>
 <a href="http://www.gnu.org/licenses/gpl-3.0"><img alt="Licence" src="https://img.shields.io/badge/License-GPL%20v3-blue.svg?" /></a>
 <a href="https://claude.com/claude-code"><img alt="Powered by Claude" src="https://img.shields.io/badge/Powered%20by-Claude-D97757?logo=claude&amp;logoColor=white" /></a></p>
 <p>&nbsp;</p>
-<p>The source of DynALisp, an open source AutoCAD plugin and development platform written in AutoLISP / Visual LISP, with .NET plugins where Lisp falls short. This page is for <strong>programmers and power users</strong>: how DynALisp is built, how to run it from a git clone, how to add your own tools, build its plugins and contribute.</p>
-<p>To install DynALisp and use its tools, go to <strong><a href="https://github.com/samagior/DynALisp">DynALisp</a></strong> (the setup and the releases) and the <strong><a href="https://samagior.github.io/DynALisp.docs/">User Guide</a></strong>.</p>
+<p>The source of <strong>AggioCad</strong> (formerly DynALisp), the open source AutoCAD plugin and development platform of Aggio Labs, written in AutoLISP / Visual LISP, with .NET plugins where Lisp falls short. AggioCad is the frame (the ribbon, the settings, the Startup Suite, the updates, the .NET plugins) and its tools come in modules: <strong>DynALisp</strong>, the tools that made DynALisp, is now one of them, beside LeeMac and gileCAD. This page is for <strong>programmers and power users</strong>: how AggioCad is built, how to run it from a git clone, how to add your own tools, build its plugins and contribute.</p>
+<p>To install AggioCad and use its tools, go to <strong><a href="https://github.com/Aggio-Labs/AggioCad">AggioCad</a></strong> (the setup and the releases) and the <strong><a href="https://aggio-labs.github.io/AggioCad.docs/">User Guide</a></strong>.</p>
 <blockquote>
-<p><strong>Warning: DynALisp is under heavy development.</strong> Installing it is not recommended in its current state: commands, settings, data files and the APIs of its modules still change without notice, and <code>main</code> can break what you built on it. If you install it or build on it anyway, you do so at your own risk.</p>
+<p><strong>Warning: AggioCad is under heavy development.</strong> Installing it is not recommended in its current state: commands, settings, data files and the APIs of its modules still change without notice, and <code>main</code> can break what you built on it. If you install it or build on it anyway, you do so at your own risk.</p>
 </blockquote>
 <p>&nbsp;</p>
 <h2 id="overview">Overview</h2>
-<p>DynALisp ships as an Autodesk plugin bundle (<code>DynALisp.bundle</code>): AutoCAD loads it from its plugins folder, with its ribbon, its .NET plugins and <code>dynalisp.mnl</code>, which loads every module. On top of the tools it ships, it is a frame for your own:</p>
+<p>AggioCad ships as an Autodesk plugin bundle (<code>AggioCad.bundle</code>): AutoCAD loads it from its plugins folder, with its ribbon, its .NET plugins and <code>dynalisp.mnl</code>, which loads every module. On top of the tools it ships, it is a frame for your own:</p>
 <ul>
 <li><strong>Modules</strong> - each collection of tools is a module folder under <code>Contents\Modules</code>, loaded and indexed the same way. Add yours beside the others.</li>
 <li><strong>The Startup Suite</strong> - an index of every command, built from the Lisp files: each tool can be turned on or off, renamed with aliases and given a docs page, without touching its code (<code>Dyl-Suite</code>).</li>
@@ -53,14 +53,23 @@
 <h2 id="install-from-source">Install From Source</h2>
 <ol>
 <li>Close AutoCAD.</li>
-<li>Clone the repository into the AutoCAD plugins folder, as <code>DynALisp.bundle</code>:</li>
+<li>Clone the repository into the AutoCAD plugins folder, as <code>AggioCad.bundle</code>:</li>
 </ol>
 <p><code>powershell
-   git clone https://github.com/samagior/DynALisp.bundle.git "$env:APPDATA\Autodesk\ApplicationPlugins\DynALisp.bundle"</code></p>
+   git clone https://github.com/Aggio-Labs/AggioCad.bundle.git "$env:APPDATA\Autodesk\ApplicationPlugins\AggioCad.bundle"</code></p>
 <ol start="3">
-<li>Start AutoCAD and accept the security prompt if it asks to load DynALisp.</li>
+<li>Start AutoCAD and accept the security prompt if it asks to load AggioCad.</li>
 </ol>
 <p><strong>Updates:</strong> <code>git pull</code>, then restart AutoCAD. The setup never installs over a git clone, and the automatic updates are off for one. A clone holds what the setup leaves out: the <code>Docs</code> and <code>DevDocs</code> folders, the <code>Installer</code> sources and the VS Code workspace.</p>
+<h3 id="moving-from-dynalisp">Moving From DynALisp</h3>
+<p>The repositories moved from <code>samagior</code> to Aggio-Labs (<code>DynALisp.bundle</code> is now <code>AggioCad.bundle</code>), and the folder of a git clone is now <code>AggioCad.bundle</code>. To move a clone of DynALisp:</p>
+<ol>
+<li>Close AutoCAD, and check that the old clone has nothing left to commit or push (<code>git status</code>).</li>
+<li>Clone <code>AggioCad.bundle</code> as above.</li>
+<li>Copy your own files from the old <code>DynALisp.bundle</code> into the new folder: the <code>User</code> folder, and <code>Contents\Modules\MyTools</code> if you have one (git ignores both).</li>
+<li>Move the old <code>DynALisp.bundle</code> out of <code>ApplicationPlugins</code>: AutoCAD would load both, with the same ribbon and commands. Delete it once AggioCad works.</li>
+</ol>
+<p>The commands keep their names (<code>Dyl-*</code>, <code>Pst-*</code> and their aliases), and so do your settings.</p>
 <p>&nbsp;</p>
 <h2 id="commands-for-power-users">Commands For Power Users</h2>
 <p>Type <code>Dyl</code> in the command line to list the main commands. Those that customize DynALisp or help work on it:</p>
@@ -181,7 +190,7 @@
 <td>The docs switch and index (<code>BuildDocs.py</code>) and the docs website (<code>BuildSite.py</code>)</td>
 </tr>
 <tr>
-<td><code>DynALisp.iss</code>, <code>Build.ps1</code></td>
+<td><code>AggioCad.iss</code>, <code>Build.ps1</code></td>
 <td>The setup (Inno Setup) and its build script</td>
 </tr>
 </tbody>
@@ -212,7 +221,7 @@ dotnet test Installer\Simulation\Tests
 </ul>
 <p>Run <code>python Installer\Ribbon\BuildRibbon.py</code> after adding, renaming or removing a tool: it warns about a main command missing from <code>Ribbon.csv</code> or without an icon, and draws the pictures of the panels for the Ribbon docs page. <code>--sheet &lt;file.png&gt;</code> draws every icon on the light and the dark ribbon, to review them. Restart AutoCAD to see the new ribbon.</p>
 <h3 id="the-docs">The Docs</h3>
-<p>The docs are edited here, in the <code>Docs</code> (User Guide) and <code>DevDocs</code> (Developer docs) folders of each module; <a href="conventions/Docs.html">Conventions/Docs.md</a> says what goes in each. After editing a page, run <code>python Installer\Docs\BuildDocs.py</code>: it writes the language switch, links each page to the pages of its language, reports the broken links and writes <code>Contents\Resources\DocsPages.txt</code>. A push publishes them: <code>.github/workflows/docs.yml</code> builds the website with <code>BuildSite.py</code> and pushes it to the public repository <a href="https://github.com/samagior/DynALisp.docs">DynALisp.docs</a>, served at <strong>https://samagior.github.io/DynALisp.docs/</strong>. This README and the conventions are its developer home.</p>
+<p>The docs are edited here, in the <code>Docs</code> (User Guide) and <code>DevDocs</code> (Developer docs) folders of each module; <a href="conventions/Docs.html">Conventions/Docs.md</a> says what goes in each. After editing a page, run <code>python Installer\Docs\BuildDocs.py</code>: it writes the language switch, links each page to the pages of its language, reports the broken links and writes <code>Contents\Resources\DocsPages.txt</code>. A push publishes them: <code>.github/workflows/docs.yml</code> builds the website with <code>BuildSite.py</code> and pushes it to the public repository <a href="https://github.com/Aggio-Labs/AggioCad.docs">DynALisp.docs</a>, served at <strong>https://aggio-labs.github.io/AggioCad.docs/</strong>. This README and the conventions are its developer home.</p>
 <p>The pictures of the windows are drawn without AutoCAD by <code>Installer\Windows\Shots</code> (a row of <code>Shots.csv</code> each), on Windows or by the <code>windows.yml</code> workflow.</p>
 <h3 id="the-setup">The Setup</h3>
 <p>To build it on your computer: <code>powershell -ExecutionPolicy Bypass -File Installer\Build.ps1</code> (output in <code>Releases</code>). It installs only the files git knows.</p>
@@ -223,14 +232,14 @@ dotnet test Installer\Simulation\Tests
 <li><strong>Branches.</strong> <code>main</code> always loads in AutoCAD. Work of several steps goes on a branch made from <code>main</code>: <code>feature/&lt;name&gt;</code>, <code>fix/&lt;name&gt;</code> or <code>refactor/&lt;name&gt;</code>. The changes of a period of work are tried in AutoCAD together, then merged into <code>main</code> as one pull request.</li>
 <li><strong>Commits.</strong> One commit per step that is done and leaves DynALisp loading, staged by path (never <code>git add -A</code>). A tool is committed whole: its Lisp file, its docs pages, its rows of <code>StartupSuite.csv</code> and <code>Aliases.csv</code>, its ribbon row. A rename is a commit of its own.</li>
 <li><strong>Diagnostics.</strong> A tool that adds a startup step, a reactor, a data file or a setting adds its check to <code>Dyl-Diagnostics</code>.</li>
-<li><strong>Problems.</strong> Users report them on the <a href="https://github.com/samagior/DynALisp/issues">issues of DynALisp</a>, with the report of <code>Dyl-Diagnostics</code>.</li>
+<li><strong>Problems.</strong> Users report them on the <a href="https://github.com/Aggio-Labs/AggioCad/issues">issues of DynALisp</a>, with the report of <code>Dyl-Diagnostics</code>.</li>
 </ul>
 <h3 id="releasing-a-version">Releasing a Version</h3>
 <ol>
 <li>Raise <code>AppVersion</code> in <code>PackageContents.xml</code> and turn the <code>## Next</code> section of <code>CHANGELOG.md</code> and <code>CHANGELOG.fr.md</code> into its <code>## &lt;version&gt; - &lt;date&gt;</code> section, in a commit of its own. A change that users see adds its <code>### &lt;title&gt;</code> to <code>## Next</code> (both files) when it is merged: what they can do now and where to find it, with a picture and a link to its docs page (the format is at the top of <code>CHANGELOG.md</code>).</li>
 <li>Push a tag of that version: <code>git tag v2.1</code>, then <code>git push origin v2.1</code> (1.x versions are tagged on <code>release/1.x</code>).</li>
 </ol>
-<p>The release workflow checks the tag against <code>AppVersion</code>, builds the setup and publishes the release to the public <a href="https://github.com/samagior/DynALisp">DynALisp</a> repository: the setup, <code>CHANGELOG.md</code> and <code>CHANGELOG.fr.md</code> as files, the section of the version as notes (its pictures and links pointed to the docs website). Dyl-Info and the automatic updates read that release without signing in to GitHub. The workflow needs the <code>RELEASE_TOKEN</code> secret: a fine-grained token with <strong>Contents: Read and write</strong> on the releases repository only (renew it when it expires, then run the workflow by hand with the tag).</p>
+<p>The release workflow checks the tag against <code>AppVersion</code>, builds the setup and publishes the release to the public <a href="https://github.com/Aggio-Labs/AggioCad">DynALisp</a> repository: the setup, <code>CHANGELOG.md</code> and <code>CHANGELOG.fr.md</code> as files, the section of the version as notes (its pictures and links pointed to the docs website). Dyl-Info and the automatic updates read that release without signing in to GitHub. The workflow needs the <code>RELEASE_TOKEN</code> secret: a fine-grained token with <strong>Contents: Read and write</strong> on the releases repository only (renew it when it expires, then run the workflow by hand with the tag).</p>
 <p>&nbsp;</p>
 <h2 id="powered-by-claude">Powered By Claude</h2>
 <p><a href="https://claude.com/claude-code"><img alt="Claude" src="https://img.shields.io/badge/Claude-Anthropic-D97757?logo=claude&amp;logoColor=white&amp;style=for-the-badge" /></a></p>
