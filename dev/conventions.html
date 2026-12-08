@@ -124,7 +124,7 @@
 <p><em>Why: a drawing whose startup stopped halfway (an error in a file just changed) said <em>Unknown command</em> to SAVE, and a new drawing could not be saved at all; an error in a prep step must never cost the user their work. Giving the 11 commands back and undefining them again in every drawing took a third of a second at each startup.</em></p>
 <h2 id="presets-and-materials">Presets And Materials</h2>
 <ul>
-<li>The preset tools (Quick Draw, Quick Shape, the assemblies, the materials, the hatch presets) share one preset window, in .NET (<code>Installer\Core\Data\PresetTab.cs</code>, shown by <code>Installer\Windows\Engine\Presets.cs</code>): the same list and buttons for every tool. <code>Remote\Dyl-Presets.lsp</code> reads and writes their presets and runs them as commands.</li>
+<li>The preset tools (Quick Draw, Quick Shape, the assemblies, the materials, the hatch presets) share the preset engine (<code>Remote\Dyl-Presets.lsp</code>): one window, the same list and buttons for every tool.</li>
 <li>What an object is made of is a <strong>material</strong> (<code>mt-*</code>, <code>Materials.csv</code>), how it is hatched a <strong>hatch preset</strong> (<code>hp-*</code>, <code>HatchPresets.csv</code>), each shared by id; how a preset draws it (its method, border, hatch, band settings) belongs to the preset, never to its material.</li>
 <li>An object made of a material carries the id of its material (the <code>DYNALISP</code> extended data), never its values; the data of a material are in SI units, never made up.</li>
 </ul>
