@@ -16,10 +16,11 @@
         <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../../images/aggiocad-logo-dark.svg"><img src="../../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
         <a class="menu" href="#nav">Pages</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+        <nav class="set" aria-label="Docs"><a href="../../../Dynalisp/Draw/Dyl-AssemblyPresets.htm">User Guide</a><span class="on">Developers</span><a href="../../../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a></nav>
     </div>
 
     <div id="content">
-        <p class="crumbs"><a href="../index.htm">DynALisp</a><span>/</span><a href="../index.htm#draw">Draw</a><span>/</span><a href="Dyl-QuickDraw.htm">Quick Draw</a></p>
+        <p class="crumbs"><a href="../index.htm">Dynalisp Module</a><span>/</span><a href="../index.htm#draw">Draw</a><span>/</span><a href="Dyl-QuickDraw.htm">Quick Draw</a></p>
 <h1>Assembly Presets</h1>
 
 <p class="note">The developer docs of Assembly Presets: its files and how its code works. What it does and how to use it are in its <a href="../../../Dynalisp/Draw/Dyl-AssemblyPresets.htm">User Guide</a> page.</p>
@@ -61,7 +62,7 @@ P:mt-WoodFiberBatt:140::::1:mt-WoodFrame~23
                              ; load-bearing, a framing of Wood Frame on 23 % of its area
 P:mt-ExtrudedPolystyrene:50:::::::1
                              ; the low permeance layer</pre></div>
-<p>Each layer is <span class="fixw">P:material:thickness</span> (an older file also has <span class="fixw">S::thickness</span>, a Space, and <span class="fixw">L:key:</span>, a Line, which <span class="fixw">Dyl:QuickDrawAsmFix</span> turns into a layer of <span class="fixw">mt-Void</span> and into the lines of the assembly); a layer can have four more fields: its hatch, its own band settings and its own border, the values of each divided by <span class="fixw">~</span>, and <span class="fixw">1</span> for a load-bearing layer (the structural layer up to AggioCad 1.1, one at most then); then four fields of what the layer is: its framing <span class="fixw">id~percent</span> (the material of the framing of a discontinuous layer and its share of the area, more than 0 and less than 100, <span class="fixw">Remote&gt;&gt;Dyl:MaterialShare-p</span>), and <span class="fixw">1</span> for Variable thickness and Low permeance; every layer without a framing is continuous. The hatch is its layer key (<span class="fixw">""</span>: the hatch layer key of its material) alone, or <span class="fixw">key~on~bco~bcv~blo~blt~bso~bsc~bwo~bwt~bto~btr</span> when it has no hatch (<em>Has a hatch</em> off, <span class="fixw">0</span>: drawn as a space, its border kept) or overrides a property (<span class="fixw">Remote&gt;&gt;Dyl:MaterialLayerHatchStr</span>; the color written with dots, as the border); <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayers</span> gives it as the 8th item of the layer, on and the 10 overrides. The band settings are <span class="fixw">on~hatch~ends~extension~angle~corners~miter~lap~joints~msw~mfc~mor~moa~mof</span> (the keys of <span class="fixw">*mt:bandwindows*</span>, then the scale and the origin of the hatch: Scale by width, width factor, Origin on line, X, Y; hatch <span class="fixw">Line</span>, <span class="fixw">Edge</span> or <span class="fixw">Origin</span>; an older file has the first nine, the scale and origin then off, <span class="fixw">*mt:layerscale*</span>, or a tenth value <span class="fixw">Edge</span>, read as the hatch on <span class="fixw">Edge</span>; off <span class="fixw">0</span>, kept when they are not the defaults (<span class="fixw">AsmWindow.LayerBand</span>, then <span class="fixw">*mt:layerscale*</span>), for when they are on again), the border <span class="fixw">on~key</span>, or <span class="fixw">on~key~bco~bcv~blo~blt~bso~bsc~bwo~bwt~bto~btr</span> when it overrides a property of its key (the border tiles of <span class="fixw">*mt:bordertiles*</span>, as the border of a preset; the commas of a color <span class="fixw">r,g,b</span> written as dots, <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayerBorderStr</span>, and read back as commas; kept off when its key is not the one a new layer gets or a property is overridden). The empty fields at the end are left out, so an older layer reads and writes as before. <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayers</span> reads the text and drops the items that are not valid; <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayersStr</span> writes it; <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayersText</span> gives a summary of them (<em>3 layers</em>). <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayers</span> gives a layer as <span class="fixw">(kind ref thickness hatch-key band border bearing hatch framing variable low-perm)</span>, the framing <span class="fixw">(id percent)</span>, the flags <span class="fixw">"1"</span> or <span class="fixw">nil</span>.</p>
+<p>Each layer is <span class="fixw">P:material:thickness</span> (an older file also has <span class="fixw">S::thickness</span>, a Space, and <span class="fixw">L:key:</span>, a Line, which <span class="fixw">Dyl:QuickDrawAsmFix</span> turns into a layer of <span class="fixw">mt-Void</span> and into the lines of the assembly); a layer can have four more fields: its hatch, its own band settings and its own border, the values of each divided by <span class="fixw">~</span>, and <span class="fixw">1</span> for a load-bearing layer (the structural layer up to DynALisp 1.1, one at most then); then four fields of what the layer is: its framing <span class="fixw">id~percent</span> (the material of the framing of a discontinuous layer and its share of the area, more than 0 and less than 100, <span class="fixw">Remote&gt;&gt;Dyl:MaterialShare-p</span>), and <span class="fixw">1</span> for Variable thickness and Low permeance; every layer without a framing is continuous. The hatch is its layer key (<span class="fixw">""</span>: the hatch layer key of its material) alone, or <span class="fixw">key~on~bco~bcv~blo~blt~bso~bsc~bwo~bwt~bto~btr</span> when it has no hatch (<em>Has a hatch</em> off, <span class="fixw">0</span>: drawn as a space, its border kept) or overrides a property (<span class="fixw">Remote&gt;&gt;Dyl:MaterialLayerHatchStr</span>; the color written with dots, as the border); <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayers</span> gives it as the 8th item of the layer, on and the 10 overrides. The band settings are <span class="fixw">on~hatch~ends~extension~angle~corners~miter~lap~joints~msw~mfc~mor~moa~mof</span> (the keys of <span class="fixw">*mt:bandwindows*</span>, then the scale and the origin of the hatch: Scale by width, width factor, Origin on line, X, Y; hatch <span class="fixw">Line</span>, <span class="fixw">Edge</span> or <span class="fixw">Origin</span>; an older file has the first nine, the scale and origin then off, <span class="fixw">*mt:layerscale*</span>, or a tenth value <span class="fixw">Edge</span>, read as the hatch on <span class="fixw">Edge</span>; off <span class="fixw">0</span>, kept when they are not the defaults (<span class="fixw">AsmWindow.LayerBand</span>, then <span class="fixw">*mt:layerscale*</span>), for when they are on again), the border <span class="fixw">on~key</span>, or <span class="fixw">on~key~bco~bcv~blo~blt~bso~bsc~bwo~bwt~bto~btr</span> when it overrides a property of its key (the border tiles of <span class="fixw">*mt:bordertiles*</span>, as the border of a preset; the commas of a color <span class="fixw">r,g,b</span> written as dots, <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayerBorderStr</span>, and read back as commas; kept off when its key is not the one a new layer gets or a property is overridden). The empty fields at the end are left out, so an older layer reads and writes as before. <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayers</span> reads the text and drops the items that are not valid; <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayersStr</span> writes it; <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayersText</span> gives a summary of them (<em>3 layers</em>). <span class="fixw">Remote&gt;&gt;Dyl:MaterialLayers</span> gives a layer as <span class="fixw">(kind ref thickness hatch-key band border bearing hatch framing variable low-perm)</span>, the framing <span class="fixw">(id percent)</span>, the flags <span class="fixw">"1"</span> or <span class="fixw">nil</span>.</p>
 <p>The Border lines (column 4: the two faces, the ends and the joints of the band) and the Dividing lines (column 5: between two layers) are each <span class="fixw">on~key</span> or <span class="fixw">on~key~bco~bcv~blo~blt~bso~bsc~bwo~bwt~bto~btr</span>, as the border of a layer: <span class="fixw">Remote&gt;&gt;Dyl:MaterialLines</span> reads them (12 values; empty, an older file: off, no key), <span class="fixw">Remote&gt;&gt;Dyl:MaterialLinesStr</span> writes them. <span class="fixw">Dyl:QuickDrawAsmFix</span> gives the key of the first Line layer of an older file on a face to the Border lines and that of the first one between two layers to the Dividing lines, both on, when the row has none. <span class="fixw">Dyl:QuickDrawAsmRow</span> gives the row of the assembly of a preset (or of the layers of an older preset), <span class="fixw">Dyl:QuickDrawAsmLayers</span> its layers and <span class="fixw">Dyl:QuickDrawAsmLines</span> its two lines.</p>
 <h2>The Window</h2>
 <div class="spacedbullets">
@@ -96,24 +97,7 @@ P:mt-ExtrudedPolystyrene:50:::::::1
     </div>
 
     <nav id="nav" aria-label="Pages">
-    <a class="space" href="../../../Dynalisp/Draw/Dyl-AssemblyPresets.htm">&larr; Back to the User Guide</a>
-    <a class="mod" href="../../index.html">Developers</a>
-    <a class="mod" href="../../readme.html">Read me</a>
-    <details class="top"><summary>Conventions</summary><ul>
-    <li><a href="../../conventions.html">Core</a></li>
-    <li><a href="../../conventions/Claude.html">Claude</a></li>
-    <li><a href="../../conventions/Docs.html">Docs</a></li>
-    <li><a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
-    <li><a href="../../conventions/ProjectFiles.html">Project Files</a></li>
-    <li><a href="../../conventions/Ribbon.html">Ribbon</a></li>
-    <li><a href="../../conventions/Simulation.html">Simulation</a></li>
-    <li><a href="../../conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
-    <li><a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
-    <li><a href="../../conventions/Windows.html">Windows</a></li>
-    </ul></details>
-    <p class="sec mods">Modules</p>
-    <a class="mod sub" href="../index.htm">DynALisp</a>
-    <div class="modtree">
+    <a class="mod" href="../index.htm">Dynalisp Module</a>
     <p class="sec">Basics</p>
     <details><summary>Core</summary><ul>
     <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
@@ -210,9 +194,8 @@ P:mt-ExtrudedPolystyrene:50:::::::1
     <li><a href="../Utilities/Dyl-UngroupNext.htm">Ungroup Nested</a></li>
     <li><a href="../Utilities/Dyl-ViewportToPaperSpace.htm">Viewport To Paper Space</a></li>
     </ul></details>
-    </div>
-    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
-    <a class="mod news" href="../../whats-new.html">What's New</a>
+    <a class="mod" href="../../LeeMac/index.htm">Making A Module</a>
+    <a class="mod" href="../../conventions.html">Conventions</a>
     <a class="mod" href="../../../Dynalisp/Licence.htm">Licence</a>
     </nav>
 

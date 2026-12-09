@@ -14,6 +14,7 @@
         <a id="home" href="index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../images/aggiocad-logo-dark.svg"><img src="../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
         <a class="menu" href="#nav">Pages</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+        <nav class="set" aria-label="Docs"><a href="../index.html">User Guide</a><span class="on">Developers</span><a href="../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a></nav>
     </div>
     <div id="content" class="md">
 <p class="crumbs"><a href="index.html">Developers</a></p>
@@ -187,7 +188,6 @@
 <ul>
 <li>The version is the <code>AppVersion</code> of <code>PackageContents.xml</code>, and only there; raise it with its <code>CHANGELOG.md</code> section, in a commit of its own.</li>
 <li><code>CHANGELOG.md</code> (and <code>CHANGELOG.fr.md</code>) is <strong>What's New</strong>, for the users only: a change they see adds its <code>### &lt;kind&gt;: &lt;title&gt;</code> (<code>New</code>, <code>Change</code> or <code>Fix</code>) and a few lines that say what they gain, then where to find it (a new feature told the most, a fix in its title and one sentence at most), to <code>## Next</code> when it is merged, a picture only when it shows what the text cannot (shown at its true size, never enlarged), no link; never how the code changed.</li>
-<li><code>CHANGELOG.dev.md</code> is <strong>What's New for Developers</strong>: each pull request adds its <code>### #&lt;number&gt; &lt;title&gt;</code> section and a line per change to its <code>## Next</code> when it is merged, in English, what users see or not.</li>
 <li>DynALisp 2.0 runs in AutoCAD 2025 and later; 1.x, for AutoCAD 2015 to 2024, lives on the branch <code>release/1.x</code> (fixes only).</li>
 <li>A .NET plugin is built for .NET 8 (AutoCAD 2025 and 2026) and for .NET 10 (AutoCAD 2027 and later, <code>Net10</code>), both committed; the Lisp checks its function is defined before using it.</li>
 <li>The core of DynALisp in .NET (<code>Installer\Core</code>, <code>DynALisp.Core.dll</code>) takes over from Lisp one step at a time; each of its functions gives what the Lisp code it replaces gives (checked against witness files taken in AutoCAD, <code>Installer\Core\Tests\Witness</code>), and that code stays for when it is not loaded, except the windows of the Manager and the Settings window, whose Lisp goes once they are in .NET.</li>
@@ -252,10 +252,8 @@
 <p>The rest: <a href="conventions/SpellDictionaries.html">Conventions/SpellDictionaries.md</a>, read before changing a spell dictionary.</p>
     </div>
     <nav id="nav" aria-label="Pages">
-    <a class="space" href="../index.html">&larr; Back to the User Guide</a>
     <a class="mod" href="index.html">Developers</a>
-    <a class="mod" href="readme.html">Read me</a>
-    <details class="top" open><summary>Conventions</summary><ul>
+    <details open><summary>Conventions</summary><ul>
     <li class="on"><a href="conventions.html" aria-current="page">Core</a></li>
     <li><a href="conventions/Claude.html">Claude</a></li>
     <li><a href="conventions/Docs.html">Docs</a></li>
@@ -267,10 +265,8 @@
     <li><a href="conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
     <li><a href="conventions/Windows.html">Windows</a></li>
     </ul></details>
-    <p class="sec mods">Modules</p>
-    <a class="mod sub" href="Dynalisp/index.htm">DynALisp</a>
-    <a class="mod sub" href="LeeMac/index.htm">LeeMac</a>
-    <a class="mod news" href="whats-new.html">What's New</a>
+    <a class="mod" href="Dynalisp/index.htm">Dynalisp Module</a>
+    <a class="mod" href="LeeMac/index.htm">Making A Module</a>
     <a class="mod" href="../Dynalisp/Licence.htm">Licence</a>
     </nav>
 

@@ -16,10 +16,11 @@
         <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../../images/aggiocad-logo-dark.svg"><img src="../../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
         <a class="menu" href="#nav">Pages</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+        <nav class="set" aria-label="Docs"><a href="../../../Dynalisp/Plugins/CleanStartup.htm">User Guide</a><span class="on">Developers</span><a href="../../../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a></nav>
     </div>
 
     <div id="content">
-        <p class="crumbs"><a href="../index.htm">DynALisp</a><span>/</span><a href="../index.htm#plugins">Plugins</a></p>
+        <p class="crumbs"><a href="../index.htm">Dynalisp Module</a><span>/</span><a href="../index.htm#plugins">Plugins</a></p>
 <h1>Clean Startup</h1>
 
 <p class="note">The developer docs of Clean Startup: its files and how its code works. What it does and how to use it are in its <a href="../../../Dynalisp/Plugins/CleanStartup.htm">User Guide</a> page.</p>
@@ -33,10 +34,10 @@
 <h2>How It Works</h2>
 <div class="spacedbullets">
 <ol>
-<li>The plugin reads <span class="fixw">DynalispCleanStartup</span> itself when it loads: it never relies on a Lisp call made while AggioCad loads.</li>
+<li>The plugin reads <span class="fixw">DynalispCleanStartup</span> itself when it loads: it never relies on a Lisp call made while DynALisp loads.</li>
 <li>It waits until AutoCAD has started: DynALisp loaded, no command running, and the command line quiet for 2 seconds.</li>
 <li>AutoCAD has no API for its command line: the plugin finds, by reflection, the list the command line shows (<span class="fixw">CommandLineViewModel.HistoryCollection</span> of <span class="fixw">AcWindows.dll</span>, the same in AutoCAD 2015 to 2027). In a version where it is not found, or is not a list, it does nothing.</li>
-<li>The lines of the startup are blanked, but the <em>Drawing created using...</em> line, the lines of AggioCad (<em>DynALisp loaded...</em>, <span class="fixw">--&gt;</span>) and every line reporting an error or a warning, which are moved to the end. The F2 text window keeps the whole log.</li>
+<li>The lines of the startup are blanked, but the <em>Drawing created using...</em> line, the lines of DynALisp (<em>DynALisp loaded...</em>, <span class="fixw">--&gt;</span>) and every line reporting an error or a warning, which are moved to the end. The F2 text window keeps the whole log.</li>
 <li><span class="fixw">Dyl:CleanStartup</span> is its Lisp function: the Settings window checks it before showing the toggle, greyed out when the plugin is not loaded.</li>
 </ol>
 </div>
@@ -44,24 +45,7 @@
     </div>
 
     <nav id="nav" aria-label="Pages">
-    <a class="space" href="../../../Dynalisp/Plugins/CleanStartup.htm">&larr; Back to the User Guide</a>
-    <a class="mod" href="../../index.html">Developers</a>
-    <a class="mod" href="../../readme.html">Read me</a>
-    <details class="top"><summary>Conventions</summary><ul>
-    <li><a href="../../conventions.html">Core</a></li>
-    <li><a href="../../conventions/Claude.html">Claude</a></li>
-    <li><a href="../../conventions/Docs.html">Docs</a></li>
-    <li><a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
-    <li><a href="../../conventions/ProjectFiles.html">Project Files</a></li>
-    <li><a href="../../conventions/Ribbon.html">Ribbon</a></li>
-    <li><a href="../../conventions/Simulation.html">Simulation</a></li>
-    <li><a href="../../conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
-    <li><a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
-    <li><a href="../../conventions/Windows.html">Windows</a></li>
-    </ul></details>
-    <p class="sec mods">Modules</p>
-    <a class="mod sub" href="../index.htm">DynALisp</a>
-    <div class="modtree">
+    <a class="mod" href="../index.htm">Dynalisp Module</a>
     <p class="sec">Basics</p>
     <details><summary>Core</summary><ul>
     <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
@@ -158,9 +142,8 @@
     <li><a href="../Utilities/Dyl-UngroupNext.htm">Ungroup Nested</a></li>
     <li><a href="../Utilities/Dyl-ViewportToPaperSpace.htm">Viewport To Paper Space</a></li>
     </ul></details>
-    </div>
-    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
-    <a class="mod news" href="../../whats-new.html">What's New</a>
+    <a class="mod" href="../../LeeMac/index.htm">Making A Module</a>
+    <a class="mod" href="../../conventions.html">Conventions</a>
     <a class="mod" href="../../../Dynalisp/Licence.htm">Licence</a>
     </nav>
 

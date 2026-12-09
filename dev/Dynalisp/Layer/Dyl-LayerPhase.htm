@@ -16,10 +16,11 @@
         <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../../images/aggiocad-logo-dark.svg"><img src="../../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
         <a class="menu" href="#nav">Pages</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+        <nav class="set" aria-label="Docs"><a href="../../../Dynalisp/Layer/Dyl-LayerPhase.htm">User Guide</a><span class="on">Developers</span><a href="../../../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a></nav>
     </div>
 
     <div id="content">
-        <p class="crumbs"><a href="../index.htm">DynALisp</a><span>/</span><a href="../index.htm#layer">Layer</a></p>
+        <p class="crumbs"><a href="../index.htm">Dynalisp Module</a><span>/</span><a href="../index.htm#layer">Layer</a></p>
 <h1>Layer Phase</h1>
 
 <p class="note">The developer docs of Layer Phase: its files and how its code works. What it does and how to use it are in its <a href="../../../Dynalisp/Layer/Dyl-LayerPhase.htm">User Guide</a> page.</p>
@@ -84,7 +85,7 @@
 </div>
 
 <h2>The Status Bar And The Ribbon</h2>
-<p><span class="fixw">Remote&gt;&gt;Dyl:PhaseStatus</span> shows the state in both places, and runs after every change of the phase or of auto-phase, when a drawing becomes current and when AggioCad loads:</p>
+<p><span class="fixw">Remote&gt;&gt;Dyl:PhaseStatus</span> shows the state in both places, and runs after every change of the phase or of auto-phase, when a drawing becomes current and when DynALisp loads:</p>
 <div class="spacedbullets">
 <ul>
 <li><strong>Status bar</strong> &ndash; <span class="fixw">MODEMACRO</span> is set to <span class="fixw">Phase: N - New Work [Auto]</span> (or <span class="fixw">Phase: none [Auto]</span>, or <span class="fixw">""</span>), only when it is empty or already starts with <span class="fixw">Phase: </span>: a <span class="fixw">MODEMACRO</span> set by something else is left alone.</li>
@@ -93,7 +94,7 @@
 </div>
 
 <h2>Auto-phase</h2>
-<p>A user setting, <span class="fixw">DynalispPhaseAuto</span> (<span class="fixw">"1"</span> on, off on a new installation), the same in every drawing. <span class="fixw">Remote&gt;&gt;Dyl:PhaseAuto-p</span> reads it; <span class="fixw">Remote&gt;&gt;Dyl:PhaseAutoOn-p</span> is T when it is on and the AggioCad reactors are on too, the only case where it runs. <span class="fixw">(Remote&gt;&gt;Dyl:PhaseAutoSet on)</span> writes it (the reactors read it as each command starts) and updates the status; it is called by <span class="fixw">PH-AUTO</span>, the Auto-phase drop-down and the <em>Auto-phase new objects</em> toggle of <span class="fixw">Dyl-Settings</span>.</p>
+<p>A user setting, <span class="fixw">DynalispPhaseAuto</span> (<span class="fixw">"1"</span> on, off on a new installation), the same in every drawing. <span class="fixw">Remote&gt;&gt;Dyl:PhaseAuto-p</span> reads it; <span class="fixw">Remote&gt;&gt;Dyl:PhaseAutoOn-p</span> is T when it is on and the DynALisp reactors are on too, the only case where it runs. <span class="fixw">(Remote&gt;&gt;Dyl:PhaseAutoSet on)</span> writes it (the reactors read it as each command starts) and updates the status; it is called by <span class="fixw">PH-AUTO</span>, the Auto-phase drop-down and the <em>Auto-phase new objects</em> toggle of <span class="fixw">Dyl-Settings</span>.</p>
 <h3>The reactors</h3>
 <p>Auto-phase is done in C#, by the observer of <span class="fixw">DynALisp.Windows.dll</span> (<span class="fixw">Installer\Windows\Reactors.cs</span>, see <a href="../Plugins/Windows.htm#reactors">Windows</a>), with what <span class="fixw">Installer\Core\Data\Phases.cs</span> of <span class="fixw">DynALisp.Core.dll</span> gives as the functions of the Remote file (<span class="fixw">PhaseList</span>, <span class="fixw">PhaseOf</span>, <span class="fixw">PhaseTarget</span>, <span class="fixw">PhaseColor</span>), checked against them by the witness (<span class="fixw">Reactors.txt</span>). Change both together: <span class="fixw">*ph:defaults*</span> and <span class="fixw">*ph:skip*</span> are constants there too.</p>
 <h3>One command, step by step</h3>
@@ -146,24 +147,7 @@
     </div>
 
     <nav id="nav" aria-label="Pages">
-    <a class="space" href="../../../Dynalisp/Layer/Dyl-LayerPhase.htm">&larr; Back to the User Guide</a>
-    <a class="mod" href="../../index.html">Developers</a>
-    <a class="mod" href="../../readme.html">Read me</a>
-    <details class="top"><summary>Conventions</summary><ul>
-    <li><a href="../../conventions.html">Core</a></li>
-    <li><a href="../../conventions/Claude.html">Claude</a></li>
-    <li><a href="../../conventions/Docs.html">Docs</a></li>
-    <li><a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
-    <li><a href="../../conventions/ProjectFiles.html">Project Files</a></li>
-    <li><a href="../../conventions/Ribbon.html">Ribbon</a></li>
-    <li><a href="../../conventions/Simulation.html">Simulation</a></li>
-    <li><a href="../../conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
-    <li><a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
-    <li><a href="../../conventions/Windows.html">Windows</a></li>
-    </ul></details>
-    <p class="sec mods">Modules</p>
-    <a class="mod sub" href="../index.htm">DynALisp</a>
-    <div class="modtree">
+    <a class="mod" href="../index.htm">Dynalisp Module</a>
     <p class="sec">Basics</p>
     <details><summary>Core</summary><ul>
     <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
@@ -260,9 +244,8 @@
     <li><a href="../Utilities/Dyl-UngroupNext.htm">Ungroup Nested</a></li>
     <li><a href="../Utilities/Dyl-ViewportToPaperSpace.htm">Viewport To Paper Space</a></li>
     </ul></details>
-    </div>
-    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
-    <a class="mod news" href="../../whats-new.html">What's New</a>
+    <a class="mod" href="../../LeeMac/index.htm">Making A Module</a>
+    <a class="mod" href="../../conventions.html">Conventions</a>
     <a class="mod" href="../../../Dynalisp/Licence.htm">Licence</a>
     </nav>
 
