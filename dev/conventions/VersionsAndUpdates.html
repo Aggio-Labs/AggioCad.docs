@@ -14,7 +14,7 @@
         <a id="home" href="../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
         <a class="menu" href="#nav">Pages</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
-        <nav class="set" aria-label="Docs"><a href="../../index.html">User Guide</a><span class="on">Developers</span><a href="../../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a></nav>
+        <nav class="set" aria-label="Docs"><a href="../../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a></nav>
     </div>
     <div id="content" class="md">
 <p class="crumbs"><a href="../index.html">Developers</a><span>/</span><a href="../conventions.html">Conventions</a></p>
@@ -42,6 +42,7 @@
 <p><em>Why: AutoCAD 2025 and later run .NET 8 and .NET 10 only, so one kind of build serves them all and the code has no case for older versions, while the users of an older AutoCAD keep a version that works and its fixes; one version number for every reader, updates readable without a GitHub account while the source stays private, users told what each update brings them, in their language, sorted by what is new, what changed and what was fixed so each finds what concerns them, in a few lines read at a glance and a picture at its true size only where it shows more than the text, not a list of changes to the code they never see, the users' edits kept by every update, and nothing left behind by the uninstall unless the user saves it.; a calculation tested apart is checked on every push, without AutoCAD; the core grows by steps that each keep DynALisp working with or without its DLL, so each one is tried in AutoCAD alone and nothing is rewritten at once; the container the code is written in has no AutoCAD, so what the Lisp really gives is taken where it runs, once, and checked on every push after; a window that cannot open without its DLL gains nothing from a Lisp copy of itself, which would only have to be kept the same; what a Lisp removed gave can never be taken again, so the last witness of it is kept, and the C# stays checked against it; the 860 assemblies made into rows by the core, given to the Lisp and by the Lisp to the window, then back the same way, took most of the time of their tab, which the window spares by reading the core itself</em></p>
     </div>
     <nav id="nav" aria-label="Pages">
+    <a class="space" href="../../index.html">&larr; Back to the User Guide</a>
     <a class="mod" href="../index.html">Developers</a>
     <details open><summary>Conventions</summary><ul>
     <li><a href="../conventions.html">Core</a></li>
@@ -57,7 +58,7 @@
     </ul></details>
     <a class="mod" href="../Dynalisp/index.htm">Dynalisp Module</a>
     <a class="mod" href="../LeeMac/index.htm">Making A Module</a>
-    <a class="mod" href="../../Dynalisp/Licence.htm">Licence</a>
+    <a class="mod licence" href="../../Dynalisp/Licence.htm">Licence</a>
     </nav>
 
     <div id="footer">

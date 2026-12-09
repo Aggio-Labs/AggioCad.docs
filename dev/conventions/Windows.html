@@ -14,7 +14,7 @@
         <a id="home" href="../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
         <a class="menu" href="#nav">Pages</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
-        <nav class="set" aria-label="Docs"><a href="../../index.html">User Guide</a><span class="on">Developers</span><a href="../../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a></nav>
+        <nav class="set" aria-label="Docs"><a href="../../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a></nav>
     </div>
     <div id="content" class="md">
 <p class="crumbs"><a href="../index.html">Developers</a><span>/</span><a href="../conventions.html">Conventions</a></p>
@@ -85,6 +85,7 @@
 <p><em>Why: a WPF window looks like the rest of Windows and its picture is drawn from its file, without AutoCAD; a window as large as its content ran off a small screen (or one at a large display scale), its OK out of reach, and a list of a hundred presets is read better in a window the user makes taller, as in the Explorer of Windows, kept where they left it; a window file without code keeps the Lisp in charge, as with DCL; a preset window answers each click at once, since it never waits for the Lisp, and the Lisp still has the last word on what is saved; every window leads to its documentation, a list is shown the way the user picked it where the list is (and opens that way again once set as the default), a setting that opens its own window looks the same in every window, the values of a group read as one column, its sub-sections look like the groups, a window stays balanced as it changes, many items get the same change in one go, and a window is read at a glance, its explanations kept in one place, the docs, its sketches matching theirs; a search, or a row filling its boxes, answers as it is typed or clicked, so the window closes only for what the Lisp must do; the windows that set up the drawing tools are used together (a preset, its assembly, its material, the hatch of that material), so they are the tabs of one window, each one still its own file and its own Lisp, and a tab left is saved so the next one shows what was just made in it; the Manager stays open while the user draws, since a preset is set up while looking at the drawing, and the Lisp of its tools needs no change to be run one button at a time; a tool run again by a click made every value of its window for nothing, and the Quick Draw tab made the 860 assemblies again each time, so changing tabs took seconds; the next tab shown blank over the old one, then drawn, made the window flicker at each tab change; the Start tab is where AutoCAD opens and where it goes back when the last drawing is closed, so the page of DynALisp there shows what the user needs before a drawing is open (the drawings to open again, how DynALisp started, its problems) without a command, and an AutoCAD that holds its Start tab another way keeps its own page rather than a blank tab; a window is seen white, then sized, its lists and previews drawn over its next frames (the Manager opened white, its heavy tabs still blinked when shown at their first frame), so no window is shown before it has settled. The Start page is opened many times a day: it shows what the user comes back to (their projects, their time), and what DynALisp says of itself goes at its foot, as a note; paths always visible made it hard to read, and a user who reports a problem should only have to say what happened.</em></p>
     </div>
     <nav id="nav" aria-label="Pages">
+    <a class="space" href="../../index.html">&larr; Back to the User Guide</a>
     <a class="mod" href="../index.html">Developers</a>
     <details open><summary>Conventions</summary><ul>
     <li><a href="../conventions.html">Core</a></li>
@@ -100,7 +101,7 @@
     </ul></details>
     <a class="mod" href="../Dynalisp/index.htm">Dynalisp Module</a>
     <a class="mod" href="../LeeMac/index.htm">Making A Module</a>
-    <a class="mod" href="../../Dynalisp/Licence.htm">Licence</a>
+    <a class="mod licence" href="../../Dynalisp/Licence.htm">Licence</a>
     </nav>
 
     <div id="footer">
