@@ -16,11 +16,10 @@
         <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../../images/aggiocad-logo-dark.svg"><img src="../../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
         <a class="menu" href="#nav">Pages</a>
         <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
-        <nav class="set" aria-label="Docs"><a href="../../../Dynalisp/Output/Dyl-CmdOptimizer.htm">User Guide</a><span class="on">Developers</span><a href="../../../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a></nav>
     </div>
 
     <div id="content">
-        <p class="crumbs"><a href="../index.htm">Dynalisp Module</a><span>/</span><a href="../index.htm#output">Output</a></p>
+        <p class="crumbs"><a href="../index.htm">DynALisp</a><span>/</span><a href="../index.htm#output">Output</a></p>
 <h1>Command Optimizer</h1>
 
 <p class="note">The developer docs of Command Optimizer: its files and how its code works. What it does and how to use it are in its <a href="../../../Dynalisp/Output/Dyl-CmdOptimizer.htm">User Guide</a> page.</p>
@@ -45,7 +44,7 @@
 <div class="spacedbullets">
 <ol>
 <li><span class="fixw">UNDEFINE</span> holds for the session, a Lisp command for one drawing: the commands undefined in this session are kept on the blackboard (<span class="fixw">*maj:undefined*</span>, <span class="fixw">vl-bb-ref</span>), shared by every drawing. At the start of <span class="fixw">dyl:startup</span> (<span class="fixw">dynalisp.mnl</span>), just after the paths, before any module loads, those commands get an autoload of <span class="fixw">Dyl-CmdOptimizer.lsp</span> at once (<span class="fixw">MAJ:stubs</span>), so a startup that stops halfway still saves and plots, never <em>Unknown command</em>; without that file, <span class="fixw">_.REDEFINE</span> gives them back. <span class="fixw">Dyl:autoload</span> takes a command turned on out of <span class="fixw">MAJ:stubs</span> (AutoCAD's <span class="fixw">autoload</span> keeps a command already defined).</li>
-<li>As DynALisp loads, <span class="fixw">(MAJ:Redefine (MAJ:Redefine-p))</span> runs. <span class="fixw">MAJ:synced</span> keeps the setting this drawing applied.</li>
+<li>As AggioCad loads, <span class="fixw">(MAJ:Redefine (MAJ:Redefine-p))</span> runs. <span class="fixw">MAJ:synced</span> keeps the setting this drawing applied.</li>
 <li><span class="fixw">MAJ:Redefine</span> compares the commands to undefine, those of <span class="fixw">MAJ:CmdsOn</span> (the Lisp commands defined in this drawing, their autoload stubs included, but an autoload of <span class="fixw">MAJ:stubs</span>, which it removes), with the blackboard, and runs only the commands whose state changes: nothing in a drawing opened after the first one of the session. It then loads <span class="fixw">AcPublish.crx</span> when it is not (AutoCAD loads <span class="fixw">PUBLISH</span> on demand, which would bring the native command back) and, with <span class="fixw">CMDECHO</span> 0 and <span class="fixw">NOMUTT</span> 1, runs <span class="fixw">_.UNDEFINE</span> or <span class="fixw">_.REDEFINE</span>, and writes the blackboard: a native command is never undefined without its Lisp command. <span class="fixw">MAJ:RedefineAll</span> runs every command, whatever the blackboard says.</li>
 <li><span class="fixw">MAJ:RedefineSet</span> (the <em>Commands</em> checkbox of <span class="fixw">Dyl-Settings</span>, and <span class="fixw">c:Dyl-CmdOptimizer</span>, which asks <em>[On/Off]</em>) writes the setting and redefines this drawing at once (<span class="fixw">MAJ:RedefineAll</span>). The other open drawings follow when they become current: the settings reactor finds <span class="fixw">MAJ:synced</span> different and <span class="fixw">Dyl:SetSync</span> sends <span class="fixw">MAJ:RedefineSync</span> (<span class="fixw">UNDEFINE</span> cannot run from a reactor).</li>
 <li><span class="fixw">c:Dyl-RestoreCommands</span> runs <span class="fixw">(MAJ:RedefineAll nil)</span> for the session only.</li>
@@ -77,7 +76,24 @@
     </div>
 
     <nav id="nav" aria-label="Pages">
-    <a class="mod" href="../index.htm">Dynalisp Module</a>
+    <a class="space" href="../../../Dynalisp/Output/Dyl-CmdOptimizer.htm">&larr; Back to the User Guide</a>
+    <a class="mod" href="../../index.html">Developers</a>
+    <a class="mod" href="../../readme.html">Read me</a>
+    <details class="top"><summary>Conventions</summary><ul>
+    <li><a href="../../conventions.html">Core</a></li>
+    <li><a href="../../conventions/Claude.html">Claude</a></li>
+    <li><a href="../../conventions/Docs.html">Docs</a></li>
+    <li><a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="../../conventions/ProjectFiles.html">Project Files</a></li>
+    <li><a href="../../conventions/Ribbon.html">Ribbon</a></li>
+    <li><a href="../../conventions/Simulation.html">Simulation</a></li>
+    <li><a href="../../conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="../../conventions/Windows.html">Windows</a></li>
+    </ul></details>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../index.htm">DynALisp</a>
+    <div class="modtree">
     <p class="sec">Basics</p>
     <details><summary>Core</summary><ul>
     <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
@@ -174,8 +190,9 @@
     <li><a href="../Utilities/Dyl-UngroupNext.htm">Ungroup Nested</a></li>
     <li><a href="../Utilities/Dyl-ViewportToPaperSpace.htm">Viewport To Paper Space</a></li>
     </ul></details>
-    <a class="mod" href="../../LeeMac/index.htm">Making A Module</a>
-    <a class="mod" href="../../conventions.html">Conventions</a>
+    </div>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../../whats-new.html">What's New</a>
     <a class="mod" href="../../../Dynalisp/Licence.htm">Licence</a>
     </nav>
 
