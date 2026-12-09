@@ -31,6 +31,7 @@
 <li>Docs website: README.md becomes the Read me page of the Developer docs (<code>dev/readme.html</code>)</li>
 <li>Docs website: What's New for Developers, written from <code>CHANGELOG.dev.md</code> (new), kept by each pull request; 1.1 to 2.1 filled in once from git</li>
 <li>docs.css: page titles smaller (60 px at most, from 88)</li>
+<li>Docs website: the column groups the modules under a Modules section, a sub-section each (DynALisp, LeeMac), in both sets</li>
 <li>Conventions: Docs and Versions And Updates say how the column, the homes and this file work</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/86">#86</a> Use the origami ag logo of AggioCad</h3>
@@ -909,7 +910,7 @@
     <a class="space" href="../Dynalisp/Core/Dyl-WhatsNew.htm">&larr; Back to the User Guide</a>
     <a class="mod" href="index.html">Developers</a>
     <a class="mod" href="readme.html">Read me</a>
-    <details><summary>Conventions</summary><ul>
+    <details class="top"><summary>Conventions</summary><ul>
     <li><a href="conventions.html">Core</a></li>
     <li><a href="conventions/Claude.html">Claude</a></li>
     <li><a href="conventions/Docs.html">Docs</a></li>
@@ -921,8 +922,9 @@
     <li><a href="conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
     <li><a href="conventions/Windows.html">Windows</a></li>
     </ul></details>
-    <a class="mod" href="Dynalisp/index.htm">Dynalisp Module</a>
-    <a class="mod" href="LeeMac/index.htm">Making A Module</a>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="LeeMac/index.htm">LeeMac</a>
     <a class="mod news on" href="whats-new.html" aria-current="page">What's New</a>
     <a class="mod" href="../Dynalisp/Licence.htm">Licence</a>
     </nav>
