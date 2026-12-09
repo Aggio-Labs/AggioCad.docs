@@ -21,6 +21,14 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/89">#89</a> Ask before replacing the border with Pick, Select and Replace</h3>
+<ul>
+<li>Quick Draw (Dyl-QuickDraw): Pick, Select and Replace never add the border of the preset; <code>Dyl:QuickDrawBorderAsk</code> asks whether it replaces the existing border</li>
+<li>Quick Draw: Yes erases the existing border (<code>Dyl:QuickDrawBorderOld</code>, the curves on the outline all along; Select: the objects selected, replaced by copies, <code>Dyl:QuickDrawBorderRenew</code>) and draws the border as new objects, phased by Auto-phase</li>
+<li>Quick Draw: Replace recreates the boundary of each hatch (<code>Dyl:QuickDrawReplaceBorder</code>, <code>-HATCHEDIT</code> recreate Boundary)</li>
+<li>Remote&gt;&gt;Dyl:MaterialHatchAt: outlines kept without border (<code>mt:keepouts</code>) stay on their layer</li>
+<li>Conventions: Presets And Materials (Pick, Select and Replace and the border)</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/87">#87</a> Gallery with Quick Draw and Quick Shape tabs, Scale and Sort lists, ribbon simplified</h3>
 <ul>
 <li>Gallery (Dyl-QuickDrawGallery): Scale list; previews made at a probe drawing scale (<code>*mt:drawscaleat*</code>), rescaled in C# (<code>HatchTile.DrawScale</code>)</li>
