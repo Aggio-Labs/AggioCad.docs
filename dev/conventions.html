@@ -29,10 +29,6 @@
 </thead>
 <tbody>
 <tr>
-<td><a href="conventions/Modules.html">Modules</a></td>
-<td>What the host gives a module or a module asks of the host, or a file moved between them</td>
-</tr>
-<tr>
 <td><a href="conventions/PresetsAndMaterials.html">Presets And Materials</a></td>
 <td>Quick Draw, Quick Shape, the assemblies, the materials, the hatch presets, the groups, the previews of a hatch or the DynALisp data of an object</td>
 </tr>
@@ -78,12 +74,6 @@
 <li>The branch <code>release/1.x</code> (AutoCAD 2015 to 2024) stays DynALisp 1.x.</li>
 </ul>
 <p><em>Why: DynALisp moved to Aggio Labs as AggioCad (Samuel, 2026-12-03) to hold more modules than the tools of DynALisp; renaming only what the user sees first keeps every command, setting and file of a user working, and lets each internal name be renamed with its own migration and test.</em></p>
-<h2 id="host-and-modules">Host And Modules</h2>
-<ul>
-<li>AggioCad is the <strong>host</strong>; DynALisp, LeeMac, gileCAD and MyTools are <strong>modules</strong> it loads. DynALisp keeps only the small Lisp programs a user can change without building anything; the tools that moved to .NET or that other parts use (Quick Draw and the preset tools, the simulation, the drawing standards, the output, the environment, <code>Dyl-Diagnostics</code>) are part of the host.</li>
-<li>The host never names a function, file or folder of a module, and a module calls only the <strong>host API</strong> (the table of <a href="conventions/Modules.html">Conventions/Modules.md</a>). <code>python Installer\Check\Boundary.py</code> finds every crossing: run it before each commit that touches the host or a module; a new crossing is refused, one taken away leaves <code>Installer\Check\Boundary.txt</code> in the same commit (<code>--write</code>).</li>
-</ul>
-<p>The rest: <a href="conventions/Modules.html">Conventions/Modules.md</a>, read before changing what the host gives a module or a module asks of the host, or before moving a file between them.</p>
 <h2 id="folders">Folders</h2>
 <p>Each module is a folder of <code>Contents\Modules\&lt;Module&gt;</code> (Dynalisp, LeeMac...), with these sub-folders:</p>
 <ul>
@@ -269,7 +259,6 @@
     <li class="on"><a href="conventions.html" aria-current="page">Core</a></li>
     <li><a href="conventions/Claude.html">Claude</a></li>
     <li><a href="conventions/Docs.html">Docs</a></li>
-    <li><a href="conventions/Modules.html">Modules</a></li>
     <li><a href="conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
     <li><a href="conventions/ProjectFiles.html">Project Files</a></li>
     <li><a href="conventions/Ribbon.html">Ribbon</a></li>
