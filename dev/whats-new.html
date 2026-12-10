@@ -31,6 +31,7 @@
 <li>Remote\Agl-Basics.lsp (host): the functions of Lee Mac the host uses, under <code>Agl:LM:</code>; Dyl-Basics.lsp keeps only <code>lst-&gt;str</code>, <code>str-&gt;lst</code>, <code>csv-&gt;lst</code> (the module's)</li>
 <li>Data Links and Layer Transfer keep their own copy of <code>MAJ:cmd-silent</code> (<code>Dyl:DataLinkCmd</code>) and <code>Remote&gt;&gt;Dyl:ListSubst</code> (<code>Dyl-LayTransfer-Subst</code>)</li>
 <li>Boundary.txt: 102 -&gt; 61 crossings (0 call, 1 api: <code>Dyl:RibbonTransfer</code>, for the ribbons step)</li>
+<li>Step 3, the manifests: <code>Module.csv</code> of Dynalisp, LeeMac and gileCAD (Name, Title, Prefix, MinHost, Library, UsesLibraries, DocsCommand); dynalisp.mnl reads them (<code>Agl:ModulesRead</code>, <code>Agl:ModuleGet</code>, <code>Agl:ModuleOn-p</code>, <code>*agl:api*</code> 1): the library modules (<code>*dyl:libmods*</code>), the Apps that need them (<code>Dyl:LibsFor-p</code>), <code>LM-Docs</code> and its row of Dyl-Info come from them; a module that needs a later host API is not loaded (startup warning, Dyl-Diagnostics); <code>*dyl:lmapps</code> removed</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/90">#90</a> Set the default mortar hatch to 2, without a border</h3>
 <ul>
