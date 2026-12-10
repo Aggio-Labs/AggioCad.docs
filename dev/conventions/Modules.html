@@ -29,7 +29,7 @@
   3. It has no startup step, no setting of the Settings window, no reactor and no tab of the Manager.
   4. A user can change it and load it again (<code>Dyl-Reload</code>) without building anything.
   A window of its own (a <code>.xaml</code> of its <code>Res</code>) is allowed: it is shown through the host API.</li>
-<li><strong>Until the split is done</strong>, the files of the host still kept in the folder of the Dynalisp module are listed in <code>HOST_IN_MODULE</code> of <code>Installer\Check\Boundary.py</code>; the commit that moves one to the host removes its line.</li>
+<li><strong>The host is laid out as a module</strong> whose folder is <code>Contents\Resources</code> (its entry <code>AggioCad</code>, first of <code>*agl:modules*</code>): its tools in <code>Apps</code>, its shared code in <code>Remote</code>, its data files and windows in <code>Res</code> (<code>*agl:res</code>), its pages in <code>Docs</code> and <code>DevDocs</code> (step 5 of the split). The Startup Suite names its Apps files <code>AggioCad\Apps\&lt;Group&gt;\&lt;File&gt;.lsp</code>, and the code reaches the folder of any of them through <code>Agl:ModuleRoot</code>, <code>Agl:ModPath</code> and <code>Agl:ModRel</code>, never through a path of its own. <code>HOST_IN_MODULE</code> of <code>Installer\Check\Boundary.py</code>, the files of the host left in the folder of a module, is empty since step 4 and stays so.</li>
 </ul>
 <p><em>Why: Samuel keeps DynALisp for the small Lisp programs that are easy to change, apart from the product (2026-12-03); the tools that moved to .NET, or that other parts use, belong with the core they depend on (decided by Samuel, 2026-12-03: Quick Draw, the materials, the Manager and the simulation go to the host).</em></p>
 <h2 id="the-boundary">The Boundary</h2>
@@ -211,9 +211,26 @@
 <td><code>Remote&gt;&gt;Dyl:PrefDictionary</code></td>
 <td>The main dictionary of a language</td>
 </tr>
+<tr>
+<td><code>Agl:ModuleRoot</code></td>
+<td></td>
+<td>The folder of a module (its name: <code>"Dynalisp"</code>), for its own <code>Res</code> and <code>Docs</code>; <code>Contents\Resources</code> for <code>AggioCad</code>, the host</td>
+</tr>
+<tr>
+<td><code>Agl:ResDir</code></td>
+<td></td>
+<td>The folder of the data files of the host (<code>Resources\Res</code>: the dictionaries, <code>AEC\Standard</code>...), read through <code>Agl:UserFile</code></td>
+</tr>
 </tbody>
 </table>
 <p><em>Why: these are what the programs kept in the modules use today (found by <code>Boundary.py</code>), plus what the conventions already tell a module to use (the user files, the Startup Suite, the reactors of MyTools); a list that only grows by a change of this file keeps the host free to change the rest. <code>Agl:</code> names the API of the host apart from the functions of the DynALisp module, which keep <code>Dyl:</code> (Samuel, 2026-12-08: the commands of the host become <code>Agl-*</code>).</em></p>
+<h2 id="files-moved-between-them">Files Moved Between Them</h2>
+<ul>
+<li>A default moved from a module to the host, or back, keeps the <strong>user's copy made before</strong> it moved: <code>*agl:moved*</code> of <code>dynalisp.mnl</code> lists each former folder and its new one (<code>\Resources\Res\</code> and <code>\Modules\Dynalisp\Res\</code>). <code>Agl:UserFile</code> and <code>Agl:UserDir</code> read the former copy while there is no new one, <code>Agl:UserFileW</code> and <code>Agl:UserDirW</code> write the new one (a folder copied from the former one the first time), and <code>Dyl-UserFiles</code> shows the former copy only while it is the one read. The .NET core does the same (<code>Bundle.Moved</code>, <code>UserFormer</code>), and so does the ribbon plugin.</li>
+<li>A setting that holds a path of the bundle (the custom dictionary of the File Preferences, the plot styles folder) is carried to the new path by the code that sets it, recognising the former one (<code>Agl:FormerDefault</code>).</li>
+<li>The witness files written by the Lisp (<code>Installer\Core\Tests\Witness\Lisp\&lt;case&gt;\User</code>) follow: what the code writes is at the new path, what it read at the former one stays there.</li>
+</ul>
+<p><em>Why: the <code>User</code> folder holds the edits of each user, out of git; a file of the host moved out of the module must not lose them, and a user copy is never moved by the code, so going back to an older branch still finds it.</em></p>
 <h2 id="the-manifest">The Manifest</h2>
 <ul>
 <li>Each module has a manifest, <code>Modules\&lt;Module&gt;\Module.csv</code>: a <code>Key;Value</code> header, then one <code>Key;Value</code> line each:</li>
