@@ -227,53 +227,54 @@
 </ul>
 <p><em>Why: a partial CUIx is what AutoCAD keeps in its workspaces, its CUI editor and its quick access toolbar, never lost when AutoCAD makes the ribbon again, which a tab made in .NET is; and a module with its own tab is seen, and turned off, apart from the product.</em></p>
 <h2 id="steps-of-the-split">Steps Of The Split</h2>
-<p>Each step is a pull request, tried in AutoCAD when it changes what runs. <code>Boundary.txt</code> shrinks with each one, and is empty at the end.</p>
+<p>The seven steps go on one branch, <code>feature/aggiocad-host-split</code>, one pull request, tried in AutoCAD once when they are all done (see Batches in <a href="../conventions.html#git">Git</a>); <code>main</code> is merged into it as it goes. Each step is one commit or a few, a file moved in a commit of its own; <code>Boundary.txt</code> shrinks with each one, and is empty at the end.</p>
 <table>
 <thead>
 <tr>
 <th>Step</th>
-<th>Branch</th>
 <th>What it does</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td><code>refactor/host-module-contract</code></td>
 <td>This file, <code>Boundary.py</code> and the list of the crossings found</td>
 </tr>
 <tr>
 <td>2</td>
-<td><code>refactor/host-api</code></td>
 <td>The API published under <code>Agl:</code>; the host gets its own copy of the functions of Lee Mac it uses (<code>Remote\Dyl-Basics.lsp</code> stays the module's); the modules call the API</td>
 </tr>
 <tr>
 <td>3</td>
-<td><code>refactor/module-manifest</code></td>
 <td><code>Module.csv</code> of each module; the host reads from it the paths, the libraries and the hooks</td>
 </tr>
 <tr>
 <td>4</td>
-<td><code>refactor/host-out-of-module</code></td>
-<td>The files of <code>HOST_IN_MODULE</code> move to <code>Contents\Resources</code>, with their data, windows and docs, the user's copies carried to their new paths</td>
+<td>The files of <code>HOST_IN_MODULE</code> move to <code>Contents\Resources</code>, with their data, windows and docs, the user's copies carried to their new paths; then the inner functions of the host renamed <code>Agl:</code></td>
 </tr>
 <tr>
 <td>5</td>
-<td><code>refactor/docs-host-modules</code></td>
 <td>The docs website on two levels: AggioCad, then its modules</td>
 </tr>
 <tr>
 <td>6</td>
-<td><code>feature/module-ribbons</code></td>
 <td>The tabs AggioCad and DynALisp, the drop-downs declared by the module</td>
 </tr>
 <tr>
 <td>7</td>
-<td><code>refactor/agl-commands</code></td>
 <td>The commands of the host named <code>Agl-*</code> (<code>Agl-Gallery</code>, <code>Agl-Manager</code>, <code>Agl-Settings</code>...)</td>
 </tr>
 </tbody>
 </table>
+<p><em>Why: Samuel chose one branch for the whole split (2026-12-10): one test in AutoCAD instead of five, and <code>main</code> never holds a host half separated.</em></p>
+<h2 id="names-of-the-host">Names Of The Host</h2>
+<p>The host names its code <code>Agl</code> (<code>Agl:</code> functions, <code>Agl-*</code> commands); the DynALisp module keeps <code>Dyl</code>. The names are changed in three times:</p>
+<ol>
+<li><strong>The API</strong> (step 2): each function of the table is defined under its <code>Agl:</code> name, and its former name stays an alias of it while the code of the host still calls it; the modules call only the <code>Agl:</code> names.</li>
+<li><strong>The inner functions of the host</strong> (step 4, after the files have moved): <code>Dyl:</code>, <code>Remote&gt;&gt;Dyl:</code> and <code>MAJ:</code> functions of the host renamed <code>Agl:</code>, a few files per commit, never in the commit that moves them; the aliases of step 1 go once nothing calls them.</li>
+<li><strong>What the user's data or AutoCAD holds</strong> (after the split, each with its own migration and test): the <code>Dynalisp*</code> settings, <code>dynalisp.mnl</code>, the <code>DynALisp.*.dll</code> plugins, the menu group <code>DYNALISP</code> and the UIDs <code>RBN_DYL_*</code> of the host ribbon, the saved settings and the profile; a new name keeps reading its former one (see <a href="../conventions.html#aggiocad-and-dynalisp">AggioCad And DynALisp</a>).</li>
+</ol>
+<p><em>Why: a name only the code knows is changed with a search and the witness tests; a name kept in the user's settings, files or workspace is lost to them if changed without carrying it over, so each gets its own change (Samuel, 2026-12-10).</em></p>
     </div>
     <nav id="nav" aria-label="Pages">
     <a class="space" href="../../index.html">&larr; Back to the User Guide</a>
