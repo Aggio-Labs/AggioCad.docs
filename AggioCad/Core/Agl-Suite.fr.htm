@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Suite de démarrage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.fr.html" title="Accueil"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Outils</a>
+        <nav class="lang" aria-label="Language"><a href="Agl-Suite.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.fr.htm">AggioCad</a><span>/</span><a href="../index.fr.htm#noyau">Noyau</a></p>
+<h1>Suite de démarrage</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Commande</td>
+<td><span class="fixw">Agl-Suite</span></td>
+</tr>
+<tr>
+<td>Alias par défaut</td>
+<td>Aucun</td>
+</tr>
+</table>
+</div>
+<h2>Description</h2>
+<p>Toutes les commandes d'AggioCad dans une liste. Activez celles que vous utilisez et donnez-leur des noms courts à taper.</p>
+<figure class="shot"><img class="light" src="images/Agl-Suite-window-light.png" width="1118" height="852" alt="Suite de démarrage: window" loading="lazy"><img class="dark" src="images/Agl-Suite-window.png" width="1118" height="852" alt="Suite de démarrage: window" loading="lazy"></figure>
+<!-- picture: images/Agl-Suite-use.gif -->
+<h2>Utilisation</h2>
+<div class="spacedbullets">
+<ol>
+<li>Tapez <span class="fixw">Agl-Suite</span>.</li>
+<li>Cochez les commandes voulues et ajoutez leurs noms courts sous <em>Aliases of the command</em>.</li>
+<li>Cliquez <strong>Save</strong>.</li>
+</ol>
+</div>
+<h2 id="window">La fenêtre</h2>
+<div class="spacedbullets">
+<ul>
+<li><strong>Module / Group / Show / Sort by / Search</strong> &ndash; pour trouver une commande.</li>
+<li><strong>Liste</strong> &ndash; cochez <em>Load</em> pour activer une commande. Cliquez la flèche d'une commande pour voir ses variantes. Double-cliquez une commande pour ouvrir ses docs.</li>
+<li><strong>Selection</strong> &ndash; ce que fait la commande. <strong>Command docs</strong> ouvre sa page, <strong>Open Lisp</strong> son programme.</li>
+<li><strong>Aliases of the command</strong> &ndash; <strong>Add</strong>, <strong>Rename</strong> ou <strong>Remove</strong> un nom court. AggioCad vous prévient quand un nom est déjà pris par AutoCAD ou un autre programme.</li>
+<li><strong>On/Off</strong> &ndash; active ou désactive les commandes choisies.</li>
+<li><strong>Open in VS Code</strong> &ndash; ouvre AggioCad dans Visual Studio Code (<a href="#vscode">plus bas</a>).</li>
+</ul>
+</div>
+<h2 id="vscode">Visual Studio Code</h2>
+<p><span class="fixw">Agl-VSCode</span> ouvre AggioCad dans Visual Studio Code, pour lire ou modifier les programmes. S'il n'est pas encore installé :</p>
+<figure class="shot"><img class="light" src="images/Agl-Suite-vscode-light.png" width="588" height="272" alt="Suite de démarrage: window" loading="lazy"><img class="dark" src="images/Agl-Suite-vscode.png" width="588" height="272" alt="Suite de démarrage: window" loading="lazy"></figure>
+<div class="spacedbullets">
+<ul>
+<li><strong>Install (winget)</strong> &ndash; l'installe pour vous. Attendez <em>Successfully installed</em>, puis cliquez <strong>Open AggioCad</strong>.</li>
+<li><strong>Download page</strong> &ndash; pour l'installer vous-même.</li>
+</ul>
+</div>
+<h2 id="other">Autres commandes</h2>
+<div class="programs commands wide">
+<table>
+<tr><th>Commande</th><th>Ce qu'elle fait</th></tr>
+<tr><td><span class="fixw">Agl-Reload</span></td><td>Recharge les commandes.</td></tr>
+<tr><td><span class="fixw">Agl-SuiteUpdate</span></td><td>Met à jour la liste des commandes.</td></tr>
+</table>
+</div>
+    </div>
+
+    <nav id="nav" aria-label="Outils">
+    <a class="space" href="../../dev/AggioCad/Core/Agl-Suite.htm">Docs d&eacute;veloppeur &rarr;</a>
+    <a class="mod" href="../index.fr.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Bases</p>
+    <details open><summary>Noyau</summary><ul>
+    <li><a href="Agl-Settings.fr.htm">Paramètres</a></li>
+    <li class="on"><a href="Agl-Suite.fr.htm" aria-current="page">Suite de démarrage</a></li>
+    <li><a href="Agl-Info.fr.htm">Info et fichiers utilisateur</a></li>
+    <li class="window"><a href="Agl-WhatsNew.fr.htm">What's New</a></li>
+    <li><a href="Agl-StartPage.fr.htm">Page de démarrage</a></li>
+    <li class="window"><a href="Agl-StartPagePreview.fr.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Modules d&#x27;extension</summary><ul>
+    <li><a href="../Plugins/Ribbon.fr.htm">Ruban</a></li>
+    <li><a href="../Plugins/AssistantExtension.fr.htm">Extension de l'Assistant</a></li>
+    <li><a href="../Plugins/CleanStartup.fr.htm">Démarrage épuré</a></li>
+    <li><a href="../Plugins/SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
+    <li><a href="../Plugins/ConvertedUnits.fr.htm">Unités converties</a></li>
+    <li><a href="../Plugins/Core.fr.htm">Cœur</a></li>
+    <li><a href="../Plugins/Windows.fr.htm">Fenêtres</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
+    </ul></details>
+    <p class="sec">Outils</p>
+    <details><summary>Analyse</summary><ul>
+    <li><a href="../Analysis/Agl-Simulation.fr.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Agl-SimulationMonths.fr.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Dessin</summary><ul>
+    <li><a href="../Draw/Agl-HatchPresets.fr.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Agl-Manager.fr.htm">Manager</a></li>
+    <li><a href="../Draw/Agl-Materials.fr.htm">Materials</a></li>
+    <li><a href="../Draw/Agl-QuickDraw.fr.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Agl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-PresetGroups.fr.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Agl-Gallery.fr.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Agl-QuickShape.fr.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Agl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Calques</summary><ul>
+    <li><a href="../Layer/Agl-DrawOrder.fr.htm">Draw Order</a></li>
+    <li><a href="../Layer/Agl-LayerKeys.fr.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Agl-LayerPhase.fr.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Agl-LayerTransfer.fr.htm">Layer Transfer</a></li>
+    <li><a href="../Layer/Agl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Sortie</summary><ul>
+    <li><a href="../Output/Agl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Agl-PrepDrawing.fr.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Agl-Revisions.fr.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Configuration</summary><ul>
+    <li><a href="../Setup/Agl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Agl-SetUnits.fr.htm">Set Units</a></li>
+    <li><a href="../Setup/Agl-StandardGrid.fr.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Agl-SysVars.fr.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Dépannage</summary><ul>
+    <li><a href="../Troubleshooting/Agl-Diagnostics.fr.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilitaires</summary><ul>
+    <li><a href="../Utilities/Agl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.fr.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="Agl-WhatsNew.fr.htm">Nouveaut&eacute;s</a>
+    <a class="mod" href="../Licence.fr.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

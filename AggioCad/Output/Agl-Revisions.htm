@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Revisions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Tools</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><a href="Agl-Revisions.fr.htm" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.htm">AggioCad</a><span>/</span><a href="../index.htm#output">Output</a></p>
+<h1>Revisions</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Commands</td>
+<td><span class="fixw">Agl-Revisions</span> and 3 others &ndash; see the <a href="#aliases">commands</a></td>
+</tr>
+<tr>
+<td>Default aliases</td>
+<td><span class="fixw alias">REVS</span>, <span class="fixw alias">RCLOUD</span>, <span class="fixw alias">REVUP</span>, <span class="fixw alias">REVTB</span></td>
+</tr>
+<tr class="alt">
+<td>Requires</td>
+<td>A Project Navigator project (AutoCAD Architecture)</td>
+</tr>
+</table>
+</div>
+<h2>Program Description</h2>
+<p>One list of revisions for the whole project, as in Revit. Give a revision to a sheet, or draw a cloud, and its title block fills in by itself.</p>
+<figure class="shot"><img class="light" src="images/Agl-Revisions-window-light.png" width="1028" height="916" alt="Revisions: window" loading="lazy"><img class="dark" src="images/Agl-Revisions-window.png" width="1028" height="916" alt="Revisions: window" loading="lazy"></figure>
+<!-- picture: images/Agl-Revisions-use.gif -->
+<h2>How To Use</h2>
+<div class="spacedbullets">
+<ol>
+<li><strong>Once per title block</strong> &ndash; type <span class="fixw">REVTB</span>, click <strong>Pick...</strong> and select the title block. Check its rows, then OK.</li>
+<li><strong>Add a revision</strong> &ndash; type <span class="fixw">REVS</span>, click <strong>New</strong> and type its description. Select its sheets and click <strong>Add Revision</strong>, then OK.</li>
+<li><strong>Show a change</strong> &ndash; on the layout, type <span class="fixw">RCLOUD</span>, draw the cloud and place its tag.</li>
+<li><strong>Once it is sent</strong> &ndash; check <em>Issued</em>: the revision is locked.</li>
+</ol>
+</div>
+<h2>Revisions Window</h2>
+<div class="spacedbullets">
+<ul>
+<li><strong>Revisions</strong> &ndash; the list, with <strong>New</strong>, <strong>Delete</strong>, <strong>Move Up</strong> and <strong>Move Down</strong>.</li>
+<li><strong>Parameters</strong> &ndash; numbering (1, 2, 3 or A, B, C), date, description, issued to and by.</li>
+<li><strong>Project</strong> &ndash; numbers per project or per sheet; the title blocks.</li>
+<li><strong>Sheets</strong> &ndash; every sheet, and whether it has the revision. <strong>Update All Sheets</strong> brings them up to date.</li>
+</ul>
+</div>
+<h2 id="titleblocks">Revision Title Blocks Window</h2>
+<figure class="shot"><img class="light" src="images/Agl-Revisions-titleblocks-light.png" width="850" height="583" alt="Revisions: window" loading="lazy"><img class="dark" src="images/Agl-Revisions-titleblocks.png" width="850" height="583" alt="Revisions: window" loading="lazy"></figure>
+<p>Tell AggioCad where each title block shows its revisions: its rows, which row is the newest, and the attributes of the current revision. <strong>Pick...</strong> guesses them for you.</p>
+<h2 id="sync">Updating The Sheets</h2>
+<div class="spacedbullets">
+<ul>
+<li>The open drawings are updated: save them. The closed ones are updated and saved.</li>
+<li>A drawing open by someone else is skipped, and catches up later.</li>
+<li>Turn on <strong>Revisions</strong> in <span class="fixw">Agl-Settings</span> so that each sheet updates when it opens.</li>
+</ul>
+</div>
+<h2>Known Limitations</h2>
+<div class="spacedbullets">
+<ul>
+<li>Draw clouds in the layout, not in model space.</li>
+<li>The title block must be a block with attributes, not an xref.</li>
+</ul>
+</div>
+<!-- dyl:aliases -->
+<h2 id="aliases">Command Names And Aliases</h2>
+<p>The short names are aliases of the command: change them in <span class="fixw">Agl-Suite</span>. The rows marked &#8627; are its variants, run by their short name.</p>
+<div class="programs commands wide">
+<table>
+<tr><th>Command</th><th>Aliases</th><th>Name</th></tr>
+<tr><td><span class="fixw">Agl-Revisions</span></td><td><span class="fixw">REVS</span></td><td>Revisions</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">Pst-RevisionCloud</span></td><td><span class="fixw">RCLOUD</span></td><td>Revision Cloud</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">Pst-RevisionsUpdate</span></td><td><span class="fixw">REVUP</span></td><td>Update Revisions</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">Pst-RevisionTitleBlocks</span></td><td><span class="fixw">REVTB</span></td><td>Revision Title Blocks</td></tr>
+</table>
+</div>
+<!-- /dyl:aliases -->
+    </div>
+
+    <nav id="nav" aria-label="Tools">
+    <a class="space" href="../../dev/AggioCad/Output/Agl-Revisions.htm">Developer docs &rarr;</a>
+    <a class="mod" href="../index.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Basics</p>
+    <details><summary>Core</summary><ul>
+    <li><a href="../Core/Agl-Settings.htm">Settings</a></li>
+    <li><a href="../Core/Agl-Suite.htm">Startup Suite</a></li>
+    <li><a href="../Core/Agl-Info.htm">Info And User Files</a></li>
+    <li class="window"><a href="../Core/Agl-WhatsNew.htm">What's New</a></li>
+    <li><a href="../Core/Agl-StartPage.htm">Start Page</a></li>
+    <li class="window"><a href="../Core/Agl-StartPagePreview.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Plugins</summary><ul>
+    <li><a href="../Plugins/Ribbon.htm">Ribbon</a></li>
+    <li><a href="../Plugins/AssistantExtension.htm">Assistant Extension</a></li>
+    <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
+    <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
+    <li><a href="../Plugins/ConvertedUnits.htm">Converted Units</a></li>
+    <li><a href="../Plugins/Core.htm">Core</a></li>
+    <li><a href="../Plugins/Windows.htm">Windows</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.htm">Layer Naming</a></li>
+    </ul></details>
+    <p class="sec">Tools</p>
+    <details><summary>Analysis</summary><ul>
+    <li><a href="../Analysis/Agl-Simulation.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Agl-SimulationMonths.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Draw</summary><ul>
+    <li><a href="../Draw/Agl-HatchPresets.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Agl-Manager.htm">Manager</a></li>
+    <li><a href="../Draw/Agl-Materials.htm">Materials</a></li>
+    <li><a href="../Draw/Agl-QuickDraw.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Agl-AssemblyPresets.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBandSettings.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBorderSettings.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-PresetGroups.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Agl-Gallery.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Agl-QuickShape.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Agl-Shrinkwrap.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Layer</summary><ul>
+    <li><a href="../Layer/Agl-DrawOrder.htm">Draw Order</a></li>
+    <li><a href="../Layer/Agl-LayerKeys.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Agl-LayerPhase.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Agl-LayerTransfer.htm">Layer Transfer</a></li>
+    <li><a href="../Layer/Agl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details open><summary>Output</summary><ul>
+    <li><a href="Agl-CmdOptimizer.htm">Command Optimizer</a></li>
+    <li><a href="Agl-PrepDrawing.htm">Prep Drawing</a></li>
+    <li class="on"><a href="Agl-Revisions.htm" aria-current="page">Revisions</a></li>
+    </ul></details>
+    <details><summary>Setup</summary><ul>
+    <li><a href="../Setup/Agl-SetFilePrefs.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Agl-SetUnits.htm">Set Units</a></li>
+    <li><a href="../Setup/Agl-StandardGrid.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Agl-SysVars.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Troubleshooting</summary><ul>
+    <li><a href="../Troubleshooting/Agl-Diagnostics.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilities</summary><ul>
+    <li><a href="../Utilities/Agl-RebuildPat.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../Core/Agl-WhatsNew.htm">What's New</a>
+    <a class="mod" href="../Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../Licence.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

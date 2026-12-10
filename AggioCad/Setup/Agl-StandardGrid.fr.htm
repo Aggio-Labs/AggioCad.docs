@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grille standard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.fr.html" title="Accueil"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Outils</a>
+        <nav class="lang" aria-label="Language"><a href="Agl-StandardGrid.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.fr.htm">AggioCad</a><span>/</span><a href="../index.fr.htm#configuration-setup">Configuration</a></p>
+<h1>Grille standard (Standard Grid)</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Commandes</td>
+<td><span class="fixw">Agl-StandardGrid</span> et 4 autres &ndash; voir les <a href="#aliases">commandes</a></td>
+</tr>
+<tr>
+<td>Alias par défaut</td>
+<td><span class="fixw alias">GRID-IN</span>, <span class="fixw alias">GRID-FT</span>, <span class="fixw alias">GRID-CM</span>, <span class="fixw alias">GRID-M</span></td>
+</tr>
+</table>
+</div>
+<h2>Description</h2>
+<p>Passez la grille et l'accrochage d'un espacement standard à l'autre : pouce, pied, centimètre et mètre. Fonctionne dans les dessins métriques et impériaux.</p>
+<!-- picture: images/Agl-StandardGrid-window.png -->
+<!-- picture: images/Agl-StandardGrid-use.gif -->
+<h2>Utilisation</h2>
+<div class="spacedbullets">
+<ol>
+<li>Tapez <span class="fixw">GRID-IN</span>, <span class="fixw">GRID-FT</span>, <span class="fixw">GRID-CM</span> ou <span class="fixw">GRID-M</span>.</li>
+<li>Ou tapez <span class="fixw">Agl-StandardGrid</span> et double-cliquez un choix.</li>
+</ol>
+</div>
+<div class="programs commands wide">
+<table>
+<tr><th>Commande</th><th>Grille</th><th>Principale</th><th>Accrochage</th></tr>
+<tr><td><span class="fixw">GRID-IN</span></td><td>1/4 po</td><td>1 po</td><td>1/8 po</td></tr>
+<tr><td><span class="fixw">GRID-FT</span></td><td>1 po</td><td>1 pi</td><td>1/8 po</td></tr>
+<tr><td><span class="fixw">GRID-CM</span></td><td>2 mm</td><td>1 cm</td><td>1 mm</td></tr>
+<tr><td><span class="fixw">GRID-M</span></td><td>100 mm</td><td>1 m</td><td>25 mm</td></tr>
+</table>
+</div>
+<h2 id="workswith">Fonctionne avec</h2>
+<div class="spacedbullets">
+<ul>
+<li><a href="../Core/Agl-Settings.fr.htm">Paramètres</a> &ndash; vérifie la grille à l'ouverture de chaque dessin</li>
+</ul>
+</div>
+<h2 id="defaults">Grille de chaque dessin</h2>
+<p>Choisissez votre grille dans <a href="../Core/Agl-Settings.fr.htm#drawing">Agl-Settings &gt; Drawing Settings</a> : chaque dessin ouvert la reçoit.</p>
+<h2>Limites connues</h2>
+<div class="spacedbullets">
+<ul>
+<li>Régler une grille désactive le mode Ortho et le repérage par accrochage.</li>
+<li>Seule la fenêtre courante change.</li>
+</ul>
+</div>
+<!-- dyl:aliases -->
+<h2 id="aliases">Noms des commandes et alias</h2>
+<p>Les noms courts sont des alias de la commande : modifiez-les dans <span class="fixw">Agl-Suite</span>. Les rangées marquées &#8627; sont ses variantes, lancées par leur nom court.</p>
+<div class="programs commands wide">
+<table>
+<tr><th>Commande</th><th>Alias</th><th>Nom</th></tr>
+<tr><td><span class="fixw">Agl-StandardGrid</span></td><td>&ndash;</td><td>Standard Grid</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">GRID-IN</span></td><td>&ndash;</td><td>Grid Inch</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">GRID-FT</span></td><td>&ndash;</td><td>Grid Foot</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">GRID-CM</span></td><td>&ndash;</td><td>Grid Centimeter</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">GRID-M</span></td><td>&ndash;</td><td>Grid Meter</td></tr>
+</table>
+</div>
+<!-- /dyl:aliases -->
+    </div>
+
+    <nav id="nav" aria-label="Outils">
+    <a class="space" href="../../dev/AggioCad/Setup/Agl-StandardGrid.htm">Docs d&eacute;veloppeur &rarr;</a>
+    <a class="mod" href="../index.fr.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Bases</p>
+    <details><summary>Noyau</summary><ul>
+    <li><a href="../Core/Agl-Settings.fr.htm">Paramètres</a></li>
+    <li><a href="../Core/Agl-Suite.fr.htm">Suite de démarrage</a></li>
+    <li><a href="../Core/Agl-Info.fr.htm">Info et fichiers utilisateur</a></li>
+    <li class="window"><a href="../Core/Agl-WhatsNew.fr.htm">What's New</a></li>
+    <li><a href="../Core/Agl-StartPage.fr.htm">Page de démarrage</a></li>
+    <li class="window"><a href="../Core/Agl-StartPagePreview.fr.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Modules d&#x27;extension</summary><ul>
+    <li><a href="../Plugins/Ribbon.fr.htm">Ruban</a></li>
+    <li><a href="../Plugins/AssistantExtension.fr.htm">Extension de l'Assistant</a></li>
+    <li><a href="../Plugins/CleanStartup.fr.htm">Démarrage épuré</a></li>
+    <li><a href="../Plugins/SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
+    <li><a href="../Plugins/ConvertedUnits.fr.htm">Unités converties</a></li>
+    <li><a href="../Plugins/Core.fr.htm">Cœur</a></li>
+    <li><a href="../Plugins/Windows.fr.htm">Fenêtres</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
+    </ul></details>
+    <p class="sec">Outils</p>
+    <details><summary>Analyse</summary><ul>
+    <li><a href="../Analysis/Agl-Simulation.fr.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Agl-SimulationMonths.fr.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Dessin</summary><ul>
+    <li><a href="../Draw/Agl-HatchPresets.fr.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Agl-Manager.fr.htm">Manager</a></li>
+    <li><a href="../Draw/Agl-Materials.fr.htm">Materials</a></li>
+    <li><a href="../Draw/Agl-QuickDraw.fr.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Agl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-PresetGroups.fr.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Agl-Gallery.fr.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Agl-QuickShape.fr.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Agl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Calques</summary><ul>
+    <li><a href="../Layer/Agl-DrawOrder.fr.htm">Draw Order</a></li>
+    <li><a href="../Layer/Agl-LayerKeys.fr.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Agl-LayerPhase.fr.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Agl-LayerTransfer.fr.htm">Layer Transfer</a></li>
+    <li><a href="../Layer/Agl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Sortie</summary><ul>
+    <li><a href="../Output/Agl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Agl-PrepDrawing.fr.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Agl-Revisions.fr.htm">Revisions</a></li>
+    </ul></details>
+    <details open><summary>Configuration</summary><ul>
+    <li><a href="Agl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
+    <li><a href="Agl-SetUnits.fr.htm">Set Units</a></li>
+    <li class="on"><a href="Agl-StandardGrid.fr.htm" aria-current="page">Standard Grid</a></li>
+    <li><a href="Agl-SysVars.fr.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Dépannage</summary><ul>
+    <li><a href="../Troubleshooting/Agl-Diagnostics.fr.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilitaires</summary><ul>
+    <li><a href="../Utilities/Agl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.fr.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../Core/Agl-WhatsNew.fr.htm">Nouveaut&eacute;s</a>
+    <a class="mod" href="../Licence.fr.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

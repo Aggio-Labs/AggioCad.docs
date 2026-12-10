@@ -18,7 +18,7 @@
     <div id="content" class="md">
 <p class="crumbs"><a href="index.html">Developers</a></p>
 <h1>What's New for Developers</h1>
-<p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Dyl-WhatsNew.htm">What's New</a> of the User Guide.</p>
+<p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/92">#92</a> Separate the AggioCad host from the DynALisp module</h3>
@@ -50,6 +50,10 @@
 <li>Ribbon plugin: <code>Translations.cs</code> translates the tab of each module (found from the manifests, its file beside its CUIx); <code>Host.Resources</code> and <code>Host.Bundle</code> found from the DLL in <code>Net10</code> too (AutoCAD 2027 read its data files and translations from the wrong folder)</li>
 <li>PackageContents.xml loads the module tab; Dyl-Diagnostics checks the menu of each module tab; ribbon.yml builds and commits the module CUIx and the Ribbon pages; Boundary.py checks the tab of a module holds only its commands; Boundary.txt 28 -&gt; 1</li>
 <li>Conventions: Modules (Ribbons, the manifest key Ribbon), Ribbon, the core</li>
+<li>Step 7, the commands of the host named <code>Agl-*</code>: its 22 Apps commands and the 10 commands of dynalisp.mnl (<code>Agl-Settings</code>, <code>Agl-Suite</code>, <code>Agl-Info</code>... <code>Agl-Reload</code>, <code>Agl-RestoreCommands</code>), Quick Draw Gallery as <code>Agl-Gallery</code>; its Apps, Remote and Res files, docs pages, pictures and window samples <code>Dyl-*</code> -&gt; <code>Agl-*</code> (301 files, <code>git mv</code> first), then every line that names them (ribbon UIDs <code>RBN_DYL_CMD_AGL_*</code>, icons, translations, witness, workflows)</li>
+<li>Carried over for the user: aliases of a user copy of Aliases.csv (<code>*dyl:cmdrenamed*</code>, <code>Aliases.Renamed</code>), Load values of a user copy of StartupSuite.csv (<code>*agl:filerenamed*</code> in <code>Agl:SuiteBuild</code>), window places (<code>Places.Get</code> reads the former name), a host window asked as <code>Dyl-*.xaml</code> (<code>Agl:WinFile</code>)</li>
+<li><code>Agl-*</code> is a main command prefix like <code>Dyl-*</code> and <code>LM-*</code> (<code>Agl:SuiteRecs</code>, <code>Agl:SuiteChild-p</code>, Agl-Diagnostics, BuildRibbon.py, the alias checks of Suite.cs and Presets.cs); every .NET plugin built again</li>
+<li>Conventions: AggioCad And DynALisp, Commands, Modules (Names Of The Host)</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/90">#90</a> Set the default mortar hatch to 2, without a border</h3>
 <ul>
@@ -964,7 +968,7 @@
 </div>
     </div>
     <nav id="nav" aria-label="Pages">
-    <a class="space" href="../AggioCad/Core/Dyl-WhatsNew.htm">&larr; Back to the User Guide</a>
+    <a class="space" href="../AggioCad/Core/Agl-WhatsNew.htm">&larr; Back to the User Guide</a>
     <a class="mod" href="index.html">Developers</a>
     <a class="mod" href="readme.html">Read me</a>
     <details class="top"><summary>Conventions</summary><ul>

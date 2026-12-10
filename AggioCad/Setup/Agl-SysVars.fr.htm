@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Variables système</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.fr.html" title="Accueil"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Outils</a>
+        <nav class="lang" aria-label="Language"><a href="Agl-SysVars.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.fr.htm">AggioCad</a><span>/</span><a href="../index.fr.htm#configuration-setup">Configuration</a></p>
+<h1>Variables système (System Variables)</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Commande</td>
+<td><span class="fixw">Agl-SysVars</span></td>
+</tr>
+<tr>
+<td>Alias par défaut</td>
+<td>Aucun</td>
+</tr>
+</table>
+</div>
+<h2>Description</h2>
+<p>Gardez les variables d'AutoCAD à vos valeurs préférées dans chaque dessin. Enregistrez-les en profils, et protégez celles qui ne doivent jamais changer.</p>
+<figure class="shot"><img class="light" src="images/Agl-SysVars-window-light.png" width="848" height="971" alt="Variables système (System Variables): window" loading="lazy"><img class="dark" src="images/Agl-SysVars-window.png" width="848" height="971" alt="Variables système (System Variables): window" loading="lazy"></figure>
+<!-- picture: images/Agl-SysVars-use.gif -->
+<h2>Utilisation</h2>
+<div class="spacedbullets">
+<ol>
+<li>Dans <span class="fixw">Agl-Settings</span>, activez <em>System variables</em> et cliquez son bouton carré, ou tapez <span class="fixw">Agl-SysVars</span>.</li>
+<li>Choisissez un profil, ou créez-en un avec <strong>New...</strong>.</li>
+<li>Tapez une variable et sa valeur, puis <strong>Add</strong>. <strong>List...</strong> vous aide à en trouver une.</li>
+<li>Cliquez <strong>OK</strong>. Chaque dessin ouvert reçoit ces valeurs.</li>
+</ol>
+</div>
+<h2 id="workswith">Fonctionne avec</h2>
+<div class="spacedbullets">
+<ul>
+<li><a href="../Core/Agl-Settings.fr.htm">Paramètres</a> &ndash; l'active (System variables)</li>
+</ul>
+</div>
+<h2>La fenêtre</h2>
+<div class="spacedbullets">
+<ul>
+<li><strong>Profile</strong> &ndash; <strong>New...</strong>, <strong>Copy...</strong>, <strong>Rename...</strong> ou <strong>Delete</strong> un profil.</li>
+<li><strong>Variables of the profile</strong> &ndash; chaque variable, votre valeur et sa valeur actuelle. Un <span class="fixw">*</span> marque une différence.</li>
+<li><strong>Use current</strong> &ndash; prend la valeur actuelle de la variable.</li>
+<li><strong>Reset all</strong> &ndash; applique vos valeurs à ce dessin tout de suite.</li>
+<li><strong>Protected variables</strong> &ndash; gardées dans chaque dessin, quel que soit le profil.</li>
+</ul>
+</div>
+<figure class="shot"><img class="light" src="images/Agl-SysVars-name-light.png" width="488" height="162" alt="Variables système (System Variables): window" loading="lazy"><img class="dark" src="images/Agl-SysVars-name.png" width="488" height="162" alt="Variables système (System Variables): window" loading="lazy"></figure>
+<h2>Liste des variables système</h2>
+<p><strong>List...</strong> montre toutes les variables d'AutoCAD avec ce qu'elles font. Tapez dans <strong>Search</strong> pour en trouver une, puis double-cliquez-la. <strong>AutoCAD Help</strong> ouvre sa page d'aide.</p>
+<figure class="shot"><img class="light" src="images/Agl-SysVars-list-light.png" width="928" height="760" alt="Variables système (System Variables): window" loading="lazy"><img class="dark" src="images/Agl-SysVars-list.png" width="928" height="760" alt="Variables système (System Variables): window" loading="lazy"></figure>
+<h2>Limites connues</h2>
+<div class="spacedbullets">
+<ul>
+<li>Vos valeurs s'appliquent à l'ouverture d'un dessin : une variable changée ensuite le reste jusque-là.</li>
+<li>La liste demande les Express Tools d'AutoCAD.</li>
+</ul>
+</div>
+    </div>
+
+    <nav id="nav" aria-label="Outils">
+    <a class="space" href="../../dev/AggioCad/Setup/Agl-SysVars.htm">Docs d&eacute;veloppeur &rarr;</a>
+    <a class="mod" href="../index.fr.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Bases</p>
+    <details><summary>Noyau</summary><ul>
+    <li><a href="../Core/Agl-Settings.fr.htm">Paramètres</a></li>
+    <li><a href="../Core/Agl-Suite.fr.htm">Suite de démarrage</a></li>
+    <li><a href="../Core/Agl-Info.fr.htm">Info et fichiers utilisateur</a></li>
+    <li class="window"><a href="../Core/Agl-WhatsNew.fr.htm">What's New</a></li>
+    <li><a href="../Core/Agl-StartPage.fr.htm">Page de démarrage</a></li>
+    <li class="window"><a href="../Core/Agl-StartPagePreview.fr.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Modules d&#x27;extension</summary><ul>
+    <li><a href="../Plugins/Ribbon.fr.htm">Ruban</a></li>
+    <li><a href="../Plugins/AssistantExtension.fr.htm">Extension de l'Assistant</a></li>
+    <li><a href="../Plugins/CleanStartup.fr.htm">Démarrage épuré</a></li>
+    <li><a href="../Plugins/SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
+    <li><a href="../Plugins/ConvertedUnits.fr.htm">Unités converties</a></li>
+    <li><a href="../Plugins/Core.fr.htm">Cœur</a></li>
+    <li><a href="../Plugins/Windows.fr.htm">Fenêtres</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
+    </ul></details>
+    <p class="sec">Outils</p>
+    <details><summary>Analyse</summary><ul>
+    <li><a href="../Analysis/Agl-Simulation.fr.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Agl-SimulationMonths.fr.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Dessin</summary><ul>
+    <li><a href="../Draw/Agl-HatchPresets.fr.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Agl-Manager.fr.htm">Manager</a></li>
+    <li><a href="../Draw/Agl-Materials.fr.htm">Materials</a></li>
+    <li><a href="../Draw/Agl-QuickDraw.fr.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Agl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-PresetGroups.fr.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Agl-Gallery.fr.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Agl-QuickShape.fr.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Agl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Calques</summary><ul>
+    <li><a href="../Layer/Agl-DrawOrder.fr.htm">Draw Order</a></li>
+    <li><a href="../Layer/Agl-LayerKeys.fr.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Agl-LayerPhase.fr.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Agl-LayerTransfer.fr.htm">Layer Transfer</a></li>
+    <li><a href="../Layer/Agl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Sortie</summary><ul>
+    <li><a href="../Output/Agl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Agl-PrepDrawing.fr.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Agl-Revisions.fr.htm">Revisions</a></li>
+    </ul></details>
+    <details open><summary>Configuration</summary><ul>
+    <li><a href="Agl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
+    <li><a href="Agl-SetUnits.fr.htm">Set Units</a></li>
+    <li><a href="Agl-StandardGrid.fr.htm">Standard Grid</a></li>
+    <li class="on"><a href="Agl-SysVars.fr.htm" aria-current="page">System Variables</a></li>
+    </ul></details>
+    <details><summary>Dépannage</summary><ul>
+    <li><a href="../Troubleshooting/Agl-Diagnostics.fr.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilitaires</summary><ul>
+    <li><a href="../Utilities/Agl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.fr.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../Core/Agl-WhatsNew.fr.htm">Nouveaut&eacute;s</a>
+    <a class="mod" href="../Licence.fr.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

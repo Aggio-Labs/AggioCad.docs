@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Galerie de dessin rapide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.fr.html" title="Accueil"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Outils</a>
+        <nav class="lang" aria-label="Language"><a href="Agl-Gallery.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.fr.htm">AggioCad</a><span>/</span><a href="../index.fr.htm#dessin-draw">Dessin</a></p>
+<h1>Galerie de dessin rapide (Quick Draw Gallery)</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Commande</td>
+<td><span class="fixw">Agl-Gallery</span></td>
+</tr>
+<tr>
+<td>Alias par défaut</td>
+<td><span class="fixw alias">QDG</span></td>
+</tr>
+</table>
+</div>
+<h2>Description</h2>
+<p>Choisissez un préréglage de Quick Draw ou de Quick Shape à son allure : une tuile pour chacun, sa hachure telle qu'elle s'imprime. Les onglets <em>Quick Draw</em> et <em>Quick Shape</em>, en haut, passent de l'un à l'autre.</p>
+<figure class="shot"><img class="light" src="images/Agl-Gallery-window-light.png" width="1004" height="748" alt="Galerie de dessin rapide (Quick Draw Gallery): window" loading="lazy"><img class="dark" src="images/Agl-Gallery-window.png" width="1004" height="748" alt="Galerie de dessin rapide (Quick Draw Gallery): window" loading="lazy"></figure>
+<!-- picture: images/Agl-Gallery-use.gif -->
+<h2>Utilisation</h2>
+<div class="spacedbullets">
+<ol>
+<li>Cliquez <em>Galerie</em> dans le ruban, ou tapez <span class="fixw">QDG</span>.</li>
+<li>Tapez tout de suite quelques lettres de son nom, ou filtrez avec les pastilles.</li>
+<li>Cliquez une tuile, puis une méthode sous les tuiles : le dessin commence. Un double-clic sur une tuile la dessine avec sa propre méthode.</li>
+</ol>
+</div>
+<h3>Quick Shape</h3>
+<p>Dans l'onglet <em>Quick Shape</em>, chaque tuile montre sa forme, hachurée de son matériau. Cliquez une tuile : la forme suit le curseur, prête à placer.</p>
+<figure class="shot"><img class="light" src="images/Agl-Gallery-shapes-light.png" width="1004" height="748" alt="Galerie de dessin rapide (Quick Draw Gallery): window" loading="lazy"><img class="dark" src="images/Agl-Gallery-shapes.png" width="1004" height="748" alt="Galerie de dessin rapide (Quick Draw Gallery): window" loading="lazy"></figure>
+<h2>Bon à savoir</h2>
+<div class="spacedbullets">
+<ul>
+<li><em>Recent</em> garde les préréglages dessinés aujourd'hui.</li>
+<li><em>Sort</em> classe les tuiles : <em>Recent</em> met d'abord les préréglages dessinés en dernier, <em>Name</em> les classe par nom, <em>Type</em> par type, puis par groupe. La galerie garde votre choix jusqu'à la fermeture d'AutoCAD.</li>
+<li>Les tuiles <em>Drafting</em> sont à leur taille sur papier ; les tuiles <em>Model</em> suivent l'échelle du dessin.</li>
+<li>Choisissez une autre échelle dans <em>Scale</em> pour voir les hachures à cette échelle ; la galerie s'ouvre à l'échelle du dessin. Seul l'aspect des tuiles change, jamais le dessin.</li>
+<li>Une tuile barrée a besoin de son motif de hachure : voyez <a href="../Utilities/Agl-RebuildPat.fr.htm">Reconstruire les motifs</a>.</li>
+<li>La galerie sert seulement à dessiner : les préréglages se modifient dans <a href="Agl-QuickDraw.fr.htm">Dessin rapide</a> et <a href="Agl-QuickShape.fr.htm">Forme rapide</a>, dans le gestionnaire.</li>
+<li>L'onglet <em>Quick Shape</em> est là quand Quick Shape est activé dans la Startup Suite. La galerie s'ouvre sur l'onglet utilisé en dernier.</li>
+<li>Cliquez une tuile avec le bouton droit et choisissez <em>Edit hatch preset</em> pour changer sa hachure dans <a href="Agl-HatchPresets.fr.htm">Hatch Presets</a>, ouvert sur elle.</li>
+<li>Glissez son fond pour la déplacer ; <em>Échap</em> la ferme, <em>F1</em> ouvre cette page.</li>
+</ul>
+</div>
+<p><a href="Agl-QuickDraw.fr.htm">&larr; Dessin rapide</a> &nbsp; <a href="../index.fr.htm">&larr; Index des docs d'AggioCad</a></p>
+    </div>
+
+    <nav id="nav" aria-label="Outils">
+    <a class="space" href="../../dev/AggioCad/Draw/Agl-Gallery.htm">Docs d&eacute;veloppeur &rarr;</a>
+    <a class="mod" href="../index.fr.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Bases</p>
+    <details><summary>Noyau</summary><ul>
+    <li><a href="../Core/Agl-Settings.fr.htm">Paramètres</a></li>
+    <li><a href="../Core/Agl-Suite.fr.htm">Suite de démarrage</a></li>
+    <li><a href="../Core/Agl-Info.fr.htm">Info et fichiers utilisateur</a></li>
+    <li class="window"><a href="../Core/Agl-WhatsNew.fr.htm">What's New</a></li>
+    <li><a href="../Core/Agl-StartPage.fr.htm">Page de démarrage</a></li>
+    <li class="window"><a href="../Core/Agl-StartPagePreview.fr.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Modules d&#x27;extension</summary><ul>
+    <li><a href="../Plugins/Ribbon.fr.htm">Ruban</a></li>
+    <li><a href="../Plugins/AssistantExtension.fr.htm">Extension de l'Assistant</a></li>
+    <li><a href="../Plugins/CleanStartup.fr.htm">Démarrage épuré</a></li>
+    <li><a href="../Plugins/SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
+    <li><a href="../Plugins/ConvertedUnits.fr.htm">Unités converties</a></li>
+    <li><a href="../Plugins/Core.fr.htm">Cœur</a></li>
+    <li><a href="../Plugins/Windows.fr.htm">Fenêtres</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
+    </ul></details>
+    <p class="sec">Outils</p>
+    <details><summary>Analyse</summary><ul>
+    <li><a href="../Analysis/Agl-Simulation.fr.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Agl-SimulationMonths.fr.htm">Months</a></li>
+    </ul></details>
+    <details open><summary>Dessin</summary><ul>
+    <li><a href="Agl-HatchPresets.fr.htm">Hatch Presets</a></li>
+    <li><a href="Agl-Manager.fr.htm">Manager</a></li>
+    <li><a href="Agl-Materials.fr.htm">Materials</a></li>
+    <li><a href="Agl-QuickDraw.fr.htm">Quick Draw</a></li>
+    <li class="window"><a href="Agl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
+    <li class="window"><a href="Agl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
+    <li class="window"><a href="Agl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
+    <li class="window"><a href="Agl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
+    <li class="window"><a href="Agl-PresetGroups.fr.htm">Preset Groups</a></li>
+    <li class="on"><a href="Agl-Gallery.fr.htm" aria-current="page">Quick Draw Gallery</a></li>
+    <li><a href="Agl-QuickShape.fr.htm">Quick Shape</a></li>
+    <li><a href="Agl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Calques</summary><ul>
+    <li><a href="../Layer/Agl-DrawOrder.fr.htm">Draw Order</a></li>
+    <li><a href="../Layer/Agl-LayerKeys.fr.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Agl-LayerPhase.fr.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Agl-LayerTransfer.fr.htm">Layer Transfer</a></li>
+    <li><a href="../Layer/Agl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Sortie</summary><ul>
+    <li><a href="../Output/Agl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Agl-PrepDrawing.fr.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Agl-Revisions.fr.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Configuration</summary><ul>
+    <li><a href="../Setup/Agl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Agl-SetUnits.fr.htm">Set Units</a></li>
+    <li><a href="../Setup/Agl-StandardGrid.fr.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Agl-SysVars.fr.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Dépannage</summary><ul>
+    <li><a href="../Troubleshooting/Agl-Diagnostics.fr.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilitaires</summary><ul>
+    <li><a href="../Utilities/Agl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.fr.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../Core/Agl-WhatsNew.fr.htm">Nouveaut&eacute;s</a>
+    <a class="mod" href="../Licence.fr.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>
