@@ -18,7 +18,7 @@
     <div id="content" class="md">
 <p class="crumbs"><a href="index.html">Developers</a></p>
 <h1>What's New for Developers</h1>
-<p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../Dynalisp/Core/Dyl-WhatsNew.htm">What's New</a> of the User Guide.</p>
+<p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Dyl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/92">#92</a> Separate the AggioCad host from the DynALisp module</h3>
@@ -37,6 +37,11 @@
 <li>User copies made before a default moved are still read (<code>*agl:moved*</code>, <code>Agl:UserFormer</code>, <code>Agl:FormerDefault</code>; Bundle.cs <code>Moved</code>, <code>UserFormer</code>; the ribbon plugin), written at the new path; the File Preferences carry the custom dictionary and the plot styles folder to the new path</li>
 <li>DynALisp.Core, Windows and Ribbon built again (.NET 8 and 10); witness files and tests at the new paths; Shots.csv; BuildDocs.py reads the Apps of the host; Boundary.txt 60 -&gt; 31 (1 api, 1 path: the user copies of the ribbon plugin, 29 ribbon)</li>
 <li>Conventions: Folders and Settings in the core, Modules (the host laid out as a module, files moved between them)</li>
+<li>Step 5, the docs on two levels: the pages of the host (its tools, their windows, Core, Plugins, Conventions, the Licence) and their pictures to <code>Contents\Resources\Docs</code> and <code>DevDocs</code>, an index of their own (AggioCad, Tools); the index of the Dynalisp module keeps its Apps; every link made again</li>
+<li>BuildDocs.py and BuildSite.py: the host is the module <code>AggioCad</code> rooted at <code>Contents\Resources</code> (<code>root_of</code>, <code>roots</code>, <code>split_path</code>); its pages are <code>AggioCad/&lt;path&gt;</code> on the website, the home and the column list AggioCad, then the Modules</li>
+<li>dynalisp.mnl: <code>Dyl:DocsRel</code> through <code>Agl:ModRel</code>, <code>Dyl:DocsIndexes</code> (Dyl-Docs, Dyl-Info, the DocsCommand of a manifest); SettingsWindow.cs and StartPage.cs open <code>AggioCad/...</code>; DynALisp.Windows built again</li>
+<li>Shots.csv, CHANGELOG pictures, RibbonPanels.py, BuildAssemblies.py, Build.ps1, docs.yml and ribbon.yml at the new paths; Ribbon page: the AggioCad panel picture (was DynALisp.png)</li>
+<li>Conventions: Folders (the indexes of the host and of a module), Docs, Windows; README</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/90">#90</a> Set the default mortar hatch to 2, without a border</h3>
 <ul>
@@ -951,7 +956,7 @@
 </div>
     </div>
     <nav id="nav" aria-label="Pages">
-    <a class="space" href="../Dynalisp/Core/Dyl-WhatsNew.htm">&larr; Back to the User Guide</a>
+    <a class="space" href="../AggioCad/Core/Dyl-WhatsNew.htm">&larr; Back to the User Guide</a>
     <a class="mod" href="index.html">Developers</a>
     <a class="mod" href="readme.html">Read me</a>
     <details class="top"><summary>Conventions</summary><ul>
@@ -967,15 +972,16 @@
     <li><a href="conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
     <li><a href="conventions/Windows.html">Windows</a></li>
     </ul></details>
+    <a class="mod" href="AggioCad/index.htm">AggioCad</a>
     <p class="sec mods">Modules</p>
     <a class="mod sub" href="Dynalisp/index.htm">DynALisp</a>
     <a class="mod sub" href="LeeMac/index.htm">LeeMac</a>
     <a class="mod news on" href="whats-new.html" aria-current="page">What's New</a>
-    <a class="mod" href="../Dynalisp/Licence.htm">Licence</a>
+    <a class="mod" href="../AggioCad/Licence.htm">Licence</a>
     </nav>
 
     <div id="footer">
-        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../Dynalisp/Licence.htm">Licence</a></p>
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../AggioCad/Licence.htm">Licence</a></p>
     </div>
 </body>
 </html>

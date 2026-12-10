@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Assembly Presets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Tools</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><a href="Dyl-AssemblyPresets.fr.htm" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.htm">AggioCad</a><span>/</span><a href="../index.htm#draw">Draw</a><span>/</span><a href="Dyl-QuickDraw.htm">Quick Draw</a></p>
+<h1>Assembly Presets</h1>
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Opened by</td>
+<td>The square button beside <em>Assembly</em> in <a href="Dyl-QuickDraw.htm">Quick Draw</a>, and its tab of the <a href="Dyl-Manager.htm">Manager</a></td>
+</tr>
+</table>
+</div>
+
+<p>Make the walls, floors and roofs that <a href="Dyl-QuickDraw.htm#assembly">Quick Draw</a> draws as one band of several layers. The assemblies of the building code are ready, with their fire and sound ratings, and the window adds up their thermal resistance.</p>
+<figure class="shot"><img class="light" src="images/Dyl-AssemblyPresets-window-light.png" width="1388" height="857" alt="Assembly Presets: window" loading="lazy"><img class="dark" src="images/Dyl-AssemblyPresets-window.png" width="1388" height="857" alt="Assembly Presets: window" loading="lazy"></figure>
+<!-- picture: images/Dyl-AssemblyPresets-use.gif -->
+<h2>How To Use</h2>
+<div class="spacedbullets">
+<ol>
+<li>In <a href="Dyl-QuickDraw.htm">Quick Draw</a>, pick a Linear or Offset preset, check <em>Assembly</em> and click the square button beside it. Or open the <em>Assembly Presets</em> tab of the <a href="Dyl-Manager.htm">Manager</a>.</li>
+<li>Pick an assembly of the code (type <em>W1a</em> in the filter) and its variant, or click <strong>New</strong>.</li>
+<li>Add its layers, from one face to the other.</li>
+<li>Click OK.</li>
+</ol>
+</div>
+<h2 id="workswith">Works With</h2>
+<div class="spacedbullets">
+<ul>
+<li><a href="Dyl-Materials.htm">Materials</a> &ndash; the material of each layer</li>
+</ul>
+</div>
+<h2>Assembly Presets Window</h2>
+<div class="spacedbullets">
+<ul>
+<li><strong>Assemblies</strong> &ndash; filter, sort, or show one group.</li>
+<li><strong>Name</strong>, <strong>Group</strong>, <strong>Description</strong> &ndash; of the assembly.</li>
+<li><strong>Border lines</strong> and <strong>Dividing lines</strong> &ndash; the lines of its faces, and between its layers.</li>
+<li><strong>Variant</strong> &ndash; its versions, each with its own layers and ratings. <strong>New variant</strong> adds one.</li>
+<li><strong>Fire-resistance rating</strong>, <strong>Sound</strong> &ndash; as the code gives them.</li>
+<li><strong>Exterior</strong> &ndash; which end of the layers is outside.</li>
+<li><strong>Layers</strong> &ndash; each layer: its <strong>Material</strong>, <strong>Thickness</strong>, and whether it is <strong>Load-bearing</strong>, has a <strong>Framing</strong> (studs with insulation between), a <strong>Variable thickness</strong> or a <strong>Low permeance</strong>.</li>
+<li><strong>Add</strong>, <strong>Remove</strong>, <strong>Move up</strong>, <strong>Move down</strong>, <strong>Flip</strong> &ndash; edit the layers. Select several to change them together.</li>
+<li><strong>Preview</strong> &ndash; the assembly as it draws.</li>
+<li><strong>Reset Selected</strong>, <strong>Reset All</strong> &ndash; give the assemblies of the code back.</li>
+</ul>
+</div>
+<h2 id="code">Assemblies Of The Building Code</h2>
+<p>The walls and floors of the National Building Code of Canada, Part 9, tables 9.10.3.1.-A and -B (2020), with their fire-resistance rating and sound class: assemblies that need no test.</p>
+<div class="programs commands">
+<table>
+<tr><th>Numbers</th><th>Group</th><th>Assemblies</th></tr>
+<tr><td>W1 to W16</td><td>Wall</td><td>Wood studs: one row, two rows staggered on one plate, two rows on separate plates; with or without absorptive material and resilient channels</td></tr>
+<tr class="alt"><td>EW1 to EW3</td><td>Wall</td><td>Exterior walls on wood studs (sheathing and cladding, gypsum sheathing, or masonry veneer)</td></tr>
+<tr><td>S1 to S9</td><td>Wall</td><td>Non-load-bearing steel studs</td></tr>
+<tr class="alt"><td>S10 to S15</td><td>Wall</td><td>Load-bearing steel studs</td></tr>
+<tr><td>B1 to B10</td><td>Wall</td><td>Concrete block, bare or with boards, strapping, studs or channels</td></tr>
+<tr class="alt"><td>F1, F2</td><td>Floor</td><td>Concrete slabs and decks, open-web and cold-formed steel joists</td></tr>
+<tr><td>F3 to F21</td><td>Floor</td><td>Wood joists and I-joists with their ceilings, bare or under a gypsum-concrete or concrete topping</td></tr>
+<tr class="alt"><td>F22 to F38</td><td>Floor</td><td>Wood floor trusses, bare or under a topping</td></tr>
+<tr><td>F39 to F61</td><td>Floor</td><td>Cold-formed steel joists, bare, under a topping or under a concrete slab on a steel deck</td></tr>
+<tr class="alt"><td>R1</td><td>Roof</td><td>Wood roof trusses with their ceiling</td></tr>
+<tr><td>M1, M2</td><td>Ceiling</td><td>Ceiling membranes of gypsum board</td></tr>
+</table>
+</div>
+<p>You can change them; <strong>Reset</strong> gives them back. Check the code in force where you build.</p>
+<h2 id="data">Thermal Resistance And Mass</h2>
+<p>Under the layers, the window adds up the thermal resistance (RSI, or R in an imperial drawing) and the mass of the assembly, from the <a href="Dyl-Materials.htm#data">data of its materials</a>. A layer whose material has no value is left out, and the window says so.</p>
+<h3 id="discontinuous">Discontinuous Layers</h3>
+<p>A layer with a <em>Framing</em> counts its studs and its insulation side by side, as the code asks (9.36.2.4). Give it the share of its framing:</p>
+<div class="programs commands">
+<table>
+<tr><th>Spacing</th><th>Framing %</th></tr>
+<tr><td>304 mm (12 in)</td><td>24.5</td></tr>
+<tr class="alt"><td>406 mm (16 in)</td><td>23</td></tr>
+<tr><td>488 mm (19.2 in)</td><td>21.5</td></tr>
+<tr class="alt"><td>610 mm (24 in)</td><td>20</td></tr>
+</table>
+</div>
+<h3 id="continuous">Continuous Layers</h3>
+<p>Once a layer has a framing, the window also shows the thermal resistance of the layers that run over it without a break.</p>
+<h3 id="lowperm">Low Permeance Ratio</h3>
+<p>A layer that lets little vapour through, on the cold side, must be warm enough (code 9.25.5.2). The window gives the ratio of the thermal resistance outside it to that inside; it must reach:</p>
+<div class="programs commands">
+<table>
+<tr><th>Heating degree-days</th><th>Minimum ratio</th></tr>
+<tr><td>Up to 4999</td><td>0.20</td></tr>
+<tr class="alt"><td>5000 to 5999</td><td>0.30</td></tr>
+<tr><td>6000 to 6999</td><td>0.35</td></tr>
+<tr class="alt"><td>7000 to 7999</td><td>0.40</td></tr>
+<tr><td>8000 to 8999</td><td>0.50</td></tr>
+<tr class="alt"><td>9000 to 9999</td><td>0.55</td></tr>
+<tr><td>10000 to 10999</td><td>0.60</td></tr>
+<tr class="alt"><td>11000 to 11999</td><td>0.65</td></tr>
+<tr><td>12000 or more</td><td>0.75</td></tr>
+</table>
+</div>
+<p>These ratios are those of the British Columbia code; check the one in force where you build.</p>
+    </div>
+
+    <nav id="nav" aria-label="Tools">
+    <a class="space" href="../../dev/AggioCad/Draw/Dyl-AssemblyPresets.htm">Developer docs &rarr;</a>
+    <a class="mod" href="../index.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Basics</p>
+    <details><summary>Core</summary><ul>
+    <li><a href="../Core/Dyl-Settings.htm">Settings</a></li>
+    <li><a href="../Core/Dyl-Suite.htm">Startup Suite</a></li>
+    <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
+    <li class="window"><a href="../Core/Dyl-WhatsNew.htm">What's New</a></li>
+    <li><a href="../Core/Dyl-StartPage.htm">Start Page</a></li>
+    <li class="window"><a href="../Core/Dyl-StartPagePreview.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Plugins</summary><ul>
+    <li><a href="../Plugins/Ribbon.htm">Ribbon</a></li>
+    <li><a href="../Plugins/AssistantExtension.htm">Assistant Extension</a></li>
+    <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
+    <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
+    <li><a href="../Plugins/ConvertedUnits.htm">Converted Units</a></li>
+    <li><a href="../Plugins/Core.htm">Core</a></li>
+    <li><a href="../Plugins/Windows.htm">Windows</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.htm">Layer Naming</a></li>
+    </ul></details>
+    <p class="sec">Tools</p>
+    <details><summary>Analysis</summary><ul>
+    <li><a href="../Analysis/Dyl-Simulation.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.htm">Months</a></li>
+    </ul></details>
+    <details open><summary>Draw</summary><ul>
+    <li><a href="Dyl-HatchPresets.htm">Hatch Presets</a></li>
+    <li><a href="Dyl-Manager.htm">Manager</a></li>
+    <li><a href="Dyl-Materials.htm">Materials</a></li>
+    <li><a href="Dyl-QuickDraw.htm">Quick Draw</a></li>
+    <li class="window on"><a href="Dyl-AssemblyPresets.htm" aria-current="page">Assembly Presets</a></li>
+    <li class="window"><a href="Dyl-QuickDrawBandSettings.htm">Band Settings</a></li>
+    <li class="window"><a href="Dyl-QuickDrawBorderSettings.htm">Border Settings</a></li>
+    <li class="window"><a href="Dyl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
+    <li class="window"><a href="Dyl-PresetGroups.htm">Preset Groups</a></li>
+    <li><a href="Dyl-QuickDrawGallery.htm">Quick Draw Gallery</a></li>
+    <li><a href="Dyl-QuickShape.htm">Quick Shape</a></li>
+    <li><a href="Dyl-Shrinkwrap.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Layer</summary><ul>
+    <li><a href="../Layer/Dyl-DrawOrder.htm">Draw Order</a></li>
+    <li><a href="../Layer/Dyl-LayerKeys.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Dyl-LayerPhase.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Dyl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Output</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Setup</summary><ul>
+    <li><a href="../Setup/Dyl-SetFilePrefs.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Dyl-SetUnits.htm">Set Units</a></li>
+    <li><a href="../Setup/Dyl-StandardGrid.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Dyl-SysVars.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Troubleshooting</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilities</summary><ul>
+    <li><a href="../Utilities/Dyl-RebuildPat.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../Core/Dyl-WhatsNew.htm">What's New</a>
+    <a class="mod" href="../Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../Licence.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

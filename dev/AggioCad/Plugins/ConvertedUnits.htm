@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Converted Units &ndash; Developer docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../../images/aggiocad-logo-dark.svg"><img src="../../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.htm">AggioCad</a><span>/</span><a href="../index.htm#plugins">Plugins</a></p>
+<h1>Converted Units</h1>
+
+<p class="note">The developer docs of Converted Units: its files and how its code works. What it does and how to use it are in its <a href="../../../AggioCad/Plugins/ConvertedUnits.htm">User Guide</a> page.</p>
+<div class="programs">
+<table>
+<tr class="alt"><td>Source Files</td><td><span class="fixw">Installer\Properties</span>: <span class="fixw">Plugin.cs</span> (the plugin, its settings, the units), <span class="fixw">Converted.cs</span> (the two rows) and <span class="fixw">Opm.cs</span> (the property managers of the palette), <span class="fixw">DynALisp.Properties.csproj</span>, built twice and committed: <span class="fixw">Contents\Resources\DynALisp.Properties.dll</span> (.NET 8, AutoCAD 2025 and 2026) and <span class="fixw">Contents\Resources\Net10\DynALisp.Properties.dll</span> (.NET 10, AutoCAD 2027 and later). The toggle and its window: <span class="fixw">Dyl:ConvertedUnitsRead</span>, <span class="fixw">Dyl:ConvertedUnitsSet</span> and <span class="fixw">Dyl:SetConvVals</span> in <span class="fixw">dynalisp.mnl</span>, <span class="fixw">Res\Dyl-Settings-ConvertedUnits.xaml</span></td></tr>
+<tr><td>Data</td><td>The user settings <span class="fixw">DynalispConvertedUnits</span> (<span class="fixw">"1"</span>: on), <span class="fixw">DynalispConvertedLength</span> (<span class="fixw">m</span>, <span class="fixw">mm</span>, <span class="fixw">cm</span>, <span class="fixw">km</span>, <span class="fixw">in</span>, <span class="fixw">ft</span>, <span class="fixw">yd</span>, <span class="fixw">mi</span>), <span class="fixw">DynalispConvertedArea</span> (<span class="fixw">m2</span>, <span class="fixw">mm2</span>, <span class="fixw">cm2</span>, <span class="fixw">ha</span>, <span class="fixw">km2</span>, <span class="fixw">in2</span>, <span class="fixw">ft2</span>, <span class="fixw">yd2</span>, <span class="fixw">ac</span>, <span class="fixw">mi2</span>) and <span class="fixw">DynalispConvertedPrecision</span> (decimals, 0 to 8, empty for <span class="fixw">LUPREC</span>), the lists of <span class="fixw">*dyl:cvlength*</span>, <span class="fixw">*dyl:cvarea*</span> and <span class="fixw">*dyl:cvprec*</span>; read by the plugin itself in <span class="fixw">FixedProfile\General</span> of the product key, at most every 500 ms</td></tr>
+<tr class="alt"><td>Follows</td><td>The <a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a> convention on plugins every version needs</td></tr>
+</table>
+</div>
+<h2>How It Works</h2>
+<div class="spacedbullets">
+<ol>
+<li>The Properties palette (OPM) shows, for each class, the properties of its COM wrapper and the <em>dynamic properties</em> added to the class or to one of its parents: COM objects (<span class="fixw">IDynamicProperty2</span>) given to the property manager of the class (<span class="fixw">IPropertyManager2::AddProperty</span>). The interfaces are declared in <span class="fixw">Opm.cs</span> as in <span class="fixw">dynprops.h</span> and <span class="fixw">category.h</span> of ObjectARX; <span class="fixw">ConvertedProperty</span> implements them, a CCW of .NET.</li>
+<li>ObjectARX gives that manager to C++ only (<span class="fixw">GET_OPMPROPERTY_MANAGER</span>), and its .NET sample (<span class="fixw">AsdkOPMNetExt</span>) is a C++/CLI DLL built for each version. <span class="fixw">Opm.Manager</span> does what the macro does: the protocol extension <span class="fixw">OPMPropertyExtensionFactory</span> of <span class="fixw">AcDbDatabase</span> (<span class="fixw">RXClass.QueryX</span>, its pointer), its <span class="fixw">CreateOPMObjectProtocol</span> for the class, then <span class="fixw">GetPropertyManager</span> of the extension, both called through the table of virtual methods (index 7, the first after the 7 of <span class="fixw">AcRxObject</span>: destructor, <span class="fixw">isA</span>, <span class="fixw">clone</span>, <span class="fixw">copyFrom</span>, <span class="fixw">isEqualTo</span>, <span class="fixw">comparedTo</span>, <span class="fixw">subQueryX</span>). Each object is checked by its <span class="fixw">isA</span> (index 1) before it is called: one that is not of the class expected stops it, said by <span class="fixw">(Dyl:ConvertedUnits)</span>.</li>
+<li>The rows are added once a session, only once the setting is on: when the plugin loads (at the first <span class="fixw">Idle</span> of AutoCAD), or when it is turned on (<span class="fixw">(Dyl:ConvertedUnits "On")</span>, from <span class="fixw">Dyl:ConvertedUnitsSet</span>). The length row goes to <span class="fixw">AcDbCurve</span>, the area row to <span class="fixw">AcDbCurve</span>, <span class="fixw">AcDbHatch</span> and <span class="fixw">AcDbRegion</span>, each with a GUID of its own that never changes.</li>
+<li>For each object selected, the palette asks each row whether it shows (<span class="fixw">IsPropertyEnabled</span>) and its value (<span class="fixw">GetCurrentValueData</span>), giving the COM wrapper of the object: its <span class="fixw">ObjectID</span> (by <span class="fixw">IDispatch</span>) is opened for read in an open-close transaction. A row shows when the setting is on and the object has the value: the length of a curve but a ray, an xline or a leader (<span class="fixw">GetDistanceAtParameter</span> of its end parameter, less that of its start), the area of a curve but a line, a ray, an xline or a leader (<span class="fixw">Curve.Area</span>), of a hatch or a region. Turned off, the rows hide themselves: nothing is removed.</li>
+<li>The value is a text (<span class="fixw">VT_BSTR</span>) in the Geometry category (<span class="fixw">ICategorizeProperties</span>, <span class="fixw">PROPCAT_Geometry</span>, -25), the number alone so it is copied as it is: the value in the units of the drawing, times the meters of one of its units (<span class="fixw">UnitsConverter.GetConversionFactor</span> of <span class="fixw">INSUNITS</span>, squared for an area), divided by the meters of the unit chosen, with the decimals chosen or those of <span class="fixw">LUPREC</span>, a point for decimals (<em>724.238</em>). Its unit is in the name of the row (<span class="fixw">GetDisplayName</span>, <em>Area (m&sup2;)</em>). The row is not read only (<span class="fixw">IsPropertyReadOnly</span> 0): the palette lets nobody click a read-only row, so its value could not be selected and copied. <span class="fixw">SetCurrentValueData</span> ignores what is typed and the palette shows the value again. <span class="fixw">INSUNITS</span> 0 gives <em>Drawing units not set</em>: nothing is guessed.</li>
+<li>The names of the rows and their descriptions are in the language of the AutoCAD installed (the lcid ending its product key, as the ribbon): French for <span class="fixw">40C</span>, English otherwise.</li>
+<li><span class="fixw">Dyl:ConvertedUnits</span> is its Lisp function: <span class="fixw">(Dyl:ConvertedUnits)</span> says what it did (<span class="fixw">"off"</span>, <span class="fixw">"on: AcDbCurve length, ..."</span>, or why the rows were not added). The Settings window greys out the toggle and its open button when it is not defined.</li>
+<li><span class="fixw">Dyl-Diagnostics</span> (DynALisp section, <span class="fixw">dg:dyl-convunits</span>): while the setting is on, what the plugin did; the plugin not loaded, or the rows not added, is a problem.</li>
+</ol>
+</div>
+<h2>Limits</h2>
+<div class="spacedbullets">
+<ul>
+<li>The property managers are reached through the tables of virtual methods of ObjectARX, an experiment past what Autodesk supports for .NET: a version of AutoCAD whose <span class="fixw">AcRxObject</span> has another number of virtual methods is stopped by the checks of <span class="fixw">isA</span> before a wrong call, if the objects are not what is expected.</li>
+<li>The rows come after the properties of AutoCAD in Geometry; the palette decides their place.</li>
+<li>A value whose object cannot be opened for read (open for write by a command) shows empty.</li>
+</ul>
+</div>
+
+    </div>
+
+    <nav id="nav" aria-label="Pages">
+    <a class="space" href="../../../AggioCad/Plugins/ConvertedUnits.htm">&larr; Back to the User Guide</a>
+    <a class="mod" href="../../index.html">Developers</a>
+    <a class="mod" href="../../readme.html">Read me</a>
+    <details class="top"><summary>Conventions</summary><ul>
+    <li><a href="../../conventions.html">Core</a></li>
+    <li><a href="../../conventions/Claude.html">Claude</a></li>
+    <li><a href="../../conventions/Docs.html">Docs</a></li>
+    <li><a href="../../conventions/Modules.html">Modules</a></li>
+    <li><a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="../../conventions/ProjectFiles.html">Project Files</a></li>
+    <li><a href="../../conventions/Ribbon.html">Ribbon</a></li>
+    <li><a href="../../conventions/Simulation.html">Simulation</a></li>
+    <li><a href="../../conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="../../conventions/Windows.html">Windows</a></li>
+    </ul></details>
+    <a class="mod" href="../index.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Basics</p>
+    <details><summary>Core</summary><ul>
+    <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
+    <li class="window"><a href="../Core/Dyl-WhatsNew.htm">What's New</a></li>
+    <li><a href="../Core/Dyl-StartPage.htm">Start Page</a></li>
+    <li class="window"><a href="../Core/Dyl-StartPagePreview.htm">Preview Picture</a></li>
+    <li><a href="../Core/Dyl-Settings.htm">Settings</a></li>
+    <li><a href="../Core/Dyl-Suite.htm">Startup Suite</a></li>
+    </ul></details>
+    <details open><summary>Plugins</summary><ul>
+    <li><a href="AssistantExtension.htm">Assistant Extension</a></li>
+    <li><a href="CleanStartup.htm">Clean Startup</a></li>
+    <li class="on"><a href="ConvertedUnits.htm" aria-current="page">Converted Units</a></li>
+    <li><a href="Core.htm">Core</a></li>
+    <li><a href="SheetSets.htm">Reopen Sheet Sets</a></li>
+    <li><a href="Ribbon.htm">Ribbon</a></li>
+    <li><a href="Windows.htm">Windows</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.htm">Layer Naming</a></li>
+    </ul></details>
+    <p class="sec">Tools</p>
+    <details><summary>Analysis</summary><ul>
+    <li><a href="../Analysis/Dyl-Simulation.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Draw</summary><ul>
+    <li><a href="../Draw/Dyl-HatchPresets.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Dyl-Manager.htm">Manager</a></li>
+    <li><a href="../Draw/Dyl-Materials.htm">Materials</a></li>
+    <li><a href="../Draw/Dyl-MaterialAssign.htm">Assign Material</a></li>
+    <li><a href="../Draw/Dyl-QuickDraw.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Dyl-AssemblyPresets.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBandSettings.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBorderSettings.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-PresetGroups.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Dyl-QuickDrawGallery.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Dyl-QuickShape.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Dyl-Shrinkwrap.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Layer</summary><ul>
+    <li><a href="../Layer/Dyl-DrawOrder.htm">Draw Order</a></li>
+    <li><a href="../Layer/Dyl-LayerKeys.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Dyl-LayerPhase.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Dyl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Output</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Setup</summary><ul>
+    <li><a href="../Setup/Dyl-SetFilePrefs.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Dyl-SetUnits.htm">Set Units</a></li>
+    <li><a href="../Setup/Dyl-StandardGrid.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Dyl-SysVars.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Troubleshooting</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilities</summary><ul>
+    <li><a href="../Utilities/Dyl-RebuildPat.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../../whats-new.html">What's New</a>
+    <a class="mod" href="../../../AggioCad/Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../../AggioCad/Licence.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

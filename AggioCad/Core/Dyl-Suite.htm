@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Startup Suite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Tools</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><a href="Dyl-Suite.fr.htm" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.htm">AggioCad</a><span>/</span><a href="../index.htm#core">Core</a></p>
+<h1>Startup Suite</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Command</td>
+<td><span class="fixw">Dyl-Suite</span></td>
+</tr>
+<tr>
+<td>Default alias</td>
+<td>None</td>
+</tr>
+</table>
+</div>
+<h2>Program Description</h2>
+<p>Every command of AggioCad in one list. Turn on the ones you use and give them short names you can type.</p>
+<figure class="shot"><img class="light" src="images/Dyl-Suite-window-light.png" width="1118" height="852" alt="Startup Suite: window" loading="lazy"><img class="dark" src="images/Dyl-Suite-window.png" width="1118" height="852" alt="Startup Suite: window" loading="lazy"></figure>
+<!-- picture: images/Dyl-Suite-use.gif -->
+<h2>How To Use</h2>
+<div class="spacedbullets">
+<ol>
+<li>Type <span class="fixw">Dyl-Suite</span>.</li>
+<li>Check the commands you want and add their short names under <em>Aliases of the command</em>.</li>
+<li>Click <strong>Save</strong>.</li>
+</ol>
+</div>
+<h2 id="window">The Window</h2>
+<div class="spacedbullets">
+<ul>
+<li><strong>Module / Group / Show / Sort by / Search</strong> &ndash; find a command.</li>
+<li><strong>List</strong> &ndash; check <em>Load</em> to turn a command on. Click the arrow of a command to show its variants. Double-click a command to open its docs.</li>
+<li><strong>Selection</strong> &ndash; what the command does. <strong>Command docs</strong> opens its page, <strong>Open Lisp</strong> its program.</li>
+<li><strong>Aliases of the command</strong> &ndash; <strong>Add</strong>, <strong>Rename</strong> or <strong>Remove</strong> a short name. AggioCad tells you when a name is already taken by AutoCAD or another program.</li>
+<li><strong>On/Off</strong> &ndash; turns the selected commands on or off.</li>
+<li><strong>Open in VS Code</strong> &ndash; opens AggioCad in Visual Studio Code (<a href="#vscode">below</a>).</li>
+</ul>
+</div>
+<h2 id="vscode">Visual Studio Code</h2>
+<p><span class="fixw">Dyl-VSCode</span> opens AggioCad in Visual Studio Code, to read or change the programs. If it is not installed yet:</p>
+<figure class="shot"><img class="light" src="images/Dyl-Suite-vscode-light.png" width="588" height="272" alt="Startup Suite: window" loading="lazy"><img class="dark" src="images/Dyl-Suite-vscode.png" width="588" height="272" alt="Startup Suite: window" loading="lazy"></figure>
+<div class="spacedbullets">
+<ul>
+<li><strong>Install (winget)</strong> &ndash; installs it for you. Wait for <em>Successfully installed</em>, then click <strong>Open AggioCad</strong>.</li>
+<li><strong>Download page</strong> &ndash; to install it yourself.</li>
+</ul>
+</div>
+<h2 id="other">Other Commands</h2>
+<div class="programs commands wide">
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><span class="fixw">Dyl-Reload</span></td><td>Loads the commands again.</td></tr>
+<tr><td><span class="fixw">Dyl-SuiteUpdate</span></td><td>Updates the list of commands.</td></tr>
+</table>
+</div>
+    </div>
+
+    <nav id="nav" aria-label="Tools">
+    <a class="space" href="../../dev/AggioCad/Core/Dyl-Suite.htm">Developer docs &rarr;</a>
+    <a class="mod" href="../index.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Basics</p>
+    <details open><summary>Core</summary><ul>
+    <li><a href="Dyl-Settings.htm">Settings</a></li>
+    <li class="on"><a href="Dyl-Suite.htm" aria-current="page">Startup Suite</a></li>
+    <li><a href="Dyl-Info.htm">Info And User Files</a></li>
+    <li class="window"><a href="Dyl-WhatsNew.htm">What's New</a></li>
+    <li><a href="Dyl-StartPage.htm">Start Page</a></li>
+    <li class="window"><a href="Dyl-StartPagePreview.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Plugins</summary><ul>
+    <li><a href="../Plugins/Ribbon.htm">Ribbon</a></li>
+    <li><a href="../Plugins/AssistantExtension.htm">Assistant Extension</a></li>
+    <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
+    <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
+    <li><a href="../Plugins/ConvertedUnits.htm">Converted Units</a></li>
+    <li><a href="../Plugins/Core.htm">Core</a></li>
+    <li><a href="../Plugins/Windows.htm">Windows</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.htm">Layer Naming</a></li>
+    </ul></details>
+    <p class="sec">Tools</p>
+    <details><summary>Analysis</summary><ul>
+    <li><a href="../Analysis/Dyl-Simulation.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Draw</summary><ul>
+    <li><a href="../Draw/Dyl-HatchPresets.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Dyl-Manager.htm">Manager</a></li>
+    <li><a href="../Draw/Dyl-Materials.htm">Materials</a></li>
+    <li><a href="../Draw/Dyl-QuickDraw.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Dyl-AssemblyPresets.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBandSettings.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBorderSettings.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-PresetGroups.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Dyl-QuickDrawGallery.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Dyl-QuickShape.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Dyl-Shrinkwrap.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Layer</summary><ul>
+    <li><a href="../Layer/Dyl-DrawOrder.htm">Draw Order</a></li>
+    <li><a href="../Layer/Dyl-LayerKeys.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Dyl-LayerPhase.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Dyl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Output</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Setup</summary><ul>
+    <li><a href="../Setup/Dyl-SetFilePrefs.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Dyl-SetUnits.htm">Set Units</a></li>
+    <li><a href="../Setup/Dyl-StandardGrid.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Dyl-SysVars.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Troubleshooting</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilities</summary><ul>
+    <li><a href="../Utilities/Dyl-RebuildPat.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="Dyl-WhatsNew.htm">What's New</a>
+    <a class="mod" href="../Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../Licence.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

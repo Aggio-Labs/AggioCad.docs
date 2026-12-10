@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Paramètres</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.fr.html" title="Accueil"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Outils</a>
+        <nav class="lang" aria-label="Language"><a href="Dyl-Settings.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.fr.htm">AggioCad</a><span>/</span><a href="../index.fr.htm#noyau">Noyau</a></p>
+<h1>Paramètres</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Commande</td>
+<td><span class="fixw">Dyl-Settings</span></td>
+</tr>
+<tr>
+<td>Alias par défaut</td>
+<td>Aucun</td>
+</tr>
+</table>
+</div>
+<h2>Description</h2>
+<p>Choisissez ce qu'AggioCad fait pour vous, dans chaque dessin. Tout est désactivé tant que vous ne l'activez pas.</p>
+<figure class="shot"><img class="light" src="images/Dyl-Settings-window-light.png" width="678" height="702" alt="Paramètres: window" loading="lazy"><img class="dark" src="images/Dyl-Settings-window.png" width="678" height="702" alt="Paramètres: window" loading="lazy"></figure>
+<!-- picture: images/Dyl-Settings-use.gif -->
+<h2>Utilisation</h2>
+<div class="spacedbullets">
+<ol>
+<li>Tapez <span class="fixw">Dyl-Settings</span>, ou cliquez <em>Paramètres</em> dans le groupe de fonctions AggioCad du ruban. Vous pouvez aussi cliquer <em>Settings</em> au pied de la <a href="Dyl-StartPage.fr.htm">page Start</a>, même sans dessin ouvert : les boutons qui ouvrent un autre outil sont grisés jusqu'à ce que vous ouvriez un dessin, et le prochain dessin ouvert applique ce que vous avez enregistré.</li>
+<li>Activez ce que vous voulez. Un bouton carré à côté d'un réglage ouvre ses options.</li>
+<li>Cliquez <strong>Save</strong>. Vos dessins ouverts suivent quand vous y revenez.</li>
+</ol>
+</div>
+<h2 id="environment">Environment</h2>
+<div class="programs commands wide">
+<table>
+<tr><th>Réglage</th><th>Ce qu'il fait</th></tr>
+<tr><td>Language</td><td>La langue des docs. Le ruban suit la langue d'AutoCAD.</td></tr>
+</table>
+</div>
+<h2 id="reactors">Reactors</h2>
+<p><em>Agissent sur les nouveaux objets pendant que vous dessinez.</em></p>
+<div class="programs commands wide">
+<table>
+<tr><th>Réglage</th><th>Ce qu'il fait</th></tr>
+<tr><td>AggioCad reactors</td><td>Active ou désactive d'un coup tous les réglages de cette section.</td></tr>
+<tr><td>Auto-phase new objects</td><td>Place les nouveaux objets sur le calque de la phase active (<a href="../Layer/Dyl-LayerPhase.fr.htm">Layer Phase</a>).</td></tr>
+<tr><td>Auto layer keys</td><td>Place les nouvelles cotes, lignes de repère, textes et tableaux sur leur calque (<a href="../Layer/Dyl-ObjectLayerKeys.fr.htm">Object Layer Keys</a>).</td></tr>
+<tr><td>Auto draw order</td><td>Empile les nouveaux objets selon le niveau de leur calque (<a href="../Layer/Dyl-DrawOrder.fr.htm">Draw Order</a>).</td></tr>
+<tr><td>Settings sync</td><td>Vos autres dessins ouverts suivent les réglages enregistrés ici.</td></tr>
+</table>
+</div>
+<h2 id="overrides">Overrides</h2>
+<p><em>Appliqués à chaque dessin que vous ouvrez.</em></p>
+<div class="programs commands wide">
+<table>
+<tr><th>Réglage</th><th>Ce qu'il fait</th></tr>
+<tr><td>Drawing Settings</td><td>Règle les unités et la grille choisies pour les dessins impériaux et métriques (<a href="#drawing">plus bas</a>).</td></tr>
+<tr><td>Commands</td><td>Nettoie le dessin avant l'enregistrement ou le traçage (<a href="../Output/Dyl-CmdOptimizer.fr.htm">Command Optimizer</a>).</td></tr>
+<tr><td>File Preferences</td><td>Règle les dossiers, les unités et la langue de vos dessins (<a href="../Setup/Dyl-SetFilePrefs.fr.htm">Set File Preferences</a>).</td></tr>
+<tr><td>System variables</td><td>Garde vos variables d'AutoCAD préférées (<a href="../Setup/Dyl-SysVars.fr.htm">System Variables</a>).</td></tr>
+<tr><td>Display</td><td>Les couleurs d'AutoCAD et des onglets de fichiers (<a href="#display">plus bas</a>).</td></tr>
+<tr><td>Revisions</td><td>Met à jour les cartouches d'un projet avec ses révisions à l'ouverture d'une feuille (<a href="../Output/Dyl-Revisions.fr.htm#sync">Revisions</a>).</td></tr>
+<tr><td>Clean startup</td><td>Efface les messages de démarrage de la ligne de commande (<a href="../Plugins/CleanStartup.fr.htm">Clean Startup</a>).</td></tr>
+<tr><td>Reopen sheet sets</td><td>Rouvre vos jeux de feuilles à chaque démarrage d'AutoCAD (<a href="../Plugins/SheetSets.fr.htm">Reopen Sheet Sets</a>).</td></tr>
+<tr><td>Converted units</td><td>Affiche l'aire et la longueur dans l'unité de votre choix dans la palette Propriétés (<a href="../Plugins/ConvertedUnits.fr.htm">Converted Units</a>).</td></tr>
+<tr><td>Start page</td><td>Affiche la page de démarrage d'AggioCad dans l'onglet Démarrer (<a href="Dyl-StartPage.fr.htm">Start Page</a>).</td></tr>
+<tr><td>Active time</td><td>Compte le temps passé dans chaque dessin, affiché sur la page de démarrage. Reste sur votre ordinateur.</td></tr>
+</table>
+</div>
+<h2 id="layerkeys">Layer Keys</h2>
+<p><em>Quand un calque déjà dans le dessin diffère de sa clé de calque.</em></p>
+<div class="programs commands wide">
+<table>
+<tr><th>Réglage</th><th>Ce qu'il fait</th></tr>
+<tr><td>Update them without asking</td><td>Le calque prend la couleur, le type de ligne et l'épaisseur de sa clé (<a href="../Layer/Dyl-LayerKeys.fr.htm#differ">Layer Keys</a>).</td></tr>
+<tr><td>Keep them without asking</td><td>Le calque reste tel quel.</td></tr>
+</table>
+</div>
+<p>Les deux désactivés : AggioCad vous le demande. Désactivez-en un ici pour qu'on vous le redemande.</p>
+<h2 id="updates">Updates</h2>
+<div class="programs commands wide">
+<table>
+<tr><th>Réglage</th><th>Ce qu'il fait</th></tr>
+<tr><td>Install updates automatically</td><td>Installe les nouvelles versions d'AggioCad à la fermeture d'AutoCAD (<a href="Dyl-Info.fr.htm#updates">Mises à jour</a>).</td></tr>
+</table>
+</div>
+<h2 id="drawing">Fenêtre Drawing Settings</h2>
+<figure class="shot"><img class="light" src="images/Dyl-Settings-DrawingSettings-light.png" width="672" height="350" alt="Paramètres: window" loading="lazy"><img class="dark" src="images/Dyl-Settings-DrawingSettings.png" width="672" height="350" alt="Paramètres: window" loading="lazy"></figure>
+<div class="spacedbullets">
+<ul>
+<li><strong>Units / Grid</strong> &ndash; les unités (<a href="../Setup/Dyl-SetUnits.fr.htm">Set Units</a>) et la grille (<a href="../Setup/Dyl-StandardGrid.fr.htm">Standard Grid</a>) des dessins impériaux et métriques.</li>
+<li><strong>Shrinkwrap gap step</strong> &ndash; de combien <a href="../Draw/Dyl-Shrinkwrap.fr.htm">Shrinkwrap</a> élargit sa recherche quand il ne trouve pas de contour.</li>
+</ul>
+</div>
+<h2 id="display">Fenêtre Display</h2>
+<figure class="shot"><img class="light" src="images/Dyl-Settings-Display-light.png" width="412" height="286" alt="Paramètres: window" loading="lazy"><img class="dark" src="images/Dyl-Settings-Display.png" width="412" height="286" alt="Paramètres: window" loading="lazy"></figure>
+<div class="spacedbullets">
+<ul>
+<li><strong>Interface</strong> &ndash; les couleurs AggioCad pour toute l'interface d'AutoCAD, selon votre humeur. <em>DynALisp Dark</em>, par défaut, est un gris foncé neutre. Ou choisissez <em>Midnight</em> (bleu-gris profond), <em>Blueprint</em> (bleu), <em>Forest</em> (vert), <em>Ember</em> (brun chaud) ou <em>Plum</em> (violet). Fonctionne avec le thème foncé d'AutoCAD.</li>
+<li><strong>Model space</strong> &ndash; un autre fond pour l'espace objet : <em>Black</em>, <em>Default</em> ou <em>White</em>.</li>
+<li><strong>Layouts</strong> &ndash; une autre couleur de papier pour les présentations : <em>White</em> ou <em>Black</em>.</li>
+<li><strong>File tabs</strong> &ndash; une couleur sur l'onglet de fichier de chaque dessin, la même pour tous les dessins d'un <em>Project</em> ou d'un <em>Sheet set</em>.</li>
+</ul>
+</div>
+<p>Interface et File tabs sont expérimentaux : quelques parties d'AutoCAD peuvent garder leurs propres couleurs.</p>
+</div>
+
+    <nav id="nav" aria-label="Outils">
+    <a class="space" href="../../dev/AggioCad/Core/Dyl-Settings.htm">Docs d&eacute;veloppeur &rarr;</a>
+    <a class="mod" href="../index.fr.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Bases</p>
+    <details open><summary>Noyau</summary><ul>
+    <li class="on"><a href="Dyl-Settings.fr.htm" aria-current="page">Paramètres</a></li>
+    <li><a href="Dyl-Suite.fr.htm">Suite de démarrage</a></li>
+    <li><a href="Dyl-Info.fr.htm">Info et fichiers utilisateur</a></li>
+    <li class="window"><a href="Dyl-WhatsNew.fr.htm">What's New</a></li>
+    <li><a href="Dyl-StartPage.fr.htm">Page de démarrage</a></li>
+    <li class="window"><a href="Dyl-StartPagePreview.fr.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Modules d&#x27;extension</summary><ul>
+    <li><a href="../Plugins/Ribbon.fr.htm">Ruban</a></li>
+    <li><a href="../Plugins/AssistantExtension.fr.htm">Extension de l'Assistant</a></li>
+    <li><a href="../Plugins/CleanStartup.fr.htm">Démarrage épuré</a></li>
+    <li><a href="../Plugins/SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
+    <li><a href="../Plugins/ConvertedUnits.fr.htm">Unités converties</a></li>
+    <li><a href="../Plugins/Core.fr.htm">Cœur</a></li>
+    <li><a href="../Plugins/Windows.fr.htm">Fenêtres</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
+    </ul></details>
+    <p class="sec">Outils</p>
+    <details><summary>Analyse</summary><ul>
+    <li><a href="../Analysis/Dyl-Simulation.fr.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.fr.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Dessin</summary><ul>
+    <li><a href="../Draw/Dyl-HatchPresets.fr.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Dyl-Manager.fr.htm">Manager</a></li>
+    <li><a href="../Draw/Dyl-Materials.fr.htm">Materials</a></li>
+    <li><a href="../Draw/Dyl-QuickDraw.fr.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Dyl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-PresetGroups.fr.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Dyl-QuickDrawGallery.fr.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Dyl-QuickShape.fr.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Dyl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Calques</summary><ul>
+    <li><a href="../Layer/Dyl-DrawOrder.fr.htm">Draw Order</a></li>
+    <li><a href="../Layer/Dyl-LayerKeys.fr.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Dyl-LayerPhase.fr.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Dyl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Sortie</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.fr.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.fr.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Configuration</summary><ul>
+    <li><a href="../Setup/Dyl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Dyl-SetUnits.fr.htm">Set Units</a></li>
+    <li><a href="../Setup/Dyl-StandardGrid.fr.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Dyl-SysVars.fr.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Dépannage</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.fr.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilitaires</summary><ul>
+    <li><a href="../Utilities/Dyl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.fr.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="Dyl-WhatsNew.fr.htm">Nouveaut&eacute;s</a>
+    <a class="mod" href="../Licence.fr.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

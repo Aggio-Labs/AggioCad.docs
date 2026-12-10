@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Assign Material</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Tools</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><a href="Dyl-MaterialAssign.fr.htm" hreflang="fr" lang="fr" title="Français">FR</a></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.htm">AggioCad</a></p>
+<h1>Assign Material</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Opened by</td>
+<td><span class="fixw">MTASSIGN</span>, a child command of <a href="Dyl-Materials.htm">Materials</a>; with it, <span class="fixw">MTMATCH</span> and <span class="fixw">MTSHOW</span></td>
+</tr>
+</table>
+</div>
+<h2>Program Description</h2>
+<p>Tell AggioCad what a hatch or an outline is made of, when AggioCad did not draw it: a detail received, a hatch of your own. The material stays with it when copied or moved.</p>
+<!-- picture: images/Dyl-MaterialAssign-use.gif -->
+<h2>How To Use</h2>
+<div class="spacedbullets">
+<ol>
+<li>Type <span class="fixw">MTASSIGN</span> and select the hatches and closed outlines.</li>
+<li>Pick the material, then OK. <em>None</em> takes it off.</li>
+<li><span class="fixw">MTMATCH</span> copies the material of one object to others.</li>
+<li><span class="fixw">MTSHOW</span> says what the objects selected are made of.</li>
+</ol>
+</div>
+<figure class="shot"><img class="light" src="images/Dyl-MaterialAssign-window-light.png" width="488" height="178" alt="Assign Material: window" loading="lazy"><img class="dark" src="images/Dyl-MaterialAssign-window.png" width="488" height="178" alt="Assign Material: window" loading="lazy"></figure>
+<h2 id="workswith">Works With</h2>
+<div class="spacedbullets">
+<ul>
+<li><a href="Dyl-Materials.htm">Materials</a> &ndash; the materials it gives</li>
+<li><a href="../Analysis/Dyl-Simulation.htm">Simulation</a> &ndash; simulates what it marks</li>
+</ul>
+</div>
+<h2>Good To Know</h2>
+<div class="spacedbullets">
+<ul>
+<li>What Quick Draw and Quick Shape draw already has its material.</li>
+<li>Only hatches and closed outlines take a material.</li>
+<li>One <span class="fixw">U</span> undoes it.</li>
+</ul>
+</div>
+<!-- dyl:aliases -->
+<h2 id="aliases">Command Names And Aliases</h2>
+<p>The short names are aliases of the command: change them in <span class="fixw">Dyl-Suite</span>. The rows marked &#8627; are its variants, run by their short name.</p>
+<div class="programs commands wide">
+<table>
+<tr><th>Command</th><th>Aliases</th><th>Name</th></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">Pst-MaterialAssign</span></td><td><span class="fixw">MTASSIGN</span></td><td>Material Assign</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">Pst-MaterialMatch</span></td><td><span class="fixw">MTMATCH</span></td><td>Material Match</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">Pst-MaterialShow</span></td><td><span class="fixw">MTSHOW</span></td><td>Material Show</td></tr>
+</table>
+</div>
+<!-- /dyl:aliases -->
+<p><a href="Dyl-Materials.htm">&larr; Materials</a> &nbsp; <a href="../index.htm">&larr; Dynalisp module docs index</a></p>
+    </div>
+
+    <nav id="nav" aria-label="Tools">
+    <a class="space" href="../../dev/AggioCad/Draw/Dyl-MaterialAssign.htm">Developer docs &rarr;</a>
+    <a class="mod" href="../index.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Basics</p>
+    <details><summary>Core</summary><ul>
+    <li><a href="../Core/Dyl-Settings.htm">Settings</a></li>
+    <li><a href="../Core/Dyl-Suite.htm">Startup Suite</a></li>
+    <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
+    <li class="window"><a href="../Core/Dyl-WhatsNew.htm">What's New</a></li>
+    <li><a href="../Core/Dyl-StartPage.htm">Start Page</a></li>
+    <li class="window"><a href="../Core/Dyl-StartPagePreview.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Plugins</summary><ul>
+    <li><a href="../Plugins/Ribbon.htm">Ribbon</a></li>
+    <li><a href="../Plugins/AssistantExtension.htm">Assistant Extension</a></li>
+    <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
+    <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
+    <li><a href="../Plugins/ConvertedUnits.htm">Converted Units</a></li>
+    <li><a href="../Plugins/Core.htm">Core</a></li>
+    <li><a href="../Plugins/Windows.htm">Windows</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.htm">Layer Naming</a></li>
+    </ul></details>
+    <p class="sec">Tools</p>
+    <details><summary>Analysis</summary><ul>
+    <li><a href="../Analysis/Dyl-Simulation.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Draw</summary><ul>
+    <li><a href="Dyl-HatchPresets.htm">Hatch Presets</a></li>
+    <li><a href="Dyl-Manager.htm">Manager</a></li>
+    <li><a href="Dyl-Materials.htm">Materials</a></li>
+    <li><a href="Dyl-QuickDraw.htm">Quick Draw</a></li>
+    <li class="window"><a href="Dyl-AssemblyPresets.htm">Assembly Presets</a></li>
+    <li class="window"><a href="Dyl-QuickDrawBandSettings.htm">Band Settings</a></li>
+    <li class="window"><a href="Dyl-QuickDrawBorderSettings.htm">Border Settings</a></li>
+    <li class="window"><a href="Dyl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
+    <li class="window"><a href="Dyl-PresetGroups.htm">Preset Groups</a></li>
+    <li><a href="Dyl-QuickDrawGallery.htm">Quick Draw Gallery</a></li>
+    <li><a href="Dyl-QuickShape.htm">Quick Shape</a></li>
+    <li><a href="Dyl-Shrinkwrap.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Layer</summary><ul>
+    <li><a href="../Layer/Dyl-DrawOrder.htm">Draw Order</a></li>
+    <li><a href="../Layer/Dyl-LayerKeys.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Dyl-LayerPhase.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Dyl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Output</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Setup</summary><ul>
+    <li><a href="../Setup/Dyl-SetFilePrefs.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Dyl-SetUnits.htm">Set Units</a></li>
+    <li><a href="../Setup/Dyl-StandardGrid.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Dyl-SysVars.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Troubleshooting</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilities</summary><ul>
+    <li><a href="../Utilities/Dyl-RebuildPat.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../Core/Dyl-WhatsNew.htm">What's New</a>
+    <a class="mod" href="../Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../Licence.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

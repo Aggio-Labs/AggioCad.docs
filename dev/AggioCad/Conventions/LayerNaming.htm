@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Layer Naming &ndash; Developer docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../../images/aggiocad-logo-dark.svg"><img src="../../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.htm">AggioCad</a><span>/</span><a href="../index.htm#conventions">Conventions</a></p>
+<h1>Layer Naming</h1>
+
+<p class="note">The developer docs of Layer Naming: its files and how its code works. What it does and how to use it are in its <a href="../../../AggioCad/Conventions/LayerNaming.htm">User Guide</a> page.</p>
+<div class="programs">
+<table>
+<tr class="alt"><td>Lists</td><td><span class="fixw">Resources\Res\AEC\Standard</span>: <span class="fixw">Dd1.csv</span>, <span class="fixw">Dd2.csv</span> (the discipline designators), <span class="fixw">Major.csv</span>, <span class="fixw">Minor.csv</span>, <span class="fixw">Phase.csv</span> (the status), UTF-8 with a BOM, a <span class="fixw">Description.&lt;code&gt;</span> column for each other language</td></tr>
+<tr><td>Read by</td><td>Layer Phase, Layer Transfer and its drop-downs, Layer Filter, Layer Groups, Draw Order, the layer keys</td></tr>
+</table>
+</div>
+<h2 id="tools">How The Tools Read A Name</h2>
+<div class="programs commands wide">
+<table>
+<tr><th>Tool</th><th>What it reads</th></tr>
+<tr><td><a href="../../../Dynalisp/Layer/Dyl-LayerTransfer.htm">Layer Transfer</a></td><td>The Level transfers (the ribbon drop-downs and <span class="fixw">LTF</span>) split the name into a designator of 1 or 2 letters, a major group, its minor groups and a status of 1 character, and replace one of them. The phase transfers (<span class="fixw">E-D</span>, <span class="fixw">D-N</span>...) replace or add the status.</td></tr>
+<tr><td><a href="../../../AggioCad/Layer/Dyl-LayerPhase.htm">Layer Phase</a></td><td>The status: counts the layers of each phase, shows or hides them, and moves the current layer and the new objects to the active phase.</td></tr>
+<tr><td><a href="../../../AggioCad/Layer/Dyl-LayerKeys.htm">Layer Keys</a></td><td>The unphased layer of each key, to which the active phase is added (<span class="fixw">A-Detl-Thin</span> &rarr; <span class="fixw">A-Detl-Thin-E</span>).</td></tr>
+<tr><td><a href="../../../Dynalisp/Layer/Dyl-LayerFilter.htm">Layer Filters</a></td><td>Wildcards on the fields: <span class="fixw">A-*</span> for architecture, <span class="fixw">*-E</span> and <span class="fixw">*-X</span> for existing, <span class="fixw">*-@@??</span> for the unphased layers (a name ending with a group), <span class="fixw">*-0001</span> &hellip; <span class="fixw">*-0009</span> for the stacks, <span class="fixw">*-Dims*</span>, <span class="fixw">*-Text*</span>... for the annotation (see its <em>Tokens</em>).</td></tr>
+<tr><td><a href="../../../Dynalisp/Layer/Dyl-LayerMake.htm">Make Layers</a></td><td>Builds each name from the <span class="fixw">Designator</span>, <span class="fixw">Major</span> and <span class="fixw">Minor</span> columns of its lists, and gives the layer a color, lineweight and linetype from its codes.</td></tr>
+</table>
+</div>
+<h2>The Readers In The Code</h2>
+<div class="programs commands wide">
+<table>
+<tr><th>Function</th><th>Reads</th></tr>
+<tr><td><span class="fixw">Dyl-LayTransfer-Ncs</span> (<a href="../../Dynalisp/Layer/Dyl-LayerTransfer.htm">Layer Transfer</a>), <span class="fixw">NcsName</span> (<span class="fixw">TransferCombos.cs</span>)</td><td>The fields of an NCS name, <span class="fixw">(discipline major (minor ...) status)</span>: the same rule on both sides, changed together.</td></tr>
+<tr><td><span class="fixw">Remote&gt;&gt;Dyl:PhaseOf</span>, <span class="fixw">PhaseBase</span> (<a href="../Layer/Dyl-LayerPhase.htm">Layer Phase</a>)</td><td>The status of a name, its last field when it is one character of <span class="fixw">Phase.csv</span>.</td></tr>
+<tr><td><span class="fixw">Remote&gt;&gt;Dyl:PhaseList</span></td><td><span class="fixw">Phase.csv</span>, the description in the language of the AutoCAD installed.</td></tr>
+<tr><td><span class="fixw">Host.Standard</span> (<span class="fixw">Plugin.cs</span>)</td><td>The lists, for the drop-downs of the ribbon (a field in quotes may hold a comma).</td></tr>
+<tr><td>The tokens of <span class="fixw">Dyl-LayerFilter</span> (<a href="../../Dynalisp/Layer/Dyl-LayerFilter.htm">Layer Filter</a>)</td><td>Wildcard patterns on the fields: <span class="fixw">*-@@??</span> for an unphased name, <span class="fixw">*-0001</span> for a stack...</td></tr>
+</table>
+</div>
+<p>The other Lisp readers of these files read their columns by position and keep the English ones (the <a href="../../conventions/Ribbon.html">Ribbon</a> convention on translated data files).</p>
+
+    </div>
+
+    <nav id="nav" aria-label="Pages">
+    <a class="space" href="../../../AggioCad/Conventions/LayerNaming.htm">&larr; Back to the User Guide</a>
+    <a class="mod" href="../../index.html">Developers</a>
+    <a class="mod" href="../../readme.html">Read me</a>
+    <details class="top"><summary>Conventions</summary><ul>
+    <li><a href="../../conventions.html">Core</a></li>
+    <li><a href="../../conventions/Claude.html">Claude</a></li>
+    <li><a href="../../conventions/Docs.html">Docs</a></li>
+    <li><a href="../../conventions/Modules.html">Modules</a></li>
+    <li><a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="../../conventions/ProjectFiles.html">Project Files</a></li>
+    <li><a href="../../conventions/Ribbon.html">Ribbon</a></li>
+    <li><a href="../../conventions/Simulation.html">Simulation</a></li>
+    <li><a href="../../conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="../../conventions/Windows.html">Windows</a></li>
+    </ul></details>
+    <a class="mod" href="../index.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Basics</p>
+    <details><summary>Core</summary><ul>
+    <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
+    <li class="window"><a href="../Core/Dyl-WhatsNew.htm">What's New</a></li>
+    <li><a href="../Core/Dyl-StartPage.htm">Start Page</a></li>
+    <li class="window"><a href="../Core/Dyl-StartPagePreview.htm">Preview Picture</a></li>
+    <li><a href="../Core/Dyl-Settings.htm">Settings</a></li>
+    <li><a href="../Core/Dyl-Suite.htm">Startup Suite</a></li>
+    </ul></details>
+    <details><summary>Plugins</summary><ul>
+    <li><a href="../Plugins/AssistantExtension.htm">Assistant Extension</a></li>
+    <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
+    <li><a href="../Plugins/ConvertedUnits.htm">Converted Units</a></li>
+    <li><a href="../Plugins/Core.htm">Core</a></li>
+    <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
+    <li><a href="../Plugins/Ribbon.htm">Ribbon</a></li>
+    <li><a href="../Plugins/Windows.htm">Windows</a></li>
+    </ul></details>
+    <details open><summary>Conventions</summary><ul>
+    <li class="on"><a href="LayerNaming.htm" aria-current="page">Layer Naming</a></li>
+    </ul></details>
+    <p class="sec">Tools</p>
+    <details><summary>Analysis</summary><ul>
+    <li><a href="../Analysis/Dyl-Simulation.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Draw</summary><ul>
+    <li><a href="../Draw/Dyl-HatchPresets.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Dyl-Manager.htm">Manager</a></li>
+    <li><a href="../Draw/Dyl-Materials.htm">Materials</a></li>
+    <li><a href="../Draw/Dyl-MaterialAssign.htm">Assign Material</a></li>
+    <li><a href="../Draw/Dyl-QuickDraw.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Dyl-AssemblyPresets.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBandSettings.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBorderSettings.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-PresetGroups.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Dyl-QuickDrawGallery.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Dyl-QuickShape.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Dyl-Shrinkwrap.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Layer</summary><ul>
+    <li><a href="../Layer/Dyl-DrawOrder.htm">Draw Order</a></li>
+    <li><a href="../Layer/Dyl-LayerKeys.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Dyl-LayerPhase.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Dyl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Output</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Setup</summary><ul>
+    <li><a href="../Setup/Dyl-SetFilePrefs.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Dyl-SetUnits.htm">Set Units</a></li>
+    <li><a href="../Setup/Dyl-StandardGrid.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Dyl-SysVars.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Troubleshooting</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilities</summary><ul>
+    <li><a href="../Utilities/Dyl-RebuildPat.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../../whats-new.html">What's New</a>
+    <a class="mod" href="../../../AggioCad/Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../../AggioCad/Licence.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

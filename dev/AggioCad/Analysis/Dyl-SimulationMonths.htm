@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Months &ndash; Developer docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../../images/aggiocad-logo-dark.svg"><img src="../../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.htm">AggioCad</a><span>/</span><a href="../index.htm#analysis">Analysis</a><span>/</span><a href="Dyl-Simulation.htm">Simulation</a></p>
+<h1>Months</h1>
+
+<p class="note">The developer docs of the Months window of the Simulation: its files and how its code works. What it does and how to use it are in its <a href="../../../AggioCad/Analysis/Dyl-SimulationMonths.htm">User Guide</a> page.</p>
+<div class="programs">
+<table>
+<tr class="alt"><td>Source Files</td><td><span class="fixw">Res\Dyl-SimulationMonths.xaml</span> (the window, shown by <a href="../Plugins/Windows.htm">DynALisp.Windows.dll</a>), <span class="fixw">Res\Dyl-Simulation.xaml</span> (its open button <span class="fixw">clm</span>), <span class="fixw">Resources\Apps\Analysis\Dyl-Simulation.lsp</span> (<span class="fixw">Dyl:SimClimRow</span>, <span class="fixw">Dyl:SimClimOf</span>, <span class="fixw">Dyl:SimMonthTexts</span>)</td></tr>
+<tr><td>Data</td><td>The columns 6 to 29 of <span class="fixw">Res\Climates.csv</span> (its user copy): <span class="fixw">T01</span> to <span class="fixw">T12</span>, the temperature of each month in C, then <span class="fixw">RH01</span> to <span class="fixw">RH12</span>, its relative humidity in %, January first, empty when not known</td></tr>
+</table>
+</div>
+<h2>The Window</h2>
+<p>The Simulation window opens it itself, with no call to the Lisp: the open button <span class="fixw">clm</span> beside <em>Months</em> has <span class="fixw">dyl:Win.Open="Dyl-SimulationMonths.xaml"</span> and <span class="fixw">dyl:Win.Columns="mt1:6,...,mt12:17,mh1:18,...,mh12:29"</span>, so the window edits those columns of the row shown of the climates list <span class="fixw">cl</span> (a list of rows, <span class="fixw">Engine\Rows.cs</span>) as its keys, and its OK gives them to every row selected. The columns are the values as shown (<span class="fixw">Dyl:SimClimRow</span>: in F in an imperial drawing, <span class="fixw">*sim:climdata*</span>), the units following <span class="fixw">sim.imp</span> of the session; <span class="fixw">Dyl:SimClimOf</span> stores them back in SI when the climates are saved, a value shown and not changed kept as it was in the file (the columns 30 to 57 of the row hold the values of the file, 58 to 85 those shown when the window opened).</p>
+<p>Each box is checked by <span class="fixw">dyl:Win.Check</span>: <span class="fixw">empty;number</span> for a temperature, <span class="fixw">empty;number;min=0;max=100</span> for a humidity. That a climate has all twelve months or none is checked by the plugin when the monthly balance runs (<span class="fixw">PartMonths</span>), not by the window, so a climate can be typed over several sessions.</p>
+<p>The plugin gets the months by <span class="fixw">Dyl:SimMonthTexts</span>, a text <span class="fixw">"id|t1|...|t12|rh1|...|rh12"</span> for each climate that has one (see <a href="Dyl-Simulation.htm#monthly">Simulation</a>).</p>
+<p><a href="Dyl-Simulation.htm">&larr; Simulation</a> &nbsp; <a href="../index.htm">&larr; Dynalisp developer docs</a></p>
+
+    </div>
+
+    <nav id="nav" aria-label="Pages">
+    <a class="space" href="../../../AggioCad/Analysis/Dyl-SimulationMonths.htm">&larr; Back to the User Guide</a>
+    <a class="mod" href="../../index.html">Developers</a>
+    <a class="mod" href="../../readme.html">Read me</a>
+    <details class="top"><summary>Conventions</summary><ul>
+    <li><a href="../../conventions.html">Core</a></li>
+    <li><a href="../../conventions/Claude.html">Claude</a></li>
+    <li><a href="../../conventions/Docs.html">Docs</a></li>
+    <li><a href="../../conventions/Modules.html">Modules</a></li>
+    <li><a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="../../conventions/ProjectFiles.html">Project Files</a></li>
+    <li><a href="../../conventions/Ribbon.html">Ribbon</a></li>
+    <li><a href="../../conventions/Simulation.html">Simulation</a></li>
+    <li><a href="../../conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="../../conventions/Windows.html">Windows</a></li>
+    </ul></details>
+    <a class="mod" href="../index.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Basics</p>
+    <details><summary>Core</summary><ul>
+    <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
+    <li class="window"><a href="../Core/Dyl-WhatsNew.htm">What's New</a></li>
+    <li><a href="../Core/Dyl-StartPage.htm">Start Page</a></li>
+    <li class="window"><a href="../Core/Dyl-StartPagePreview.htm">Preview Picture</a></li>
+    <li><a href="../Core/Dyl-Settings.htm">Settings</a></li>
+    <li><a href="../Core/Dyl-Suite.htm">Startup Suite</a></li>
+    </ul></details>
+    <details><summary>Plugins</summary><ul>
+    <li><a href="../Plugins/AssistantExtension.htm">Assistant Extension</a></li>
+    <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
+    <li><a href="../Plugins/ConvertedUnits.htm">Converted Units</a></li>
+    <li><a href="../Plugins/Core.htm">Core</a></li>
+    <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
+    <li><a href="../Plugins/Ribbon.htm">Ribbon</a></li>
+    <li><a href="../Plugins/Windows.htm">Windows</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.htm">Layer Naming</a></li>
+    </ul></details>
+    <p class="sec">Tools</p>
+    <details open><summary>Analysis</summary><ul>
+    <li><a href="Dyl-Simulation.htm">Simulation</a></li>
+    <li class="window on"><a href="Dyl-SimulationMonths.htm" aria-current="page">Months</a></li>
+    </ul></details>
+    <details><summary>Draw</summary><ul>
+    <li><a href="../Draw/Dyl-HatchPresets.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Dyl-Manager.htm">Manager</a></li>
+    <li><a href="../Draw/Dyl-Materials.htm">Materials</a></li>
+    <li><a href="../Draw/Dyl-MaterialAssign.htm">Assign Material</a></li>
+    <li><a href="../Draw/Dyl-QuickDraw.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Dyl-AssemblyPresets.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBandSettings.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBorderSettings.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-PresetGroups.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Dyl-QuickDrawGallery.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Dyl-QuickShape.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Dyl-Shrinkwrap.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Layer</summary><ul>
+    <li><a href="../Layer/Dyl-DrawOrder.htm">Draw Order</a></li>
+    <li><a href="../Layer/Dyl-LayerKeys.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Dyl-LayerPhase.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Dyl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Output</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Setup</summary><ul>
+    <li><a href="../Setup/Dyl-SetFilePrefs.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Dyl-SetUnits.htm">Set Units</a></li>
+    <li><a href="../Setup/Dyl-StandardGrid.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Dyl-SysVars.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Troubleshooting</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilities</summary><ul>
+    <li><a href="../Utilities/Dyl-RebuildPat.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../../whats-new.html">What's New</a>
+    <a class="mod" href="../../../AggioCad/Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../../AggioCad/Licence.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

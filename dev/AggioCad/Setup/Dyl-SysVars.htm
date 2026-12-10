@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>System Variables &ndash; Developer docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../../images/aggiocad-logo-dark.svg"><img src="../../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.htm">AggioCad</a><span>/</span><a href="../index.htm#setup">Setup</a></p>
+<h1>System Variables</h1>
+
+<p class="note">The developer docs of System Variables: its files and how its code works. What it does and how to use it are in its <a href="../../../AggioCad/Setup/Dyl-SysVars.htm">User Guide</a> page.</p>
+<div class="programs">
+<table>
+<tr class="alt"><td>Source Files</td><td><span class="fixw">Resources\Remote\Dyl-SysVars.lsp</span> (the profiles and their check in each drawing, loaded at startup), <span class="fixw">Resources\Apps\Setup\Dyl-SysVars.lsp</span> (the window), <span class="fixw">Resources\Res\Dyl-SysVars.xaml</span>, <span class="fixw">Dyl-SysVarsList.xaml</span> (the list of every variable), <span class="fixw">Resources\Res\Dyl-Name.xaml</span> (the name of a profile)</td></tr>
+<tr><td>Data</td><td><span class="fixw">Res\SysVars\&lt;profile&gt;.csv</span> (one file per profile), <span class="fixw">Res\SysVarsProtected.csv</span>, their copies under <span class="fixw">User</span>; the user settings <span class="fixw">DynalispSysVarOn</span>, <span class="fixw">DynalispSysVarProfile</span> (the active profile) and <span class="fixw">DynalispSysVarStamp</span>; the Express Tools list <span class="fixw">Express\sysvdlg.dat</span></td></tr>
+</table>
+</div>
+
+<h2>The Profiles</h2>
+<h2>How It Works</h2>
+<div class="spacedbullets">
+<ul>
+<li>A value is read as the type of the current value of its variable: a whole number (<span class="fixw">PICKADD 2</span>), a number (<span class="fixw">LTSCALE 1.5</span>), a text, or a point written <span class="fixw">x,y</span> or <span class="fixw">x,y,z</span>.</li>
+<li>Each drawing opened sets the protected variables and those of the active profile that differ, without marking the drawing as modified; the window shows what differs. A profile saved, or <em>System variables</em> turned on, in another drawing applies to the drawings already open when you switch to them, while <em>Settings sync</em> is on.</li>
+<li>The profiles are the CSV files of <span class="fixw">Resources\Res\SysVars</span> (<span class="fixw">Variable;Value</span>, one variable per row). Saved profiles go to <span class="fixw">User\Resources\Res\SysVars</span> (see <span class="fixw">Dyl-UserFiles</span>). The <span class="fixw">Default</span> profile is empty. The protected variables are <span class="fixw">Resources\Res\SysVarsProtected.csv</span> (<span class="fixw">Variable;Value</span>, an empty value: protected only), saved to its copy under <span class="fixw">User</span>.</li>
+</ul>
+</div>
+<div class="spacedbullets">
+<ul>
+<li><span class="fixw">Remote&gt;&gt;Dyl:SysVarDir</span> is the folder read (the user copy when there is one, <span class="fixw">Dyl:UserDir</span>), <span class="fixw">Remote&gt;&gt;Dyl:SysVarDirW</span> the one written (the whole folder copied the first time, <span class="fixw">Dyl:UserDirW</span>): profiles are added and deleted, so the folder is a user copy as a whole (<a href="../../conventions.html#user-files">User Files</a>).</li>
+<li><span class="fixw">Remote&gt;&gt;Dyl:SysVarRead</span> returns the rows of a profile, <span class="fixw">(("PICKADD" "2") ...)</span>, the names in upper case; <span class="fixw">Remote&gt;&gt;Dyl:SysVarKeep</span> the protected rows.</li>
+<li><span class="fixw">Remote&gt;&gt;Dyl:SysVarValue</span> turns a text into the type of the current value of its variable: the text itself, a whole number (refused when it has decimals), a real (<span class="fixw">distof</span>), or a point of the same number of coordinates. nil means the value is not valid. <span class="fixw">Remote&gt;&gt;Dyl:SysVarText</span> writes a value back (a real without its trailing zeros, a point as <span class="fixw">x,y</span>).</li>
+</ul>
+</div>
+
+<h2>Setting A Drawing, Step By Step</h2>
+<div class="spacedbullets">
+<ol>
+<li><span class="fixw">Remote&gt;&gt;Dyl:SysVarApply</span> runs as a startup step of each drawing (<span class="fixw">Dyl:StartupStep "System variables"</span> in <span class="fixw">dynalisp.mnl</span>, which also keeps the stamp in <span class="fixw">SV:synced</span>); nothing is done while <span class="fixw">DynalispSysVarOn</span> is off.</li>
+<li>Between <span class="fixw">acad-push-dbmod</span> and <span class="fixw">acad-pop-dbmod</span> (the drawing is not marked as modified), <span class="fixw">Remote&gt;&gt;Dyl:SysVarSetAll</span> sets first the protected rows that have a value, then the rows of the active profile, its protected variables skipped.</li>
+<li><span class="fixw">Remote&gt;&gt;Dyl:SysVarSet</span> skips a variable that already has its value (<span class="fixw">Remote&gt;&gt;Dyl:SysVarSame-p</span>: texts in any case, numbers and points with a fuzz of 1e-6), and sets the others in a <span class="fixw">vl-catch-all-apply</span>: an unknown variable, a value not valid or a read-only variable is listed as not set.</li>
+<li>It returns a status line, <em>Default: 3 set (PICKADD, ...), not set: ...</em>, kept by the startup.</li>
+<li>A change saved in the window (or the override turned on or off) writes a new <span class="fixw">DynalispSysVarStamp</span> (<span class="fixw">CDATE</span>): a drawing already open applies the profile again when it becomes current and its <span class="fixw">SV:synced</span> differs (<span class="fixw">Dyl:SetSync</span>, while Settings sync is on).</li>
+</ol>
+</div>
+
+<h2>The Window</h2>
+<div class="spacedbullets">
+<ul>
+<li><span class="fixw">c:Dyl-SysVars</span> shows <span class="fixw">Res\Dyl-SysVars.xaml</span> (<span class="fixw">Dyl:WinShow</span>) and works on its locals: <span class="fixw">sv:sets</span> (every profile, <span class="fixw">(name rows...)</span>), <span class="fixw">sv:pst</span> (the profile shown), <span class="fixw">sv:old</span> (the names when it opened, to delete the files of the profiles deleted), <span class="fixw">sv:keep</span> (the protected rows) and the selections <span class="fixw">sv:sel</span>, <span class="fixw">sv:ksel</span>, the texts typed in the boxes <span class="fixw">sv:box</span> and the message <span class="fixw">sv:msg</span>.</li>
+<li>Every button but OK and Cancel closes the window with its number (2 a profile picked, 3 <em>New...</em>, 4 <em>Copy...</em>, 5 <em>Rename...</em>, 6 <em>Delete</em>, 7 <em>Add</em>, 8 <em>Use current</em>, 9 <em>List...</em>, 10 <em>Remove</em>, 11 <em>Reset all</em>; 12 to 15 the same buttons of the protected variables). <span class="fixw">sv:get</span> keeps what the window got back (the rows selected, the boxes), the command does the work and shows it again on <span class="fixw">sv:vals</span>. A row picked fills the boxes under its list in the window itself (<span class="fixw">dyl:Win.Fills</span>), and the lists of several rows give the indexes selected (<span class="fixw">"0 3 5"</span>, <span class="fixw">sv:lines</span>).</li>
+<li>The name of a new, copied or renamed profile is asked in <span class="fixw">Res\Dyl-Name.xaml</span> (<span class="fixw">sv:dlgname</span>), shown again with the reason a name is refused (<span class="fixw">sv:nameerr</span>: empty, not a valid file name, taken).</li>
+<li><span class="fixw">sv:state</span> gives the mark of a row (<em>*</em>, <em>(value not valid)</em>, <em>(protected)</em>, <em>(unknown)</em>); <span class="fixw">sv:check</span> refuses a read-only variable (<span class="fixw">Remote&gt;&gt;Dyl:SysVarWritable-p</span>: its own value set back), a protected one in a profile, or a value of the wrong type.</li>
+<li><em>Reset all</em> (<span class="fixw">sv:reset</span>) runs <span class="fixw">SysVarSetAll</span> on the rows shown, at once.</li>
+<li>The list window (<span class="fixw">sv:browse</span>, <span class="fixw">Res\Dyl-SysVarsList.xaml</span>, filtered in the window as <em>Search</em> is typed, the variable picked described under it with <span class="fixw">dyl:Win.Fills</span>; <em>Add</em> 2 and <em>AutoCAD Help</em> 4 show it again, a double-click 3 closes it) reads <span class="fixw">sysvdlg.dat</span> of the Express Tools (<span class="fixw">sv:catalog</span>, from <span class="fixw">sv:catfile</span>); <em>AutoCAD Help</em> (<span class="fixw">sv:brdoc</span>) opens <span class="fixw">help.autodesk.com/view/ACD/&lt;year&gt;/&lt;LOCALE&gt;/?query=&lt;variable&gt; (System Variable)</span>, the year read from the AutoCAD folder.</li>
+<li>OK runs <span class="fixw">sv:save</span>: the user folder made, the files of the deleted profiles removed, each profile written with <span class="fixw">Remote&gt;&gt;LM:writecsv</span>, the protected rows, the active profile and the stamp; then the profile is applied when the override is on.</li>
+</ul>
+</div>
+
+<h2 id="api">Using It In An App</h2>
+<div class="programs commands wide">
+<table>
+<tr><th>Call</th><th>Returns</th></tr>
+<tr><td><span class="fixw">(Remote&gt;&gt;Dyl:SysVarProfile)</span></td><td>The name of the active profile (<span class="fixw">"Default"</span>), nil when there is none.</td></tr>
+<tr><td><span class="fixw">(Remote&gt;&gt;Dyl:SysVarRead "Default")</span></td><td>The rows of a profile, <span class="fixw">(("PICKADD" "2") ...)</span>.</td></tr>
+<tr><td><span class="fixw">(Remote&gt;&gt;Dyl:SysVarApply)</span></td><td>Applies the active profile, returns its status line.</td></tr>
+</table>
+</div>
+
+<h2>Known Limitations</h2>
+<div class="spacedbullets">
+<ul>
+<li>Nothing watches the variables: a value changed by hand stays until the next drawing opens, a profile is saved or <em>Reset all</em>.</li>
+<li>A variable saved in the drawing is set for the session only, until the drawing is saved.</li>
+<li>Without the Express Tools there is no <span class="fixw">sysvdlg.dat</span>: the list window says so.</li>
+</ul>
+</div>
+
+    </div>
+
+    <nav id="nav" aria-label="Pages">
+    <a class="space" href="../../../AggioCad/Setup/Dyl-SysVars.htm">&larr; Back to the User Guide</a>
+    <a class="mod" href="../../index.html">Developers</a>
+    <a class="mod" href="../../readme.html">Read me</a>
+    <details class="top"><summary>Conventions</summary><ul>
+    <li><a href="../../conventions.html">Core</a></li>
+    <li><a href="../../conventions/Claude.html">Claude</a></li>
+    <li><a href="../../conventions/Docs.html">Docs</a></li>
+    <li><a href="../../conventions/Modules.html">Modules</a></li>
+    <li><a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="../../conventions/ProjectFiles.html">Project Files</a></li>
+    <li><a href="../../conventions/Ribbon.html">Ribbon</a></li>
+    <li><a href="../../conventions/Simulation.html">Simulation</a></li>
+    <li><a href="../../conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="../../conventions/Windows.html">Windows</a></li>
+    </ul></details>
+    <a class="mod" href="../index.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Basics</p>
+    <details><summary>Core</summary><ul>
+    <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
+    <li class="window"><a href="../Core/Dyl-WhatsNew.htm">What's New</a></li>
+    <li><a href="../Core/Dyl-StartPage.htm">Start Page</a></li>
+    <li class="window"><a href="../Core/Dyl-StartPagePreview.htm">Preview Picture</a></li>
+    <li><a href="../Core/Dyl-Settings.htm">Settings</a></li>
+    <li><a href="../Core/Dyl-Suite.htm">Startup Suite</a></li>
+    </ul></details>
+    <details><summary>Plugins</summary><ul>
+    <li><a href="../Plugins/AssistantExtension.htm">Assistant Extension</a></li>
+    <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
+    <li><a href="../Plugins/ConvertedUnits.htm">Converted Units</a></li>
+    <li><a href="../Plugins/Core.htm">Core</a></li>
+    <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
+    <li><a href="../Plugins/Ribbon.htm">Ribbon</a></li>
+    <li><a href="../Plugins/Windows.htm">Windows</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.htm">Layer Naming</a></li>
+    </ul></details>
+    <p class="sec">Tools</p>
+    <details><summary>Analysis</summary><ul>
+    <li><a href="../Analysis/Dyl-Simulation.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Draw</summary><ul>
+    <li><a href="../Draw/Dyl-HatchPresets.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Dyl-Manager.htm">Manager</a></li>
+    <li><a href="../Draw/Dyl-Materials.htm">Materials</a></li>
+    <li><a href="../Draw/Dyl-MaterialAssign.htm">Assign Material</a></li>
+    <li><a href="../Draw/Dyl-QuickDraw.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Dyl-AssemblyPresets.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBandSettings.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBorderSettings.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-PresetGroups.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Dyl-QuickDrawGallery.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Dyl-QuickShape.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Dyl-Shrinkwrap.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Layer</summary><ul>
+    <li><a href="../Layer/Dyl-DrawOrder.htm">Draw Order</a></li>
+    <li><a href="../Layer/Dyl-LayerKeys.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Dyl-LayerPhase.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Dyl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Output</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.htm">Revisions</a></li>
+    </ul></details>
+    <details open><summary>Setup</summary><ul>
+    <li><a href="Dyl-SetFilePrefs.htm">Set File Preferences</a></li>
+    <li><a href="Dyl-SetUnits.htm">Set Units</a></li>
+    <li><a href="Dyl-StandardGrid.htm">Standard Grid</a></li>
+    <li class="on"><a href="Dyl-SysVars.htm" aria-current="page">System Variables</a></li>
+    </ul></details>
+    <details><summary>Troubleshooting</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilities</summary><ul>
+    <li><a href="../Utilities/Dyl-RebuildPat.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../../whats-new.html">What's New</a>
+    <a class="mod" href="../../../AggioCad/Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../../AggioCad/Licence.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Band Settings &ndash; Developer docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../../images/aggiocad-logo-dark.svg"><img src="../../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.htm">AggioCad</a><span>/</span><a href="../index.htm#draw">Draw</a><span>/</span><a href="Dyl-QuickDraw.htm">Quick Draw</a></p>
+<h1>Band Settings</h1>
+
+<p class="note">The developer docs of Band Settings: its files and how its code works. What it does and how to use it are in its <a href="../../../AggioCad/Draw/Dyl-QuickDrawBandSettings.htm">User Guide</a> page.</p>
+<div class="programs">
+<table>
+<tr class="alt"><td>Source Files</td><td><span class="fixw">Resources\Apps\Draw\Dyl-QuickDraw.lsp</span>, <span class="fixw">Res\Dyl-QuickDrawBandSettings.xaml</span> (the window, shown by <a href="../Plugins/Windows.htm">DynALisp.Windows.dll</a>), <span class="fixw">Remote\Dyl-Materials.lsp</span> (<span class="fixw">*mt:justify*</span>, <span class="fixw">*mt:hatchmodes*</span>, <span class="fixw">*mt:ends*</span>, <span class="fixw">*mt:corners*</span>, <span class="fixw">*mt:bandwindows*</span>)</td></tr>
+<tr><td>Data</td><td>The behavior columns of the preset in <span class="fixw">QuickDraw.csv</span> (<span class="fixw">QuickDrawTab.Tiles</span>); the last answers of the prompts, kept with <span class="fixw">setenv</span></td></tr>
+</table>
+</div>
+<h2>The Settings</h2>
+<p>What the hatch is aligned to, the ends and the corners are behaviors of a preset, never of its material (<a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a>): <span class="fixw">*mt:justify*</span>, <span class="fixw">*mt:hatchmodes*</span>, <span class="fixw">*mt:ends*</span> and <span class="fixw">*mt:corners*</span> of <span class="fixw">Remote\Dyl-Materials.lsp</span> list their keys, <em>Ask</em> among them (asked when drawn). A preset draws with them only while <em>Custom band settings</em> is on (<span class="fixw">BandOn</span>, column 41 of <span class="fixw">QuickDraw.csv</span>, <span class="fixw">*qd:bandon*</span>): <span class="fixw">Dyl:QuickDrawMat</span> folds it into the material it draws with, its ends and corners on (columns 61 and 62 of a material) or, off, the defaults (hatch <em>Line</em>, ends and corners off: square, mitered, joints drawn, <span class="fixw">Remote&gt;&gt;Dyl:MaterialEndsDefault-p</span>, <span class="fixw">MaterialCornersDefault-p</span>), the values stored kept for when it is on again; <span class="fixw">Dyl:QuickDrawMatRaw</span> gives them as stored (the window, <span class="fixw">Dyl:QuickDrawFix</span>). <em>EndsOn</em> and <em>CornersOn</em> (<span class="fixw">meo</span>, <span class="fixw">mcn</span>, 39 and 40) follow it (<span class="fixw">Dyl:QuickDrawBandFix</span>). A preset of an older file, without <em>BandOn</em>, gets it on when its band was not drawn as the defaults (its own ends or corners, the hatch from the drawing origin, scaled by the width or from an origin on the line), the ends or corners it did not have of its own set to the defaults, so it draws as before. The summary under <em>Custom band settings</em> in the Quick Draw window (<span class="fixw">mei</span>, column 43 of <span class="fixw">QuickDrawTab.Rows</span> of the Core, the own values of the preset; while it is off the window shows the defaults in its place).</p>
+<h2>The Window</h2>
+<p><span class="fixw">(Dyl:QuickDrawBandDialog r)</span> shows the Band Settings window for the preset <span class="fixw">r</span> (the open button <span class="fixw">mbe</span> of the Quick Draw window closes it with <span class="fixw">*mt:bandpick*</span>, 3): <span class="fixw">Dyl-QuickDrawBandSettings.xaml</span>, on the values of <span class="fixw">Dyl:QuickDrawBandVals</span> for the tiles of <span class="fixw">*mt:bandwindows*</span> (a list its labels, the keys of its items and the one picked, a box its text), taken from <span class="fixw">Dyl:QuickDrawMatRaw</span> (the values stored; the button, <span class="fixw">dyl:Win.EnabledBy="mbs"</span>, is greyed out while <em>Custom band settings</em> is off). The method and the justification of the preset are given as <span class="fixw">mth</span> and <span class="fixw">mjs</span>, values with no control, for the rules of the sketches: the <em>Justification</em> (<span class="fixw">*mt:justify*</span>, the line drawn) is a tile of the Parameters box of the Quick Draw window, not of this one (<span class="fixw">SubTiles</span> of <span class="fixw">QuickDrawTab</span> does not have it), and Custom band settings does not fold it in. The window greys out what the choice does not use (<span class="fixw">dyl:Win.EnabledBy="men=Extended|Ask"</span>) and checks the numbers before OK (<span class="fixw">dyl:Win.Check</span>); the Lisp checks them again (<span class="fixw">Remote&gt;&gt;Dyl:MaterialDlgCheck</span>). It returns the values, given to the presets selected by <span class="fixw">Dyl:QuickDrawTabCode</span>.</p>
+<p>The sketches are drawn in the window file, as those of the docs: one <span class="fixw">Canvas</span> per item, shown by its rule (<span class="fixw">dyl:Win.VisibleBy="mco=Lapped,mlt=First"</span>). Inside, the line and its points are a <span class="fixw">Canvas</span> each for the middle of the band (<span class="fixw">mjs!=Edge,mht!=Edge,mth!=Offset</span>) and its border (<span class="fixw">mjs=Edge;mht=Edge;mth=Offset</span>: a layer on <em>Layer edge</em>); the hatch of the next segment is <span class="fixw">Dyl.Sketch.HatchB</span> along the line and <span class="fixw">HatchA</span>, as the first one, from the drawing origin (<span class="fixw">mht</span>); the joint is an outline (<span class="fixw">mjo=Interrupted</span>), a ghost (<span class="fixw">mjo!=Interrupted,mht!=Origin</span>) or nothing (see <a href="../Plugins/Windows.htm#sketch">A Sketch Of A Choice</a>).</p>
+<p>The same window sets the band of a Hatch layer of an assembly: the <a href="Dyl-AssemblyPresets.htm">Assembly Presets</a> window opens it itself, on the columns of the layers selected (<span class="fixw">dyl:Win.Columns</span>, see <a href="../Plugins/Windows.htm#rows">Lists Of Rows</a>), with no call to the Lisp; <span class="fixw">mth</span> is then <span class="fixw">Layer</span>, so <em>Pick...</em> is greyed out (it closes the window for the Lisp: the offsets are typed), the scale and the origin of the hatch are those of the layer (the columns 38 to 42 of its row), its lists have no <em>Ask</em>, and <em>Hatch aligned to</em> is that of a layer (<span class="fixw">AsmTab.HatchModes</span>: <span class="fixw">Line</span> <em>Layer center</em>, <span class="fixw">Edge</span> <em>Layer edge</em>, <span class="fixw">Origin</span>).</p>
+<p>The Quick Draw window no longer has these values as controls (<span class="fixw">SubTiles</span> of <span class="fixw">QuickDrawTab</span>): they are kept in the columns of the preset and edited here only.</p>
+<h2>When Drawn</h2>
+<div class="spacedbullets">
+<ul>
+<li><span class="fixw">(Dyl:QuickDrawBandOpts mat)</span> &ndash; the options of a band from the behaviors of its material: an <em>Ask</em> asked now (<span class="fixw">Dyl:QuickDrawAskKey</span>, the last answer by default), the extension nil for half the width, the end angle in radians.</li>
+<li><span class="fixw">Dyl:QuickDrawAskEnds</span>, <span class="fixw">Dyl:QuickDrawAskCorners</span> &ndash; the <em>Ends</em> and <em>Corners</em> options of the prompts of Linear and Offset, for the next bands (<span class="fixw">qd:opt</span>).</li>
+<li>The geometry: <span class="fixw">Dyl:QdEnd</span> and <span class="fixw">Dyl:QdEndPt</span> (the ends), <span class="fixw">Dyl:QdMiter</span>, <span class="fixw">Dyl:QdTrim</span> and <span class="fixw">Dyl:QdCorner</span> (the corners), <span class="fixw">Dyl:QdArc</span> (the rounded ones).</li>
+</ul>
+</div>
+
+    </div>
+
+    <nav id="nav" aria-label="Pages">
+    <a class="space" href="../../../AggioCad/Draw/Dyl-QuickDrawBandSettings.htm">&larr; Back to the User Guide</a>
+    <a class="mod" href="../../index.html">Developers</a>
+    <a class="mod" href="../../readme.html">Read me</a>
+    <details class="top"><summary>Conventions</summary><ul>
+    <li><a href="../../conventions.html">Core</a></li>
+    <li><a href="../../conventions/Claude.html">Claude</a></li>
+    <li><a href="../../conventions/Docs.html">Docs</a></li>
+    <li><a href="../../conventions/Modules.html">Modules</a></li>
+    <li><a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="../../conventions/ProjectFiles.html">Project Files</a></li>
+    <li><a href="../../conventions/Ribbon.html">Ribbon</a></li>
+    <li><a href="../../conventions/Simulation.html">Simulation</a></li>
+    <li><a href="../../conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="../../conventions/Windows.html">Windows</a></li>
+    </ul></details>
+    <a class="mod" href="../index.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Basics</p>
+    <details><summary>Core</summary><ul>
+    <li><a href="../Core/Dyl-Info.htm">Info And User Files</a></li>
+    <li class="window"><a href="../Core/Dyl-WhatsNew.htm">What's New</a></li>
+    <li><a href="../Core/Dyl-StartPage.htm">Start Page</a></li>
+    <li class="window"><a href="../Core/Dyl-StartPagePreview.htm">Preview Picture</a></li>
+    <li><a href="../Core/Dyl-Settings.htm">Settings</a></li>
+    <li><a href="../Core/Dyl-Suite.htm">Startup Suite</a></li>
+    </ul></details>
+    <details><summary>Plugins</summary><ul>
+    <li><a href="../Plugins/AssistantExtension.htm">Assistant Extension</a></li>
+    <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
+    <li><a href="../Plugins/ConvertedUnits.htm">Converted Units</a></li>
+    <li><a href="../Plugins/Core.htm">Core</a></li>
+    <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
+    <li><a href="../Plugins/Ribbon.htm">Ribbon</a></li>
+    <li><a href="../Plugins/Windows.htm">Windows</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.htm">Layer Naming</a></li>
+    </ul></details>
+    <p class="sec">Tools</p>
+    <details><summary>Analysis</summary><ul>
+    <li><a href="../Analysis/Dyl-Simulation.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.htm">Months</a></li>
+    </ul></details>
+    <details open><summary>Draw</summary><ul>
+    <li><a href="Dyl-HatchPresets.htm">Hatch Presets</a></li>
+    <li><a href="Dyl-Manager.htm">Manager</a></li>
+    <li><a href="Dyl-Materials.htm">Materials</a></li>
+    <li><a href="Dyl-MaterialAssign.htm">Assign Material</a></li>
+    <li><a href="Dyl-QuickDraw.htm">Quick Draw</a></li>
+    <li class="window"><a href="Dyl-AssemblyPresets.htm">Assembly Presets</a></li>
+    <li class="window on"><a href="Dyl-QuickDrawBandSettings.htm" aria-current="page">Band Settings</a></li>
+    <li class="window"><a href="Dyl-QuickDrawBorderSettings.htm">Border Settings</a></li>
+    <li class="window"><a href="Dyl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
+    <li class="window"><a href="Dyl-PresetGroups.htm">Preset Groups</a></li>
+    <li><a href="Dyl-QuickDrawGallery.htm">Quick Draw Gallery</a></li>
+    <li><a href="Dyl-QuickShape.htm">Quick Shape</a></li>
+    <li><a href="Dyl-Shrinkwrap.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Layer</summary><ul>
+    <li><a href="../Layer/Dyl-DrawOrder.htm">Draw Order</a></li>
+    <li><a href="../Layer/Dyl-LayerKeys.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Dyl-LayerPhase.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Dyl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Output</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Setup</summary><ul>
+    <li><a href="../Setup/Dyl-SetFilePrefs.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Dyl-SetUnits.htm">Set Units</a></li>
+    <li><a href="../Setup/Dyl-StandardGrid.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Dyl-SysVars.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Troubleshooting</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilities</summary><ul>
+    <li><a href="../Utilities/Dyl-RebuildPat.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../../whats-new.html">What's New</a>
+    <a class="mod" href="../../../AggioCad/Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../../AggioCad/Licence.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

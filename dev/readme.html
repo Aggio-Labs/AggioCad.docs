@@ -121,8 +121,9 @@
 ├─ CONVENTIONS.md            The rules every change follows; Conventions\: those of each topic
 ├─ Contents
 │  ├─ Resources              Core: dynalisp.mnl, Startup Suite, aliases, ribbon, plugins (Net10\: .NET 10 builds), docs.css
+│  │                         and the host laid out as a module: Apps, Remote, Res, Docs, DevDocs
 │  └─ Modules
-│     ├─ Dynalisp            The DynALisp module: the tools of AggioCad
+│     ├─ Dynalisp            The DynALisp module: the small Lisp programs, easy to change
 │     ├─ LeeMac              The sample module: the Lee Mac tools and subfunctions
 │     ├─ gileCAD             The gileCAD subfunctions
 │     └─ MyTools             Your own module (not in git)
@@ -132,7 +133,7 @@
 ├─ .github                   The workflows: release, docs website, plugin builds and tests
 └─ .vscode                   VS Code settings and subfunction snippets
 </code></pre>
-<p>Each module has the same folders:</p>
+<p>Each module has the same folders, and so does the host in <code>Contents\Resources</code>:</p>
 <ul>
 <li><strong>Apps</strong> - one Lisp file per tool, named as its main command, in a group folder (<code>Apps\Draw</code>, <code>Apps\Layer</code>...), indexed by the Startup Suite.</li>
 <li><strong>Remote</strong> - shared code loaded at startup for every tool (subfunctions, settings readers). The Remote of the library modules (LeeMac, gileCAD) loads on demand, just before the first of their programs runs.</li>
@@ -218,7 +219,7 @@ dotnet test Installer\Simulation\Tests
 </ul>
 <p>Run <code>python Installer\Ribbon\BuildRibbon.py</code> after adding, renaming or removing a tool: it warns about a main command missing from <code>Ribbon.csv</code> or without an icon, and draws the pictures of the panels for the Ribbon docs page. <code>--sheet &lt;file.png&gt;</code> draws every icon on the light and the dark ribbon, to review them. Restart AutoCAD to see the new ribbon.</p>
 <h3 id="the-docs">The Docs</h3>
-<p>The docs are edited here, in the <code>Docs</code> (User Guide) and <code>DevDocs</code> (Developer docs) folders of each module; <a href="conventions/Docs.html">Conventions/Docs.md</a> says what goes in each. After editing a page, run <code>python Installer\Docs\BuildDocs.py</code>: it writes the language switch, links each page to the pages of its language, reports the broken links and writes <code>Contents\Resources\DocsPages.txt</code>. A push publishes them: <code>.github/workflows/docs.yml</code> builds the website with <code>BuildSite.py</code> and pushes it to the public repository <a href="https://github.com/Aggio-Labs/AggioCad.docs">AggioCad.docs</a>, served at <strong>https://aggio-labs.github.io/AggioCad.docs/</strong>. This README and the conventions are its developer home.</p>
+<p>The docs are edited here, in the <code>Docs</code> (User Guide) and <code>DevDocs</code> (Developer docs) folders of the host (<code>Contents\Resources</code>) and of each module; <a href="conventions/Docs.html">Conventions/Docs.md</a> says what goes in each. After editing a page, run <code>python Installer\Docs\BuildDocs.py</code>: it writes the language switch, links each page to the pages of its language, reports the broken links and writes <code>Contents\Resources\DocsPages.txt</code>. A push publishes them: <code>.github/workflows/docs.yml</code> builds the website with <code>BuildSite.py</code> and pushes it to the public repository <a href="https://github.com/Aggio-Labs/AggioCad.docs">AggioCad.docs</a>, served at <strong>https://aggio-labs.github.io/AggioCad.docs/</strong>. This README and the conventions are its developer home.</p>
 <p>The pictures of the windows are drawn without AutoCAD by <code>Installer\Windows\Shots</code> (a row of <code>Shots.csv</code> each), on Windows or by the <code>windows.yml</code> workflow.</p>
 <h3 id="the-setup">The Setup</h3>
 <p>To build it on your computer: <code>powershell -ExecutionPolicy Bypass -File Installer\Build.ps1</code> (output in <code>Releases</code>). It installs only the files git knows.</p>
@@ -296,15 +297,16 @@ dotnet test Installer\Simulation\Tests
     <li><a href="conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
     <li><a href="conventions/Windows.html">Windows</a></li>
     </ul></details>
+    <a class="mod" href="AggioCad/index.htm">AggioCad</a>
     <p class="sec mods">Modules</p>
     <a class="mod sub" href="Dynalisp/index.htm">DynALisp</a>
     <a class="mod sub" href="LeeMac/index.htm">LeeMac</a>
     <a class="mod news" href="whats-new.html">What's New</a>
-    <a class="mod" href="../Dynalisp/Licence.htm">Licence</a>
+    <a class="mod" href="../AggioCad/Licence.htm">Licence</a>
     </nav>
 
     <div id="footer">
-        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../Dynalisp/Licence.htm">Licence</a></p>
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../AggioCad/Licence.htm">Licence</a></p>
     </div>
 </body>
 </html>
