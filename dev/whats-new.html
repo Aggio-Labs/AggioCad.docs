@@ -29,6 +29,7 @@
 <li>Quick Draw: Replace recreates the boundary of each hatch (<code>Dyl:QuickDrawReplaceBorder</code>, <code>-HATCHEDIT</code> recreate Boundary)</li>
 <li>Remote&gt;&gt;Dyl:MaterialHatchAt: outlines kept without border (<code>mt:keepouts</code>) stay on their layer</li>
 <li>Conventions: Presets And Materials (Pick, Select and Replace and the border)</li>
+<li>Quick Draw, Quick Shape: a layer off or frozen is asked about (<code>lk:ask</code>, <code>Remote&gt;&gt;Dyl:LayerKeyAskHidden</code>: Yes / No / Phase, <code>Remote&gt;&gt;Dyl:PhaseAsk</code>), not turned on silently; Conventions: Presets And Materials</li>
 <li>Theme.xaml (Dyl.Search, every search box): the caret where the hint starts (the Padding was applied twice, as the margin of PART_ContentHost too), the hint hidden while the box has the caret</li>
 <li>Gallery.cs: the search box has the keyboard focus as the window opens (<code>FocusSearch</code>); DynALisp.Windows.dll built again (.NET 8 and 10)</li>
 <li>Gallery, Quick Shape tab: each tile shows its shape (<code>Dyl:QuickShapeGeomSpec</code>, outlines of the block read with ObjectDBX, <code>*qs:outlines*</code>); Hatch.cs: <code>G</code> part of a spec (<code>Loops</code>, <code>ShapeIn</code>), the hatch clipped to it and its outline the border</li>
