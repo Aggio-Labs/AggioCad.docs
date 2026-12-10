@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Transfert de calques</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.fr.html" title="Accueil"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Outils</a>
+        <nav class="lang" aria-label="Language"><a href="Dyl-LayerTransfer.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.fr.htm">AggioCad</a><span>/</span><a href="../index.fr.htm#calques-layer">Calques</a></p>
+<h1>Transfert de calques (Layer Transfer)</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Commandes</td>
+<td><span class="fixw">Dyl-LayerTransfer</span> et 59 autres &ndash; voir les <a href="#aliases">commandes</a></td>
+</tr>
+<tr>
+<td>Alias par défaut</td>
+<td><span class="fixw alias">E-D</span>, <span class="fixw alias">E-N</span>, <span class="fixw alias">E-R</span>, <span class="fixw alias">E-M</span>, <span class="fixw alias">E-S</span>, <span class="fixw alias">E-A</span> et 53 autres &ndash; voir les <a href="#aliases">commandes</a></td>
+</tr>
+</table>
+</div>
+<h2>Description</h2>
+<p>Déplacez des objets vers le même calque d'une autre phase, discipline ou niveau en une commande : <span class="fixw">E-D</span> passe <span class="fixw">A-Wall-Full-E</span> à <span class="fixw">A-Wall-Full-D</span>. Un calque manquant est créé pour vous.</p>
+<!-- picture: images/Dyl-LayerTransfer-window.png -->
+<!-- picture: images/Dyl-LayerTransfer-use.gif -->
+<h2>Utilisation</h2>
+<div class="spacedbullets">
+<ol>
+<li>Tapez un transfert, <span class="fixw">E-D</span> pour existant vers démolition, puis sélectionnez les objets.</li>
+<li>Ou, dans le panneau <em>Layer Transfer</em> du ruban, choisissez quoi changer, de quoi et vers quoi, sélectionnez les objets et cliquez <strong>Transfer</strong>.</li>
+</ol>
+</div>
+<h2 id="workswith">Fonctionne avec</h2>
+<div class="spacedbullets">
+<ul>
+<li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a> &ndash; les noms qu'il lit</li>
+<li><a href="Dyl-LayerPhase.fr.htm">Phase des calques</a> &ndash; la phase où vous dessinez</li>
+</ul>
+</div>
+<h2>Transferts de phase</h2>
+<p>La première lettre est la phase actuelle, la seconde la nouvelle : <span class="fixw">E</span> existant, <span class="fixw">D</span> démolition, <span class="fixw">N</span> nouveaux travaux, <span class="fixw">R</span> rénové, <span class="fixw">M</span> déplacé, <span class="fixw">S</span> récupéré, <span class="fixw">A</span> abandonné, <span class="fixw">F</span> futur, <span class="fixw">T</span> temporaire, <span class="fixw">X</span> hors contrat, <span class="fixw">U</span> sans phase.</p>
+<h2>Autres transferts</h2>
+<div class="spacedbullets">
+<ul>
+<li><span class="fixw">G-ARCHITECTURAL</span>, <span class="fixw">A-STRUCTURAL</span>... &ndash; d'une discipline à une autre.</li>
+<li><span class="fixw">LINE-HIDD</span> et <span class="fixw">HIDD-LINE</span> &ndash; lignes visibles vers cachées, et retour.</li>
+<li><span class="fixw">0001-2</span>... &ndash; d'un niveau d'un dessin empilé à un autre.</li>
+<li><span class="fixw">DETL-SECT</span> et <span class="fixw">SECT-DETL</span> &ndash; détail vers coupe, et retour.</li>
+</ul>
+</div>
+<h2>Limites connues</h2>
+<div class="spacedbullets">
+<ul>
+<li>Pour un transfert de discipline, sélectionnez seulement des objets de cette discipline.</li>
+<li>Certains blocs changent pour toutes leurs copies.</li>
+</ul>
+</div>
+<!-- dyl:aliases -->
+<h2 id="aliases">Noms des commandes et alias</h2>
+<p>Les noms courts sont des alias de la commande : modifiez-les dans <span class="fixw">Dyl-Suite</span>. Les rangées marquées &#8627; sont ses variantes, lancées par leur nom court.</p>
+<div class="programs commands wide">
+<table>
+<tr><th>Commande</th><th>Alias</th><th>Nom</th></tr>
+<tr><td><span class="fixw">Dyl-LayerTransfer</span></td><td>&ndash;</td><td>Layer Transfer</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">E-D</span></td><td>&ndash;</td><td>Transfer Existing To Demolition</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">E-N</span></td><td>&ndash;</td><td>Transfer Existing To New Work</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">E-R</span></td><td>&ndash;</td><td>Transfer Existing To Refurbished</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">E-M</span></td><td>&ndash;</td><td>Transfer Existing To Moved</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">E-S</span></td><td>&ndash;</td><td>Transfer Existing To Saved</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">E-A</span></td><td>&ndash;</td><td>Transfer Existing To Abandoned</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">E-F</span></td><td>&ndash;</td><td>Transfer Existing To Future</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">E-T</span></td><td>&ndash;</td><td>Transfer Existing To Temporary</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">E-X</span></td><td>&ndash;</td><td>Transfer Existing To Not In Contract</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">D-E</span></td><td>&ndash;</td><td>Transfer Demolition To Existing</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">D-N</span></td><td>&ndash;</td><td>Transfer Demolition To New Work</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">D-R</span></td><td>&ndash;</td><td>Transfer Demolition To Refurbished</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">D-M</span></td><td>&ndash;</td><td>Transfer Demolition To Moved</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">D-S</span></td><td>&ndash;</td><td>Transfer Demolition To Saved</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">D-A</span></td><td>&ndash;</td><td>Transfer Demolition To Abandoned</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">D-F</span></td><td>&ndash;</td><td>Transfer Demolition To Future</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">D-T</span></td><td>&ndash;</td><td>Transfer Demolition To Temporary</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">D-X</span></td><td>&ndash;</td><td>Transfer Demolition To Not In Contract</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">N-D</span></td><td>&ndash;</td><td>Transfer New Work To Demolition</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">N-E</span></td><td>&ndash;</td><td>Transfer New Work To Existing</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">N-R</span></td><td>&ndash;</td><td>Transfer New Work To Refurbished</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">N-M</span></td><td>&ndash;</td><td>Transfer New Work To Moved</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">N-S</span></td><td>&ndash;</td><td>Transfer New Work To Saved</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">N-A</span></td><td>&ndash;</td><td>Transfer New Work To Abandoned</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">N-F</span></td><td>&ndash;</td><td>Transfer New Work To Future</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">N-T</span></td><td>&ndash;</td><td>Transfer New Work To Temporary</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">N-X</span></td><td>&ndash;</td><td>Transfer New Work To Not In Contract</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">N-U</span></td><td>&ndash;</td><td>Transfer New Work To Unphased</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">D-U</span></td><td>&ndash;</td><td>Transfer Demolition To Unphased</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">E-U</span></td><td>&ndash;</td><td>Transfer Existing To Unphased</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">G-ARCHITECTURAL</span></td><td>&ndash;</td><td>Transfer General To Architectural</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">G-STRUCTURAL</span></td><td>&ndash;</td><td>Transfer General To Structural</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">S-ARCHITECTURAL</span></td><td>&ndash;</td><td>Transfer Structural To Architectural</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">A-STRUCTURAL</span></td><td>&ndash;</td><td>Transfer Architectural To Structural</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">LINE-HIDD</span></td><td>&ndash;</td><td>Transfer Line To Hidden</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">HIDD-LINE</span></td><td>&ndash;</td><td>Transfer Hidden To Line</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0001-2</span></td><td>&ndash;</td><td>Transfer Stack 0001 To 0002</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0001-3</span></td><td>&ndash;</td><td>Transfer Stack 0001 To 0003</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0001-4</span></td><td>&ndash;</td><td>Transfer Stack 0001 To 0004</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0001-5</span></td><td>&ndash;</td><td>Transfer Stack 0001 To 0005</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0002-1</span></td><td>&ndash;</td><td>Transfer Stack 0002 To 0001</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0002-3</span></td><td>&ndash;</td><td>Transfer Stack 0002 To 0003</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0002-4</span></td><td>&ndash;</td><td>Transfer Stack 0002 To 0004</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0002-5</span></td><td>&ndash;</td><td>Transfer Stack 0002 To 0005</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0003-1</span></td><td>&ndash;</td><td>Transfer Stack 0003 To 0001</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0003-2</span></td><td>&ndash;</td><td>Transfer Stack 0003 To 0002</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0003-4</span></td><td>&ndash;</td><td>Transfer Stack 0003 To 0004</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0003-5</span></td><td>&ndash;</td><td>Transfer Stack 0003 To 0005</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0004-1</span></td><td>&ndash;</td><td>Transfer Stack 0004 To 0001</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0004-2</span></td><td>&ndash;</td><td>Transfer Stack 0004 To 0002</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0004-3</span></td><td>&ndash;</td><td>Transfer Stack 0004 To 0003</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0004-5</span></td><td>&ndash;</td><td>Transfer Stack 0004 To 0005</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0005-1</span></td><td>&ndash;</td><td>Transfer Stack 0005 To 0001</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0005-2</span></td><td>&ndash;</td><td>Transfer Stack 0005 To 0002</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0005-3</span></td><td>&ndash;</td><td>Transfer Stack 0005 To 0003</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">0005-4</span></td><td>&ndash;</td><td>Transfer Stack 0005 To 0004</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">DETL-SECT</span></td><td>&ndash;</td><td>Transfer Detail To Section</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">SECT-DETL</span></td><td>&ndash;</td><td>Transfer Section To Detail</td></tr>
+<tr><td>&nbsp;&nbsp;&#8627; <span class="fixw">LTF</span></td><td>&ndash;</td><td>Transfer Field</td></tr>
+</table>
+</div>
+<!-- /dyl:aliases -->
+    </div>
+
+    <nav id="nav" aria-label="Outils">
+    <a class="space" href="../../dev/AggioCad/Layer/Dyl-LayerTransfer.htm">Docs d&eacute;veloppeur &rarr;</a>
+    <a class="mod" href="../index.fr.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Bases</p>
+    <details><summary>Noyau</summary><ul>
+    <li><a href="../Core/Dyl-Settings.fr.htm">Paramètres</a></li>
+    <li><a href="../Core/Dyl-Suite.fr.htm">Suite de démarrage</a></li>
+    <li><a href="../Core/Dyl-Info.fr.htm">Info et fichiers utilisateur</a></li>
+    <li class="window"><a href="../Core/Dyl-WhatsNew.fr.htm">What's New</a></li>
+    <li><a href="../Core/Dyl-StartPage.fr.htm">Page de démarrage</a></li>
+    <li class="window"><a href="../Core/Dyl-StartPagePreview.fr.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Modules d&#x27;extension</summary><ul>
+    <li><a href="../Plugins/Ribbon.fr.htm">Ruban</a></li>
+    <li><a href="../Plugins/AssistantExtension.fr.htm">Extension de l'Assistant</a></li>
+    <li><a href="../Plugins/CleanStartup.fr.htm">Démarrage épuré</a></li>
+    <li><a href="../Plugins/SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
+    <li><a href="../Plugins/ConvertedUnits.fr.htm">Unités converties</a></li>
+    <li><a href="../Plugins/Core.fr.htm">Cœur</a></li>
+    <li><a href="../Plugins/Windows.fr.htm">Fenêtres</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
+    </ul></details>
+    <p class="sec">Outils</p>
+    <details><summary>Analyse</summary><ul>
+    <li><a href="../Analysis/Dyl-Simulation.fr.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Dyl-SimulationMonths.fr.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Dessin</summary><ul>
+    <li><a href="../Draw/Dyl-HatchPresets.fr.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Dyl-Manager.fr.htm">Manager</a></li>
+    <li><a href="../Draw/Dyl-Materials.fr.htm">Materials</a></li>
+    <li><a href="../Draw/Dyl-QuickDraw.fr.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Dyl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Dyl-PresetGroups.fr.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Dyl-QuickDrawGallery.fr.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Dyl-QuickShape.fr.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Dyl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details open><summary>Calques</summary><ul>
+    <li><a href="Dyl-DrawOrder.fr.htm">Draw Order</a></li>
+    <li><a href="Dyl-LayerKeys.fr.htm">Layer Keys</a></li>
+    <li><a href="Dyl-LayerPhase.fr.htm">Layer Phase</a></li>
+    <li class="on"><a href="Dyl-LayerTransfer.fr.htm" aria-current="page">Layer Transfer</a></li>
+    <li><a href="Dyl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Sortie</summary><ul>
+    <li><a href="../Output/Dyl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Dyl-PrepDrawing.fr.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Dyl-Revisions.fr.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Configuration</summary><ul>
+    <li><a href="../Setup/Dyl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Dyl-SetUnits.fr.htm">Set Units</a></li>
+    <li><a href="../Setup/Dyl-StandardGrid.fr.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Dyl-SysVars.fr.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Dépannage</summary><ul>
+    <li><a href="../Troubleshooting/Dyl-Diagnostics.fr.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilitaires</summary><ul>
+    <li><a href="../Utilities/Dyl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.fr.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../Core/Dyl-WhatsNew.fr.htm">Nouveaut&eacute;s</a>
+    <a class="mod" href="../Licence.fr.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2023 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>
