@@ -27,6 +27,10 @@
 <li>Conventions: Modules (host and modules, the four conditions of a DynALisp App, the host API to publish as <code>Agl:</code>, the manifest, a ribbon tab per module, the steps of the split); Host And Modules in the core</li>
 <li>Installer/Check/Boundary.py: the crossings between host and modules (call, api, path, ribbon), compared with Boundary.txt (100 at the start)</li>
 <li>Conventions: Modules, the whole split on one branch (<code>feature/aggiocad-host-split</code>) and the names of the host renamed <code>Agl</code> in three times (API, inner functions, user data)</li>
+<li>Step 2, the host API: the 32 functions of the table defined under <code>Agl:</code> (<code>Agl:WinShow</code>, <code>Agl:UserFile</code>, <code>Agl:CsvRead</code>...), each former name an alias for the host (<code>(setq Dyl:WinShow Agl:WinShow)</code>); the Dynalisp and LeeMac modules call only the <code>Agl:</code> names; Boundary.py refuses a former name in a module</li>
+<li>Remote\Agl-Basics.lsp (host): the functions of Lee Mac the host uses, under <code>Agl:LM:</code>; Dyl-Basics.lsp keeps only <code>lst-&gt;str</code>, <code>str-&gt;lst</code>, <code>csv-&gt;lst</code> (the module's)</li>
+<li>Data Links and Layer Transfer keep their own copy of <code>MAJ:cmd-silent</code> (<code>Dyl:DataLinkCmd</code>) and <code>Remote&gt;&gt;Dyl:ListSubst</code> (<code>Dyl-LayTransfer-Subst</code>)</li>
+<li>Boundary.txt: 102 -&gt; 61 crossings (0 call, 1 api: <code>Dyl:RibbonTransfer</code>, for the ribbons step)</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/90">#90</a> Set the default mortar hatch to 2, without a border</h3>
 <ul>
