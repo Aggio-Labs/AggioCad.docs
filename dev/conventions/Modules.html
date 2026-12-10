@@ -41,174 +41,174 @@
 </ul>
 <p><em>Why: the host and a module that reach into each other cannot be changed apart: a function renamed in one breaks the other, and a module cannot be added, removed or shared on its own. A call through one written list keeps the passage between them single and seen, and a script that refuses a new crossing keeps the boundary from coming back after the split.</em></p>
 <h2 id="host-api">Host API</h2>
-<p>What the host gives a module. Each function keeps its present name until the step of the split that publishes the API under the <code>Agl:</code> prefix (the second column); the present name then stays for the code of the host only.</p>
+<p>What the host gives a module, under the prefix <code>Agl:</code>. A module calls only the names of the first column; the former name (the second column) stays an alias for the code of the host until its inner functions are renamed (see <a href="#names-of-the-host">Names Of The Host</a>), and a module that calls it is refused by <code>Boundary.py</code>.</p>
 <table>
 <thead>
 <tr>
 <th>Function</th>
-<th>Published as</th>
+<th>Former name</th>
 <th>What it gives</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><code>Dyl:UserFile</code></td>
 <td><code>Agl:UserFile</code></td>
+<td><code>Dyl:UserFile</code></td>
 <td>The file to read: the user's copy of a data file of the module, else its default (see <a href="../conventions.html#user-files">User Files</a>)</td>
 </tr>
 <tr>
-<td><code>Dyl:UserFileW</code></td>
 <td><code>Agl:UserFileW</code></td>
+<td><code>Dyl:UserFileW</code></td>
 <td>The file to write: the user's copy, its folders made</td>
 </tr>
 <tr>
-<td><code>Dyl:UserPath</code></td>
 <td><code>Agl:UserPath</code></td>
+<td><code>Dyl:UserPath</code></td>
 <td>The path of the user's copy of a file under <code>Contents</code></td>
 </tr>
 <tr>
-<td><code>Dyl:UserDir</code></td>
 <td><code>Agl:UserDir</code></td>
+<td><code>Dyl:UserDir</code></td>
 <td>The folder to read: the user's copy of a folder of the module, else its default</td>
 </tr>
 <tr>
-<td><code>Dyl:UserDirW</code></td>
 <td><code>Agl:UserDirW</code></td>
+<td><code>Dyl:UserDirW</code></td>
 <td>The folder to write: the user's copy, made from the default the first time</td>
 </tr>
 <tr>
-<td><code>Remote&gt;&gt;Dyl:CsvRead</code></td>
 <td><code>Agl:CsvRead</code></td>
+<td><code>Remote&gt;&gt;Dyl:CsvRead</code></td>
 <td>The rows of a CSV file, read once per session by the .NET core</td>
 </tr>
 <tr>
-<td><code>Remote&gt;&gt;Dyl:CsvHead</code></td>
 <td><code>Agl:CsvHead</code></td>
+<td><code>Remote&gt;&gt;Dyl:CsvHead</code></td>
 <td>The names of the header of a CSV file</td>
 </tr>
 <tr>
-<td><code>Remote&gt;&gt;Dyl:CsvWrite</code></td>
 <td><code>Agl:CsvWrite</code></td>
+<td><code>Remote&gt;&gt;Dyl:CsvWrite</code></td>
 <td>Writes the rows of a CSV file and tells the .NET core</td>
 </tr>
 <tr>
-<td><code>Dyl:WinShow</code></td>
 <td><code>Agl:WinShow</code></td>
+<td><code>Dyl:WinShow</code></td>
 <td>Shows a window (a <code>.xaml</code> of the <code>Res</code> of the module) with its values, returns the button and the values</td>
 </tr>
 <tr>
-<td><code>Dyl:WinGet</code></td>
 <td><code>Agl:WinGet</code></td>
+<td><code>Dyl:WinGet</code></td>
 <td>A value of the window returned</td>
 </tr>
 <tr>
-<td><code>Dyl:WinIdx</code></td>
 <td><code>Agl:WinIdx</code></td>
+<td><code>Dyl:WinIdx</code></td>
 <td>The index picked in a list of the window returned</td>
 </tr>
 <tr>
-<td><code>Dyl:WinOn-p</code></td>
 <td><code>Agl:WinOn-p</code></td>
+<td><code>Dyl:WinOn-p</code></td>
 <td>Whether a check box of the window returned is checked</td>
 </tr>
 <tr>
-<td><code>Dyl:WinList</code></td>
 <td><code>Agl:WinList</code></td>
+<td><code>Dyl:WinList</code></td>
 <td>The values of a list to show, and the index picked</td>
 </tr>
 <tr>
-<td><code>Dyl:WinTog</code></td>
 <td><code>Agl:WinTog</code></td>
+<td><code>Dyl:WinTog</code></td>
 <td>The value of a check box to show</td>
 </tr>
 <tr>
-<td><code>Dyl:WinOff</code></td>
 <td><code>Agl:WinOff</code></td>
+<td><code>Dyl:WinOff</code></td>
 <td>The values that grey out controls of the window shown</td>
 </tr>
 <tr>
-<td><code>Dyl:Ask</code></td>
 <td><code>Agl:Ask</code></td>
+<td><code>Dyl:Ask</code></td>
 <td>Asks a question in a window of AggioCad, returns T for its Yes button</td>
 </tr>
 <tr>
-<td><code>Dyl:ChildPicker</code></td>
 <td><code>Agl:ChildPicker</code></td>
+<td><code>Dyl:ChildPicker</code></td>
 <td>The main command of a file with no main tool: lists its child commands and runs the one picked</td>
 </tr>
 <tr>
-<td><code>Dyl:DocsTile</code></td>
 <td><code>Agl:DocsTile</code></td>
+<td><code>Dyl:DocsTile</code></td>
 <td>The Open Docs button of a DCL dialog, opening a page of the module</td>
 </tr>
 <tr>
-<td><code>Dyl:SuiteFileOn-p</code></td>
 <td><code>Agl:SuiteFileOn-p</code></td>
+<td><code>Dyl:SuiteFileOn-p</code></td>
 <td>Whether an Apps file is turned on in the Startup Suite</td>
 </tr>
 <tr>
-<td><code>Dyl:SuiteFileOn</code></td>
 <td><code>Agl:SuiteFileOn</code></td>
+<td><code>Dyl:SuiteFileOn</code></td>
 <td>Turns an Apps file on</td>
 </tr>
 <tr>
-<td><code>Dyl:SuiteFileLoad</code></td>
 <td><code>Agl:SuiteFileLoad</code></td>
+<td><code>Dyl:SuiteFileLoad</code></td>
 <td>Loads an Apps file turned on, and the library modules it needs</td>
 </tr>
 <tr>
-<td><code>Dyl:Lang</code></td>
 <td><code>Agl:Lang</code></td>
+<td><code>Dyl:Lang</code></td>
 <td>The language of AggioCad (Environment of the Settings)</td>
 </tr>
 <tr>
-<td><code>Dyl:LangAcad</code></td>
 <td><code>Agl:LangAcad</code></td>
+<td><code>Dyl:LangAcad</code></td>
 <td>The language of the AutoCAD installed</td>
 </tr>
 <tr>
-<td><code>Dyl:ReactorsOn-p</code></td>
 <td><code>Agl:ReactorsOn-p</code></td>
+<td><code>Dyl:ReactorsOn-p</code></td>
 <td>Whether the reactors are on (the master switch of the Settings)</td>
 </tr>
 <tr>
-<td><code>Dyl:ReactorsAdd</code></td>
 <td><code>Agl:ReactorsAdd</code></td>
+<td><code>Dyl:ReactorsAdd</code></td>
 <td>Registers the stop function of a Lisp reactor of a module (MyTools)</td>
 </tr>
 <tr>
-<td><code>Dyl:ReactorsStop</code></td>
 <td><code>Agl:ReactorsStop</code></td>
+<td><code>Dyl:ReactorsStop</code></td>
 <td>Stops every Lisp reactor of the modules</td>
 </tr>
 <tr>
-<td><code>Remote&gt;&gt;Dyl:LayerKeyCheck</code></td>
 <td><code>Agl:LayerKeyCheck</code></td>
+<td><code>Remote&gt;&gt;Dyl:LayerKeyCheck</code></td>
 <td>Checks a layer against its layer key, asks to update it (the answer remembered in the Settings)</td>
 </tr>
 <tr>
-<td><code>Remote&gt;&gt;Dyl:LayerKeyExpected</code></td>
 <td><code>Agl:LayerKeyExpected</code></td>
+<td><code>Remote&gt;&gt;Dyl:LayerKeyExpected</code></td>
 <td>What a layer of a key is expected to be in a phase</td>
 </tr>
 <tr>
-<td><code>Remote&gt;&gt;Dyl:PhaseList</code></td>
 <td><code>Agl:PhaseList</code></td>
+<td><code>Remote&gt;&gt;Dyl:PhaseList</code></td>
 <td>The phases (code, description) in the language of the AutoCAD installed</td>
 </tr>
 <tr>
-<td><code>Remote&gt;&gt;Dyl:PhaseOf</code></td>
 <td><code>Agl:PhaseOf</code></td>
+<td><code>Remote&gt;&gt;Dyl:PhaseOf</code></td>
 <td>The phase code of a layer name</td>
 </tr>
 <tr>
-<td><code>Remote&gt;&gt;Dyl:PrefGet</code></td>
 <td><code>Agl:PrefGet</code></td>
+<td><code>Remote&gt;&gt;Dyl:PrefGet</code></td>
 <td>A file preference (class, units, language)</td>
 </tr>
 <tr>
-<td><code>Remote&gt;&gt;Dyl:PrefDictionary</code></td>
 <td><code>Agl:PrefDictionary</code></td>
+<td><code>Remote&gt;&gt;Dyl:PrefDictionary</code></td>
 <td>The main dictionary of a language</td>
 </tr>
 </tbody>
