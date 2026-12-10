@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Modules Conventions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+<body>
+    <div id="header">
+        <a id="home" href="../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+    </div>
+    <div id="content" class="md">
+<p class="crumbs"><a href="../index.html">Developers</a><span>/</span><a href="../conventions.html">Conventions</a></p>
+<h1 id="modules">Modules</h1>
+<p>The Modules conventions of AggioCad, part of the <a href="../conventions.html">AggioCad Conventions</a>: read before changing what the AggioCad host gives a module, what a module asks of the host, or before moving a file between them. When a new convention of this topic is agreed, add it here, with the reason for it.</p>
+<h2 id="host-and-modules">Host And Modules</h2>
+<ul>
+<li><strong>AggioCad is the host</strong>: it loads the modules and gives them what they share (the Startup Suite, the Settings, the user files, the windows, the docs, the updates, the .NET core), and it holds the tools that are part of the product: Quick Draw and the preset tools (Quick Shape, the materials, the hatch presets, the Manager, the Gallery), the simulation, the drawing standards (layer keys, object layer keys, phases, draw order), the output (Command Optimizer, Prep Drawing), the revisions, the environment (system variables, file preferences, units, grid) and <code>Dyl-Diagnostics</code>.</li>
+<li><strong>A module is a folder of <code>Contents\Modules</code></strong> that the host loads: <strong>DynALisp</strong> (<code>Modules\Dynalisp</code>), the small Lisp programs a user reads and changes; <strong>LeeMac</strong>, the sample module; <strong>gileCAD</strong>, a library; <strong>MyTools</strong>, the user's own (never committed).</li>
+<li>A part goes to <strong>DynALisp</strong> only when it meets the four conditions below; otherwise it is part of the host:
+  1. It is Lisp only, with no plugin or .NET code of its own.
+  2. Nothing else depends on it: neither the host nor an App outside its own file.
+  3. It has no startup step, no setting of the Settings window, no reactor and no tab of the Manager.
+  4. A user can change it and load it again (<code>Dyl-Reload</code>) without building anything.
+  A window of its own (a <code>.xaml</code> of its <code>Res</code>) is allowed: it is shown through the host API.</li>
+<li><strong>Until the split is done</strong>, the files of the host still kept in the folder of the Dynalisp module are listed in <code>HOST_IN_MODULE</code> of <code>Installer\Check\Boundary.py</code>; the commit that moves one to the host removes its line.</li>
+</ul>
+<p><em>Why: Samuel keeps DynALisp for the small Lisp programs that are easy to change, apart from the product (2026-12-03); the tools that moved to .NET, or that other parts use, belong with the core they depend on (decided by Samuel, 2026-12-03: Quick Draw, the materials, the Manager and the simulation go to the host).</em></p>
+<h2 id="the-boundary">The Boundary</h2>
+<ul>
+<li><strong>The host never names a module</strong>: no function, file, folder or path variable of a module (<code>*dyl:dyl</code>, <code>*dyl:dylres</code>, <code>*dyl:apps</code>, <code>*dyl:lmapps</code>, <code>*dyl:custom</code>) in its Lisp, no module folder in its plugins (<code>"Modules", "Dynalisp"</code>), no command of a module on its ribbon. What a module brings (its paths, its ribbon, its section of <code>Dyl-Diagnostics</code>, its steps of the output prep) it declares in its manifest, and the host calls it from there.</li>
+<li><strong>A module calls only the host API</strong> (the table below), never another function of the host (<code>Dyl:SuiteBuild</code>, <code>MAJ:*</code>, a <code>Remote&gt;&gt;</code> function of a host tool...). What it needs that the API does not give, it keeps a copy of (a short list function), or the API gets it, in a change of this file.</li>
+<li>A module never calls another module, except a library module (LeeMac, gileCAD) loaded on demand by the host; the Dynalisp module never does (see <a href="../conventions.html#folders">Folders</a>).</li>
+<li><strong><code>Installer\Check\Boundary.py</code> finds every crossing</strong> (a host call into a module, a module call outside the API, a module path named by the host, a module command on the host ribbon), compared with the list of those known, <code>Installer\Check\Boundary.txt</code>. Run it before each commit that touches the host or a module: a new crossing is refused (fixed before the commit), and a crossing taken away is taken out of the list in the same commit (<code>--write</code>).</li>
+</ul>
+<p><em>Why: the host and a module that reach into each other cannot be changed apart: a function renamed in one breaks the other, and a module cannot be added, removed or shared on its own. A call through one written list keeps the passage between them single and seen, and a script that refuses a new crossing keeps the boundary from coming back after the split.</em></p>
+<h2 id="host-api">Host API</h2>
+<p>What the host gives a module. Each function keeps its present name until the step of the split that publishes the API under the <code>Agl:</code> prefix (the second column); the present name then stays for the code of the host only.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Published as</th>
+<th>What it gives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Dyl:UserFile</code></td>
+<td><code>Agl:UserFile</code></td>
+<td>The file to read: the user's copy of a data file of the module, else its default (see <a href="../conventions.html#user-files">User Files</a>)</td>
+</tr>
+<tr>
+<td><code>Dyl:UserFileW</code></td>
+<td><code>Agl:UserFileW</code></td>
+<td>The file to write: the user's copy, its folders made</td>
+</tr>
+<tr>
+<td><code>Dyl:UserPath</code></td>
+<td><code>Agl:UserPath</code></td>
+<td>The path of the user's copy of a file under <code>Contents</code></td>
+</tr>
+<tr>
+<td><code>Dyl:UserDir</code></td>
+<td><code>Agl:UserDir</code></td>
+<td>The folder to read: the user's copy of a folder of the module, else its default</td>
+</tr>
+<tr>
+<td><code>Dyl:UserDirW</code></td>
+<td><code>Agl:UserDirW</code></td>
+<td>The folder to write: the user's copy, made from the default the first time</td>
+</tr>
+<tr>
+<td><code>Remote&gt;&gt;Dyl:CsvRead</code></td>
+<td><code>Agl:CsvRead</code></td>
+<td>The rows of a CSV file, read once per session by the .NET core</td>
+</tr>
+<tr>
+<td><code>Remote&gt;&gt;Dyl:CsvHead</code></td>
+<td><code>Agl:CsvHead</code></td>
+<td>The names of the header of a CSV file</td>
+</tr>
+<tr>
+<td><code>Remote&gt;&gt;Dyl:CsvWrite</code></td>
+<td><code>Agl:CsvWrite</code></td>
+<td>Writes the rows of a CSV file and tells the .NET core</td>
+</tr>
+<tr>
+<td><code>Dyl:WinShow</code></td>
+<td><code>Agl:WinShow</code></td>
+<td>Shows a window (a <code>.xaml</code> of the <code>Res</code> of the module) with its values, returns the button and the values</td>
+</tr>
+<tr>
+<td><code>Dyl:WinGet</code></td>
+<td><code>Agl:WinGet</code></td>
+<td>A value of the window returned</td>
+</tr>
+<tr>
+<td><code>Dyl:WinIdx</code></td>
+<td><code>Agl:WinIdx</code></td>
+<td>The index picked in a list of the window returned</td>
+</tr>
+<tr>
+<td><code>Dyl:WinOn-p</code></td>
+<td><code>Agl:WinOn-p</code></td>
+<td>Whether a check box of the window returned is checked</td>
+</tr>
+<tr>
+<td><code>Dyl:WinList</code></td>
+<td><code>Agl:WinList</code></td>
+<td>The values of a list to show, and the index picked</td>
+</tr>
+<tr>
+<td><code>Dyl:WinTog</code></td>
+<td><code>Agl:WinTog</code></td>
+<td>The value of a check box to show</td>
+</tr>
+<tr>
+<td><code>Dyl:WinOff</code></td>
+<td><code>Agl:WinOff</code></td>
+<td>The values that grey out controls of the window shown</td>
+</tr>
+<tr>
+<td><code>Dyl:Ask</code></td>
+<td><code>Agl:Ask</code></td>
+<td>Asks a question in a window of AggioCad, returns T for its Yes button</td>
+</tr>
+<tr>
+<td><code>Dyl:ChildPicker</code></td>
+<td><code>Agl:ChildPicker</code></td>
+<td>The main command of a file with no main tool: lists its child commands and runs the one picked</td>
+</tr>
+<tr>
+<td><code>Dyl:DocsTile</code></td>
+<td><code>Agl:DocsTile</code></td>
+<td>The Open Docs button of a DCL dialog, opening a page of the module</td>
+</tr>
+<tr>
+<td><code>Dyl:SuiteFileOn-p</code></td>
+<td><code>Agl:SuiteFileOn-p</code></td>
+<td>Whether an Apps file is turned on in the Startup Suite</td>
+</tr>
+<tr>
+<td><code>Dyl:SuiteFileOn</code></td>
+<td><code>Agl:SuiteFileOn</code></td>
+<td>Turns an Apps file on</td>
+</tr>
+<tr>
+<td><code>Dyl:SuiteFileLoad</code></td>
+<td><code>Agl:SuiteFileLoad</code></td>
+<td>Loads an Apps file turned on, and the library modules it needs</td>
+</tr>
+<tr>
+<td><code>Dyl:Lang</code></td>
+<td><code>Agl:Lang</code></td>
+<td>The language of AggioCad (Environment of the Settings)</td>
+</tr>
+<tr>
+<td><code>Dyl:LangAcad</code></td>
+<td><code>Agl:LangAcad</code></td>
+<td>The language of the AutoCAD installed</td>
+</tr>
+<tr>
+<td><code>Dyl:ReactorsOn-p</code></td>
+<td><code>Agl:ReactorsOn-p</code></td>
+<td>Whether the reactors are on (the master switch of the Settings)</td>
+</tr>
+<tr>
+<td><code>Dyl:ReactorsAdd</code></td>
+<td><code>Agl:ReactorsAdd</code></td>
+<td>Registers the stop function of a Lisp reactor of a module (MyTools)</td>
+</tr>
+<tr>
+<td><code>Dyl:ReactorsStop</code></td>
+<td><code>Agl:ReactorsStop</code></td>
+<td>Stops every Lisp reactor of the modules</td>
+</tr>
+<tr>
+<td><code>Remote&gt;&gt;Dyl:LayerKeyCheck</code></td>
+<td><code>Agl:LayerKeyCheck</code></td>
+<td>Checks a layer against its layer key, asks to update it (the answer remembered in the Settings)</td>
+</tr>
+<tr>
+<td><code>Remote&gt;&gt;Dyl:LayerKeyExpected</code></td>
+<td><code>Agl:LayerKeyExpected</code></td>
+<td>What a layer of a key is expected to be in a phase</td>
+</tr>
+<tr>
+<td><code>Remote&gt;&gt;Dyl:PhaseList</code></td>
+<td><code>Agl:PhaseList</code></td>
+<td>The phases (code, description) in the language of the AutoCAD installed</td>
+</tr>
+<tr>
+<td><code>Remote&gt;&gt;Dyl:PhaseOf</code></td>
+<td><code>Agl:PhaseOf</code></td>
+<td>The phase code of a layer name</td>
+</tr>
+<tr>
+<td><code>Remote&gt;&gt;Dyl:PrefGet</code></td>
+<td><code>Agl:PrefGet</code></td>
+<td>A file preference (class, units, language)</td>
+</tr>
+<tr>
+<td><code>Remote&gt;&gt;Dyl:PrefDictionary</code></td>
+<td><code>Agl:PrefDictionary</code></td>
+<td>The main dictionary of a language</td>
+</tr>
+</tbody>
+</table>
+<p><em>Why: these are what the programs kept in the modules use today (found by <code>Boundary.py</code>), plus what the conventions already tell a module to use (the user files, the Startup Suite, the reactors of MyTools); a list that only grows by a change of this file keeps the host free to change the rest. <code>Agl:</code> names the API of the host apart from the functions of the DynALisp module, which keep <code>Dyl:</code> (Samuel, 2026-12-08: the commands of the host become <code>Agl-*</code>).</em></p>
+<h2 id="the-manifest">The Manifest</h2>
+<ul>
+<li>Each module has a manifest, <code>Modules\&lt;Module&gt;\Module.csv</code>, one <code>Key;Value</code> line each: <code>Name</code> (the folder), <code>Title</code> (shown to the user), <code>Prefix</code> (of its commands: <code>Dyl</code>, <code>LM</code>), <code>MinHost</code> (the version of the host API it needs), <code>Library</code> (1: loaded on demand, gileCAD), <code>Ribbon</code> (its CUIx), <code>Diagnostics</code> (the function of its section of <code>Dyl-Diagnostics</code>), <code>PrepSteps</code> (its steps of the output prep), when it has them.</li>
+<li>The host reads the manifests of every module folder for their paths, their library state and their hooks, and calls a hook caught (<code>vl-catch-all-apply</code>) and timed as a startup step (<code>Dyl:StartupStep</code>).</li>
+</ul>
+<p><em>Why: what the host knows of a module comes from one file of the module, so a module is added or removed with its folder alone, and the host names none of them.</em></p>
+<h2 id="ribbons">Ribbons</h2>
+<ul>
+<li>Each module that has commands on the ribbon has <strong>its own tab</strong>, a partial CUIx in its folder (<code>Modules\Dynalisp\DynALisp.cuix</code>, tab DynALisp, menu group <code>DYNALISP</code>), made by <code>Installer\Ribbon\BuildRibbon.py</code> from the <code>Ribbon.csv</code> and <code>Ribbon.&lt;code&gt;.csv</code> of the module (<code>Modules\Dynalisp\Ribbon</code>). The host has its own (<code>AggioCad.cuix</code>, tab AggioCad). Each CUIx is listed in <code>PackageContents.xml</code>; a module of the user (MyTools) is loaded once with <code>CUILOAD</code> by the host.</li>
+<li>A live drop-down (the Level, From and To of Layer Transfer) is declared by a row of the <code>Ribbon.csv</code> of its module (the functions that give its values, its value and set it) and added by the ribbon plugin of the host, which knows nothing of the tool.</li>
+</ul>
+<p><em>Why: a partial CUIx is what AutoCAD keeps in its workspaces, its CUI editor and its quick access toolbar, never lost when AutoCAD makes the ribbon again, which a tab made in .NET is; and a module with its own tab is seen, and turned off, apart from the product.</em></p>
+<h2 id="steps-of-the-split">Steps Of The Split</h2>
+<p>Each step is a pull request, tried in AutoCAD when it changes what runs. <code>Boundary.txt</code> shrinks with each one, and is empty at the end.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Branch</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>refactor/host-module-contract</code></td>
+<td>This file, <code>Boundary.py</code> and the list of the crossings found</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>refactor/host-api</code></td>
+<td>The API published under <code>Agl:</code>; the host gets its own copy of the functions of Lee Mac it uses (<code>Remote\Dyl-Basics.lsp</code> stays the module's); the modules call the API</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>refactor/module-manifest</code></td>
+<td><code>Module.csv</code> of each module; the host reads from it the paths, the libraries and the hooks</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>refactor/host-out-of-module</code></td>
+<td>The files of <code>HOST_IN_MODULE</code> move to <code>Contents\Resources</code>, with their data, windows and docs, the user's copies carried to their new paths</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>refactor/docs-host-modules</code></td>
+<td>The docs website on two levels: AggioCad, then its modules</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>feature/module-ribbons</code></td>
+<td>The tabs AggioCad and DynALisp, the drop-downs declared by the module</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>refactor/agl-commands</code></td>
+<td>The commands of the host named <code>Agl-*</code> (<code>Agl-Gallery</code>, <code>Agl-Manager</code>, <code>Agl-Settings</code>...)</td>
+</tr>
+</tbody>
+</table>
+    </div>
+    <nav id="nav" aria-label="Pages">
+    <a class="space" href="../../index.html">&larr; Back to the User Guide</a>
+    <a class="mod" href="../index.html">Developers</a>
+    <a class="mod" href="../readme.html">Read me</a>
+    <details class="top" open><summary>Conventions</summary><ul>
+    <li><a href="../conventions.html">Core</a></li>
+    <li><a href="Claude.html">Claude</a></li>
+    <li><a href="Docs.html">Docs</a></li>
+    <li class="on"><a href="Modules.html" aria-current="page">Modules</a></li>
+    <li><a href="PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="ProjectFiles.html">Project Files</a></li>
+    <li><a href="Ribbon.html">Ribbon</a></li>
+    <li><a href="Simulation.html">Simulation</a></li>
+    <li><a href="SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="Windows.html">Windows</a></li>
+    </ul></details>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../whats-new.html">What's New</a>
+    <a class="mod" href="../../Dynalisp/Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../Dynalisp/Licence.htm">Licence</a></p>
+    </div>
+</body>
+</html>
