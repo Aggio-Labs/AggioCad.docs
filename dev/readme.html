@@ -30,7 +30,7 @@
 </blockquote>
 <p>&nbsp;</p>
 <h2 id="overview">Overview</h2>
-<p>AggioCad ships as an Autodesk plugin bundle (<code>AggioCad.bundle</code>): AutoCAD loads it from its plugins folder, with its ribbon, its .NET plugins and <code>dynalisp.mnl</code>, which loads every module. On top of the tools it ships, it is a frame for your own:</p>
+<p>AggioCad ships as an Autodesk plugin bundle (<code>AggioCad.bundle</code>): AutoCAD loads it from its plugins folder, with its ribbon, its .NET plugins and <code>AggioCad.mnl</code>, which loads every module. On top of the tools it ships, it is a frame for your own:</p>
 <ul>
 <li><strong>Modules</strong> - each collection of tools is a module folder under <code>Contents\Modules</code>, loaded and indexed the same way. Add yours beside the others.</li>
 <li><strong>The Startup Suite</strong> - an index of every command, built from the Lisp files: each tool can be turned on or off, renamed with aliases and given a docs page, without touching its code (<code>Agl-Suite</code>).</li>
@@ -120,7 +120,7 @@
 ├─ CHANGELOG.dev.md          What's New for Developers: what each pull request changed
 ├─ CONVENTIONS.md            The rules every change follows; Conventions\: those of each topic
 ├─ Contents
-│  ├─ Resources              Core: dynalisp.mnl, Startup Suite, aliases, ribbon, plugins (Net10\: .NET 10 builds), docs.css
+│  ├─ Resources              Core: AggioCad.mnl, Startup Suite, aliases, ribbon, plugins (Net10\: .NET 10 builds), docs.css
 │  │                         and the host laid out as a module: Apps, Remote, Res, Docs, DevDocs
 │  └─ Modules
 │     ├─ Dynalisp            The DynALisp module: the small Lisp programs, easy to change
@@ -161,7 +161,7 @@
 </tr>
 <tr>
 <td><code>Ribbon</code></td>
-<td><code>DynALisp.cuix</code> and its icons (<code>BuildRibbon.py</code>), and <code>DynALisp.Ribbon.dll</code> (translations, drop-downs)</td>
+<td><code>AggioCad.cuix</code> and its icons (<code>BuildRibbon.py</code>), and <code>DynALisp.Ribbon.dll</code> (translations, drop-downs)</td>
 </tr>
 <tr>
 <td><code>Startup</code></td>
@@ -210,7 +210,7 @@
 dotnet test Installer\Simulation\Tests
 </code></pre>
 <h3 id="the-ribbon">The Ribbon</h3>
-<p><code>Contents\Resources\DynALisp.cuix</code> is written by <code>Installer\Ribbon\BuildRibbon.py</code>, never in the CUI editor:</p>
+<p><code>Contents\Resources\AggioCad.cuix</code> is written by <code>Installer\Ribbon\BuildRibbon.py</code>, never in the CUI editor:</p>
 <ul>
 <li><code>Ribbon.csv</code> - the panels and buttons: the panel, the stack (empty: a large button; a number: small buttons stacked together; <code>&gt;1</code>: a row of the slide-out), the command, and its children listed under its arrow.</li>
 <li><code>RibbonIcons.py</code> - the icon of each command, drawn at 16 and 32 px. A child without an icon of its own uses the icon of its main command.</li>
@@ -248,7 +248,7 @@ dotnet test Installer\Simulation\Tests
 <li><strong>Ask for the result, one change at a time.</strong> Name the tool and the window, say what should happen ("in Quick Draw, grey out the material when Assembly is checked"); a short request reviewed and tested beats a long one.</li>
 <li><strong>Plan the large changes first.</strong> For a new tool or a window redesign, ask for a plan and answer its questions before any code is written.</li>
 <li><strong>Make new rules conventions.</strong> When you agree on how something should always be done, ask Claude to add it to the conventions, with its reason: the next sessions will follow it.</li>
-<li><strong>Test in AutoCAD.</strong> Claude cannot run AutoCAD: reload (<code>Agl-Reload</code>, or restart AutoCAD for the ribbon and <code>dynalisp.mnl</code>), try the change, and paste back the command line text of an error.</li>
+<li><strong>Test in AutoCAD.</strong> Claude cannot run AutoCAD: reload (<code>Agl-Reload</code>, or restart AutoCAD for the ribbon and <code>AggioCad.mnl</code>), try the change, and paste back the command line text of an error.</li>
 <li><strong>Review before merging.</strong> Claude commits and pushes each step to the work branch as it goes; merging into <code>main</code> and tagging a release stay your call.</li>
 </ul>
 <p>&nbsp;</p>

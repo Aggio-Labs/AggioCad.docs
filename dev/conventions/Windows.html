@@ -20,7 +20,7 @@
 <h1 id="windows">Windows</h1>
 <p>The Windows conventions of DynALisp, part of the <a href="../conventions.html">DynALisp Conventions</a>: read before changing a window (WPF or DCL), its picture in the docs or the Manager. When a new convention of this topic is agreed, add it here, with the reason for it.</p>
 <ul>
-<li>The windows of DynALisp are <strong>WPF windows</strong>, shown by <code>DynALisp.Windows.dll</code> (<code>Installer\Windows</code>): each one a <code>.xaml</code> file of the <code>Res</code> folder of its module, without code, its controls named by their key (<code>x:Name</code>), what they do said by the <code>dyl:Win.*</code> properties (<code>Engine\Win.cs</code>: rules, sub-windows, docs page). The Lisp shows it with <code>(Agl:WinShow file vals)</code> (Windows region of <code>dynalisp.mnl</code>) and gets back the button that closed it with the value of every key:</li>
+<li>The windows of DynALisp are <strong>WPF windows</strong>, shown by <code>DynALisp.Windows.dll</code> (<code>Installer\Windows</code>): each one a <code>.xaml</code> file of the <code>Res</code> folder of its module, without code, its controls named by their key (<code>x:Name</code>), what they do said by the <code>dyl:Win.*</code> properties (<code>Engine\Win.cs</code>: rules, sub-windows, docs page). The Lisp shows it with <code>(Agl:WinShow file vals)</code> (Windows region of <code>AggioCad.mnl</code>) and gets back the button that closed it with the value of every key:</li>
 <li>A new window is a <code>.xaml</code> file, never a <code>.dcl</code>. A DCL window moved to WPF loses its <code>.dcl</code> and its DCL functions: no copy is kept, since every AutoCAD that DynALisp runs in (2025 and later) loads the plugin.</li>
 <li>Nothing calls the Lisp back while a window is open: a button that must run Lisp closes it with its number (<code>dyl:Win.Close</code>), and the caller opens it again on the values it got (as <code>c:Agl-Settings</code>). The Manager, modeless, runs the Lisp of that button at the command line instead, with the same values (see the Manager below).</li>
 <li>A window that opens <strong>without a drawing</strong> (the Settings window from the Start page, <code>SettingsWindow.cs</code>) is made in .NET, its values read by <code>DynALisp.Core.dll</code> as the Lisp reads them: its buttons that run a Lisp command are greyed out, their tooltip saying to open a drawing (<code>key/tip</code>, <code>Session.Tips</code>, shown while greyed out), and what it saves that only the Lisp can apply is named in a user setting (<code>DynalispSettingsPending</code>) that the first drawing to open applies (a startup step). <em>Why: no Lisp runs without a drawing; a button greyed out says why (Samuel, 2026-12-08), and a setting saved is never lost.</em></li>
@@ -48,7 +48,7 @@
 <li>Two values never share a row.</li>
 <li>A group divided into sub-sections has a <strong>dividing line</strong>, drawn like the borders of the groups, over the title of each one (a <code>text</code> ending with <code>:</code>, such as <em>Layer key overrides:</em>):
   <code>: image {key = "..."; height = 0.8; fixed_height = true; color = -15;}</code>
-  After <code>new_dialog</code>, <code>(Agl:LineTile key)</code> (Docs region of <code>dynalisp.mnl</code>) draws it.
+  After <code>new_dialog</code>, <code>(Agl:LineTile key)</code> (Docs region of <code>AggioCad.mnl</code>) draws it.
   A sub-section at the top of a column of the group has its title only, without the line: the border of the group is just above it.
   The two columns of a group are divided by the same line, vertical, between them (an image narrow and as tall as the columns, drawn by <code>Agl:LineTile</code> too):
   <code>: image {key = "..."; width = 2; height = 1; fixed_width = true; color = -15;}</code></li>
@@ -70,7 +70,7 @@
   <code>: image_button {key = "..."; height = 1; fixed_height = true; aspect_ratio = 1; fixed_width = true; color = -15;}</code>
   In a window file, <code>&lt;dyl:OpenButton x:Name="..."/&gt;</code>, greyed out by a rule (<code>dyl:Win.EnabledBy</code>).</li>
 <li>
-<p>After <code>new_dialog</code>, <code>(Agl:MoreTile key on)</code> (Docs region of <code>dynalisp.mnl</code>) draws its <em>open</em> icon. To grey it out or turn it back on, call it again with <code>on</code> nil or true in place of <code>mode_tile</code>, since <code>mode_tile</code> leaves the icon black. A button that does something else keeps a text label (<em>New...</em>, <em>Edit layer keys...</em>, <em>Pick...</em>).</p>
+<p>After <code>new_dialog</code>, <code>(Agl:MoreTile key on)</code> (Docs region of <code>AggioCad.mnl</code>) draws its <em>open</em> icon. To grey it out or turn it back on, call it again with <code>on</code> nil or true in place of <code>mode_tile</code>, since <code>mode_tile</code> leaves the icon black. A button that does something else keeps a text label (<em>New...</em>, <em>Edit layer keys...</em>, <em>Pick...</em>).</p>
 </li>
 <li>
 <p>Windows are <strong>minimal</strong>, for a clean, modern look that is easy to approach: the fewest graphics, text and boxes that do the job.</p>
