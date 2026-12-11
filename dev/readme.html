@@ -153,27 +153,27 @@
 <tbody>
 <tr>
 <td><code>Core</code></td>
-<td><code>AggioCad.Core.dll</code>: the core in .NET, reads the data files once per session for every drawing</td>
+<td><code>DynALisp.Core.dll</code>: the core in .NET, reads the data files once per session for every drawing</td>
 </tr>
 <tr>
 <td><code>Windows</code></td>
-<td><code>AggioCad.Windows.dll</code>: shows the WPF windows of the <code>Res</code> folders (<code>Agl:WinShow</code>); <code>Shots</code>: their pictures for the docs</td>
+<td><code>DynALisp.Windows.dll</code>: shows the WPF windows of the <code>Res</code> folders (<code>Agl:WinShow</code>); <code>Shots</code>: their pictures for the docs</td>
 </tr>
 <tr>
 <td><code>Ribbon</code></td>
-<td><code>AggioCad.cuix</code> and its icons (<code>BuildRibbon.py</code>), and <code>AggioCad.Ribbon.dll</code> (translations, drop-downs)</td>
+<td><code>AggioCad.cuix</code> and its icons (<code>BuildRibbon.py</code>), and <code>DynALisp.Ribbon.dll</code> (translations, drop-downs)</td>
 </tr>
 <tr>
 <td><code>Startup</code></td>
-<td><code>AggioCad.Startup.dll</code>: the clean startup of the command line</td>
+<td><code>DynALisp.Startup.dll</code>: the clean startup of the command line</td>
 </tr>
 <tr>
 <td><code>Properties</code></td>
-<td><code>AggioCad.Properties.dll</code>: the converted area and length of the Properties palette</td>
+<td><code>DynALisp.Properties.dll</code>: the converted area and length of the Properties palette</td>
 </tr>
 <tr>
 <td><code>Simulation</code></td>
-<td><code>AggioCad.Simulation.dll</code>: the simulation of a 2D detail, its calculation tested alone</td>
+<td><code>DynALisp.Simulation.dll</code>: the simulation of a 2D detail, its calculation tested alone</td>
 </tr>
 <tr>
 <td><code>Assemblies</code></td>
@@ -244,7 +244,7 @@ dotnet test Installer\Simulation\Tests
 <p>AggioCad is developed with <a href="https://claude.com/claude-code">Claude Code</a>, Anthropic's coding assistant: the ribbon and its icons, the windows, the Quick Draw gallery and assemblies, the layer keys, the .NET plugins, the docs and the <a href="conventions.html">conventions</a> were written with it. AggioCad itself never asks Claude: the <a href="https://github.com/Aggio-Labs/Assistant-forAutocad">Aggio Labs Assistant for AutoCAD</a>, a plugin of its own, does, and AggioCad is one of its extensions (<a href="conventions/Claude.html">Conventions/Claude.md</a>).</p>
 <h3 id="working-on-aggiocad-with-claude-code">Working on AggioCad with Claude Code</h3>
 <ul>
-<li><strong>Start it in the bundle folder.</strong> CLAUDE.md loads <a href="conventions.html">CONVENTIONS.md</a> in every session, so each change follows the AggioCad rules without repeating them; Claude reads the file of <code>Conventions</code> of a topic before changing what it covers.</li>
+<li><strong>Start it in the bundle folder.</strong> CLAUDE.md loads AGENTS.md, the entry point any AI model reads, and <a href="conventions.html">CONVENTIONS.md</a> in every session, so each change follows the AggioCad rules without repeating them; Claude reads the file of <code>Conventions</code> of a topic before changing what it covers.</li>
 <li><strong>Ask for the result, one change at a time.</strong> Name the tool and the window, say what should happen ("in Quick Draw, grey out the material when Assembly is checked"); a short request reviewed and tested beats a long one.</li>
 <li><strong>Plan the large changes first.</strong> For a new tool or a window redesign, ask for a plan and answer its questions before any code is written.</li>
 <li><strong>Make new rules conventions.</strong> When you agree on how something should always be done, ask Claude to add it to the conventions, with its reason: the next sessions will follow it.</li>
