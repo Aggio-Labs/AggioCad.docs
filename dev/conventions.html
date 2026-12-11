@@ -136,7 +136,7 @@
 <ul>
 <li>The preset tools (Quick Draw, Quick Shape, the assemblies, the materials, the hatch presets) share one preset window, in .NET (<code>Installer\Core\Data\PresetTab.cs</code>, shown by <code>Installer\Windows\Engine\Presets.cs</code>): the same list and buttons for every tool. <code>Remote\Agl-Presets.lsp</code> reads and writes their presets and runs them as commands.</li>
 <li>What an object is made of is a <strong>material</strong> (<code>mt-*</code>, <code>Materials.csv</code>), how it is hatched a <strong>hatch preset</strong> (<code>hp-*</code>, <code>HatchPresets.csv</code>), each shared by id; how a preset draws it (its method, border, hatch, band settings) belongs to the preset, never to its material.</li>
-<li>An object made of a material carries the id of its material (the <code>DYNALISP</code> extended data), never its values; the data of a material are in SI units, never made up.</li>
+<li>An object made of a material carries the id of its material (the <code>AGGIOCAD</code> extended data, <code>DYNALISP</code> before AggioCad still read), never its values; the data of a material are in SI units, never made up.</li>
 </ul>
 <p>The rest: <a href="conventions/PresetsAndMaterials.html">Conventions/PresetsAndMaterials.md</a>, read before changing Quick Draw, Quick Shape, the assemblies, the materials, the hatch presets, the groups, the previews of a hatch or the DynALisp data of an object.</p>
 <h2 id="simulation">Simulation</h2>
