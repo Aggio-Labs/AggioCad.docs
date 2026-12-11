@@ -18,19 +18,19 @@
     <div id="content" class="md">
 <p class="crumbs"><a href="../index.html">Developers</a><span>/</span><a href="../conventions.html">Conventions</a></p>
 <h1 id="project-files">Project Files</h1>
-<p>The Project Files conventions of DynALisp, part of the <a href="../conventions.html">DynALisp Conventions</a>: read before changing data kept with a project (the revisions). When a new convention of this topic is agreed, add it here, with the reason for it.</p>
+<p>The Project Files conventions of AggioCad, part of the <a href="../conventions.html">AggioCad Conventions</a>: read before changing data kept with a project (the revisions). When a new convention of this topic is agreed, add it here, with the reason for it.</p>
 <ul>
-<li>Data that belongs to a <strong>project</strong> (its revisions, the revisions of its sheets) is kept in the project itself, in a <code>DynALisp</code> folder beside the <code>.apj</code> of its Project Navigator project (<code>&lt;project&gt;\DynALisp\Revisions.csv</code>), never in a <code>Dynalisp*</code> setting or the <code>User</code> folder. The project of a drawing is the first folder holding a <code>.apj</code>, from the folder of the drawing up (<code>Remote&gt;&gt;Dyl:RevProject</code>); its sheets are the drawings of its sheet folder (<code>SheetLocation</code> of the <code>.apj</code>).</li>
-<li>A choice the whole team must share (the numbering of the revisions, per project or per sheet) is a <strong>setting of the project</strong>, in a file of that folder (<code>RevisionSettings.csv</code>), edited in the window of the tool, not in the Settings window. What works the same in every project (the title blocks and their attributes, <code>RevisionBlocks.csv</code>) stays a data file of DynALisp (see <a href="../conventions.html#user-files">User Files</a>).</li>
+<li>Data that belongs to a <strong>project</strong> (its revisions, the revisions of its sheets) is kept in the project itself, in a <code>DynALisp</code> folder beside the <code>.apj</code> of its Project Navigator project (<code>&lt;project&gt;\DynALisp\Revisions.csv</code>), never in a <code>Dynalisp*</code> setting or the <code>User</code> folder. The project of a drawing is the first folder holding a <code>.apj</code>, from the folder of the drawing up (<code>Remote&gt;&gt;Agl:RevProject</code>); its sheets are the drawings of its sheet folder (<code>SheetLocation</code> of the <code>.apj</code>).</li>
+<li>A choice the whole team must share (the numbering of the revisions, per project or per sheet) is a <strong>setting of the project</strong>, in a file of that folder (<code>RevisionSettings.csv</code>), edited in the window of the tool, not in the Settings window. What works the same in every project (the title blocks and their attributes, <code>RevisionBlocks.csv</code>) stays a data file of AggioCad (see <a href="../conventions.html#user-files">User Files</a>).</li>
 <li>The project files are CSV divided by <code>;</code>, in UTF-8 when AutoCAD can write it, and <strong>read again just before they are written</strong>, since another user may have changed them:</li>
-<li>A file every drawing writes its rows to (<code>Sheets.csv</code>) is merged: only the rows of the drawings just updated are replaced (<code>Remote&gt;&gt;Dyl:RevSheetsMerge</code>).</li>
-<li>A file edited in a window (<code>Revisions.csv</code>) is not saved when it changed since the window opened (its time, <code>Remote&gt;&gt;Dyl:RevStamp</code>): the window says so.</li>
+<li>A file every drawing writes its rows to (<code>Sheets.csv</code>) is merged: only the rows of the drawings just updated are replaced (<code>Remote&gt;&gt;Agl:RevSheetsMerge</code>).</li>
+<li>A file edited in a window (<code>Revisions.csv</code>) is not saved when it changed since the window opened (its time, <code>Remote&gt;&gt;Agl:RevStamp</code>): the window says so.</li>
 <li>A file changed one row at a time (the tasks of the Start page, <code>Tasks.csv</code>) is opened alone (<code>FileShare.None</code>), read again and changed by the id of the row, then written back: a task added or checked by another user is kept.</li>
 <li>The <strong>tasks</strong> of a project or a sheet set pinned on the Start page are the user's until they share them: kept in <code>User\Start\Tasks</code> (<code>&lt;name&gt;-&lt;key&gt;.csv</code>, <code>Installer\Windows\Tasks.cs</code>), and kept with the project, the same way as its other files, beside its <code>.apj</code> or its <code>.dst</code> (<code>&lt;folder&gt;\DynALisp\Tasks.csv</code>, <code>Id;Done;Task;Added;DoneOn</code>), only once the user checks <em>Keep tasks with the project</em> on its card. The file of the project, when it is there, is the one read; moved either way, the tasks are added by their id to the other file, never written over it. <em>Why: a list of tasks is often one person's own, and a project folder on a server is not written without the user asking for it.</em></li>
 <li>The drawings of a project that are closed are changed with ObjectDBX, without opening them, and only the values that differ are written, so a drawing up to date is never modified. A drawing another user has open (its <code>.dwl</code>) is never changed: it is listed, and catches up the next time it is updated.</li>
 <li>What a drawing gets from the project is also kept in the drawing (the revisions of a layout in its XRecord), so a drawing copied or renamed keeps it; the project file wins when it has the drawing.</li>
 </ul>
-<p><em>Why: everyone who works on a project must see the same revisions, numbered the same way, wherever DynALisp is installed, and the data must move with the project, not with the computer. A project on a server is written by several users at once: a file read long before it is written would lose the work of the others.</em></p>
+<p><em>Why: everyone who works on a project must see the same revisions, numbered the same way, wherever AggioCad is installed, and the data must move with the project, not with the computer. A project on a server is written by several users at once: a file read long before it is written would lose the work of the others.</em></p>
     </div>
     <nav id="nav" aria-label="Pages">
     <a class="space" href="../../index.html">&larr; Back to the User Guide</a>
@@ -40,6 +40,7 @@
     <li><a href="../conventions.html">Core</a></li>
     <li><a href="Claude.html">Claude</a></li>
     <li><a href="Docs.html">Docs</a></li>
+    <li><a href="Modules.html">Modules</a></li>
     <li><a href="PresetsAndMaterials.html">Presets And Materials</a></li>
     <li class="on"><a href="ProjectFiles.html" aria-current="page">Project Files</a></li>
     <li><a href="Ribbon.html">Ribbon</a></li>
@@ -48,15 +49,16 @@
     <li><a href="VersionsAndUpdates.html">Versions And Updates</a></li>
     <li><a href="Windows.html">Windows</a></li>
     </ul></details>
+    <a class="mod" href="../AggioCad/index.htm">AggioCad</a>
     <p class="sec mods">Modules</p>
     <a class="mod sub" href="../Dynalisp/index.htm">DynALisp</a>
     <a class="mod sub" href="../LeeMac/index.htm">LeeMac</a>
     <a class="mod news" href="../whats-new.html">What's New</a>
-    <a class="mod" href="../../Dynalisp/Licence.htm">Licence</a>
+    <a class="mod" href="../../AggioCad/Licence.htm">Licence</a>
     </nav>
 
     <div id="footer">
-        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../Dynalisp/Licence.htm">Licence</a></p>
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../AggioCad/Licence.htm">Licence</a></p>
     </div>
 </body>
 </html>

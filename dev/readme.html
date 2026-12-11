@@ -30,10 +30,10 @@
 </blockquote>
 <p>&nbsp;</p>
 <h2 id="overview">Overview</h2>
-<p>AggioCad ships as an Autodesk plugin bundle (<code>AggioCad.bundle</code>): AutoCAD loads it from its plugins folder, with its ribbon, its .NET plugins and <code>dynalisp.mnl</code>, which loads every module. On top of the tools it ships, it is a frame for your own:</p>
+<p>AggioCad ships as an Autodesk plugin bundle (<code>AggioCad.bundle</code>): AutoCAD loads it from its plugins folder, with its ribbon, its .NET plugins and <code>AggioCad.mnl</code>, which loads every module. On top of the tools it ships, it is a frame for your own:</p>
 <ul>
 <li><strong>Modules</strong> - each collection of tools is a module folder under <code>Contents\Modules</code>, loaded and indexed the same way. Add yours beside the others.</li>
-<li><strong>The Startup Suite</strong> - an index of every command, built from the Lisp files: each tool can be turned on or off, renamed with aliases and given a docs page, without touching its code (<code>Dyl-Suite</code>).</li>
+<li><strong>The Startup Suite</strong> - an index of every command, built from the Lisp files: each tool can be turned on or off, renamed with aliases and given a docs page, without touching its code (<code>Agl-Suite</code>).</li>
 <li><strong>A sample module</strong> - the LeeMac module turns over 100 existing programs by Lee Mac into AggioCad tools (main and child commands, aliases, shared subfunctions, a docs page each) without changing their code: the model for a module of your own.</li>
 <li><strong>Settings and data that stay yours</strong> - the defaults of the data files (presets, aliases, layer keys...) are committed; every edit goes to a copy in a <code>User</code> folder that git ignores and every update keeps.</li>
 <li><strong>A subfunction library</strong> - LeeMac and gileCAD, over 11,000 lines, loaded only when a tool needs them, and available in VS Code as snippets.</li>
@@ -74,39 +74,39 @@
 </thead>
 <tbody>
 <tr>
-<td><code>Dyl-Suite</code></td>
+<td><code>Agl-Suite</code></td>
 <td>Turn each command on or off, edit its aliases, open its docs</td>
 </tr>
 <tr>
-<td><code>Dyl-Settings</code></td>
+<td><code>Agl-Settings</code></td>
 <td>Every setting: environment, reactors, overrides, layer keys, updates</td>
 </tr>
 <tr>
-<td><code>Dyl-UserFiles</code></td>
+<td><code>Agl-UserFiles</code></td>
 <td>Your edited data files: open, reset, make one the committed default; export and import settings</td>
 </tr>
 <tr>
-<td><code>Dyl-PrepSuite</code></td>
+<td><code>Agl-PrepSuite</code></td>
 <td>Output prep: the steps run before saves, prints and REGEN</td>
 </tr>
 <tr>
-<td><code>Dyl-Reload</code></td>
-<td>Load the module commands again, as turned on in Dyl-Suite</td>
+<td><code>Agl-Reload</code></td>
+<td>Load the module commands again, as turned on in Agl-Suite</td>
 </tr>
 <tr>
-<td><code>Dyl-SuiteUpdate</code></td>
+<td><code>Agl-SuiteUpdate</code></td>
 <td>Rebuild the command index (<code>StartupSuite.csv</code>) from every Lisp file</td>
 </tr>
 <tr>
-<td><code>Dyl-Diagnostics</code></td>
+<td><code>Agl-Diagnostics</code></td>
 <td>A report of the setup, the settings, the reactors and the drawing</td>
 </tr>
 <tr>
-<td><code>Dyl-VSCode</code></td>
+<td><code>Agl-VSCode</code></td>
 <td>Open the AggioCad folder in VS Code</td>
 </tr>
 <tr>
-<td><code>Dyl-RestoreCommands</code></td>
+<td><code>Agl-RestoreCommands</code></td>
 <td>Use the native save, plot, publish, preview and regen commands this session</td>
 </tr>
 </tbody>
@@ -115,14 +115,15 @@
 <h2 id="structure">Structure</h2>
 <pre><code class="language-text">AggioCad.bundle
 ├─ PackageContents.xml       Autodesk bundle manifest (its AppVersion is the version of AggioCad)
-├─ CHANGELOG.md              What's New: what each version brings to its users, shown by Dyl-Info
+├─ CHANGELOG.md              What's New: what each version brings to its users, shown by Agl-Info
 ├─ CHANGELOG.fr.md           Its French copy
 ├─ CHANGELOG.dev.md          What's New for Developers: what each pull request changed
 ├─ CONVENTIONS.md            The rules every change follows; Conventions\: those of each topic
 ├─ Contents
-│  ├─ Resources              Core: dynalisp.mnl, Startup Suite, aliases, ribbon, plugins (Net10\: .NET 10 builds), docs.css
+│  ├─ Resources              Core: AggioCad.mnl, Startup Suite, aliases, ribbon, plugins (Net10\: .NET 10 builds), docs.css
+│  │                         and the host laid out as a module: Apps, Remote, Res, Docs, DevDocs
 │  └─ Modules
-│     ├─ Dynalisp            The DynALisp module: the tools of AggioCad
+│     ├─ Dynalisp            The DynALisp module: the small Lisp programs, easy to change
 │     ├─ LeeMac              The sample module: the Lee Mac tools and subfunctions
 │     ├─ gileCAD             The gileCAD subfunctions
 │     └─ MyTools             Your own module (not in git)
@@ -132,11 +133,11 @@
 ├─ .github                   The workflows: release, docs website, plugin builds and tests
 └─ .vscode                   VS Code settings and subfunction snippets
 </code></pre>
-<p>Each module has the same folders:</p>
+<p>Each module has the same folders, and so does the host in <code>Contents\Resources</code>:</p>
 <ul>
 <li><strong>Apps</strong> - one Lisp file per tool, named as its main command, in a group folder (<code>Apps\Draw</code>, <code>Apps\Layer</code>...), indexed by the Startup Suite.</li>
 <li><strong>Remote</strong> - shared code loaded at startup for every tool (subfunctions, settings readers). The Remote of the library modules (LeeMac, gileCAD) loads on demand, just before the first of their programs runs.</li>
-<li><strong>Reactor</strong> - every reactor, loaded only while the reactors are on (Dyl-Settings).</li>
+<li><strong>Reactor</strong> - every reactor, loaded only while the reactors are on (Agl-Settings).</li>
 <li><strong>Res</strong> - the data files (CSV) and the windows (WPF <code>.xaml</code>, older DCL) of the module.</li>
 <li><strong>Docs</strong> - the User Guide, one page per tool: what it does and how to use it (English and French).</li>
 <li><strong>DevDocs</strong> - the Developer docs, one page per tool: how its code works (English).</li>
@@ -156,11 +157,11 @@
 </tr>
 <tr>
 <td><code>Windows</code></td>
-<td><code>DynALisp.Windows.dll</code>: shows the WPF windows of the <code>Res</code> folders (<code>Dyl:WinShow</code>); <code>Shots</code>: their pictures for the docs</td>
+<td><code>DynALisp.Windows.dll</code>: shows the WPF windows of the <code>Res</code> folders (<code>Agl:WinShow</code>); <code>Shots</code>: their pictures for the docs</td>
 </tr>
 <tr>
 <td><code>Ribbon</code></td>
-<td><code>DynALisp.cuix</code> and its icons (<code>BuildRibbon.py</code>), and <code>DynALisp.Ribbon.dll</code> (translations, drop-downs)</td>
+<td><code>AggioCad.cuix</code> and its icons (<code>BuildRibbon.py</code>), and <code>DynALisp.Ribbon.dll</code> (translations, drop-downs)</td>
 </tr>
 <tr>
 <td><code>Startup</code></td>
@@ -194,8 +195,8 @@
 </table>
 <p>&nbsp;</p>
 <h2 id="your-own-tools">Your Own Tools</h2>
-<p>Add your tools as a module folder under <code>Contents\Modules</code> (<code>MyTools</code> is kept out of git, and the setup and <strong>Export settings</strong> keep it): it is loaded and indexed like the others. Follow the LeeMac module: one Lisp file per program, each with one main command (named as its file), its <code>Pst-*</code> child commands and short aliases, shared subfunctions in <code>Remote</code>, and a docs page per program. Then run <code>Dyl-SuiteUpdate</code> to index it, and turn its commands on in <code>Dyl-Suite</code>.</p>
-<p>Open the folder in VS Code with <code>Dyl-VSCode</code> (it offers to install VS Code when missing). The workspace recommends the AutoLISP extension and adds two snippet files for the Lee Mac subfunctions: <code>LM-LocalSub</code> inserts one as local code, <code>LM-RemoteSub</code> as a call to its <code>Remote&gt;&gt;</code> copy. <code>.vscode\lmsnippets.py</code> regenerates them from <code>LM-Sub.lsp</code>.</p>
+<p>Add your tools as a module folder under <code>Contents\Modules</code> (<code>MyTools</code> is kept out of git, and the setup and <strong>Export settings</strong> keep it): it is loaded and indexed like the others. Follow the LeeMac module: one Lisp file per program, each with one main command (named as its file), its <code>Pst-*</code> child commands and short aliases, shared subfunctions in <code>Remote</code>, and a docs page per program. Then run <code>Agl-SuiteUpdate</code> to index it, and turn its commands on in <code>Agl-Suite</code>.</p>
+<p>Open the folder in VS Code with <code>Agl-VSCode</code> (it offers to install VS Code when missing). The workspace recommends the AutoLISP extension and adds two snippet files for the Lee Mac subfunctions: <code>LM-LocalSub</code> inserts one as local code, <code>LM-RemoteSub</code> as a call to its <code>Remote&gt;&gt;</code> copy. <code>.vscode\lmsnippets.py</code> regenerates them from <code>LM-Sub.lsp</code>.</p>
 <p>Before writing a tool, read <a href="conventions.html">CONVENTIONS.md</a>: command naming (<code>Dyl-*</code> main command, <code>Pst-*</code> children, aliases), where files go, settings, reactors, user files and git, then the file of <code>Conventions</code> for each topic the tool touches (its windows, its docs, its ribbon, its presets...).</p>
 <p>&nbsp;</p>
 <h2 id="building">Building</h2>
@@ -209,7 +210,7 @@
 dotnet test Installer\Simulation\Tests
 </code></pre>
 <h3 id="the-ribbon">The Ribbon</h3>
-<p><code>Contents\Resources\DynALisp.cuix</code> is written by <code>Installer\Ribbon\BuildRibbon.py</code>, never in the CUI editor:</p>
+<p><code>Contents\Resources\AggioCad.cuix</code> is written by <code>Installer\Ribbon\BuildRibbon.py</code>, never in the CUI editor:</p>
 <ul>
 <li><code>Ribbon.csv</code> - the panels and buttons: the panel, the stack (empty: a large button; a number: small buttons stacked together; <code>&gt;1</code>: a row of the slide-out), the command, and its children listed under its arrow.</li>
 <li><code>RibbonIcons.py</code> - the icon of each command, drawn at 16 and 32 px. A child without an icon of its own uses the icon of its main command.</li>
@@ -218,7 +219,7 @@ dotnet test Installer\Simulation\Tests
 </ul>
 <p>Run <code>python Installer\Ribbon\BuildRibbon.py</code> after adding, renaming or removing a tool: it warns about a main command missing from <code>Ribbon.csv</code> or without an icon, and draws the pictures of the panels for the Ribbon docs page. <code>--sheet &lt;file.png&gt;</code> draws every icon on the light and the dark ribbon, to review them. Restart AutoCAD to see the new ribbon.</p>
 <h3 id="the-docs">The Docs</h3>
-<p>The docs are edited here, in the <code>Docs</code> (User Guide) and <code>DevDocs</code> (Developer docs) folders of each module; <a href="conventions/Docs.html">Conventions/Docs.md</a> says what goes in each. After editing a page, run <code>python Installer\Docs\BuildDocs.py</code>: it writes the language switch, links each page to the pages of its language, reports the broken links and writes <code>Contents\Resources\DocsPages.txt</code>. A push publishes them: <code>.github/workflows/docs.yml</code> builds the website with <code>BuildSite.py</code> and pushes it to the public repository <a href="https://github.com/Aggio-Labs/AggioCad.docs">AggioCad.docs</a>, served at <strong>https://aggio-labs.github.io/AggioCad.docs/</strong>. This README and the conventions are its developer home.</p>
+<p>The docs are edited here, in the <code>Docs</code> (User Guide) and <code>DevDocs</code> (Developer docs) folders of the host (<code>Contents\Resources</code>) and of each module; <a href="conventions/Docs.html">Conventions/Docs.md</a> says what goes in each. After editing a page, run <code>python Installer\Docs\BuildDocs.py</code>: it writes the language switch, links each page to the pages of its language, reports the broken links and writes <code>Contents\Resources\DocsPages.txt</code>. A push publishes them: <code>.github/workflows/docs.yml</code> builds the website with <code>BuildSite.py</code> and pushes it to the public repository <a href="https://github.com/Aggio-Labs/AggioCad.docs">AggioCad.docs</a>, served at <strong>https://aggio-labs.github.io/AggioCad.docs/</strong>. This README and the conventions are its developer home.</p>
 <p>The pictures of the windows are drawn without AutoCAD by <code>Installer\Windows\Shots</code> (a row of <code>Shots.csv</code> each), on Windows or by the <code>windows.yml</code> workflow.</p>
 <h3 id="the-setup">The Setup</h3>
 <p>To build it on your computer: <code>powershell -ExecutionPolicy Bypass -File Installer\Build.ps1</code> (output in <code>Releases</code>). It installs only the files git knows.</p>
@@ -228,15 +229,15 @@ dotnet test Installer\Simulation\Tests
 <li><strong>Read the conventions first.</strong> <a href="conventions.html">CONVENTIONS.md</a> is the core, read for every change; the larger topics (presets and materials, windows, docs, ribbon, versions, Claude, simulation...) have their file in <code>Conventions</code>, read before changing what they cover. A new rule goes there, with its reason, in the same change.</li>
 <li><strong>Branches.</strong> <code>main</code> always loads in AutoCAD. Work of several steps goes on a branch made from <code>main</code>: <code>feature/&lt;name&gt;</code>, <code>fix/&lt;name&gt;</code> or <code>refactor/&lt;name&gt;</code>. The changes of a period of work are tried in AutoCAD together, then merged into <code>main</code> as one pull request.</li>
 <li><strong>Commits.</strong> One commit per step that is done and leaves AggioCad loading, staged by path (never <code>git add -A</code>). A tool is committed whole: its Lisp file, its docs pages, its rows of <code>StartupSuite.csv</code> and <code>Aliases.csv</code>, its ribbon row. A rename is a commit of its own.</li>
-<li><strong>Diagnostics.</strong> A tool that adds a startup step, a reactor, a data file or a setting adds its check to <code>Dyl-Diagnostics</code>.</li>
-<li><strong>Problems.</strong> Users report them on the <a href="https://github.com/Aggio-Labs/AggioCad/issues">issues of AggioCad</a>, with the report of <code>Dyl-Diagnostics</code>.</li>
+<li><strong>Diagnostics.</strong> A tool that adds a startup step, a reactor, a data file or a setting adds its check to <code>Agl-Diagnostics</code>.</li>
+<li><strong>Problems.</strong> Users report them on the <a href="https://github.com/Aggio-Labs/AggioCad/issues">issues of AggioCad</a>, with the report of <code>Agl-Diagnostics</code>.</li>
 </ul>
 <h3 id="releasing-a-version">Releasing a Version</h3>
 <ol>
 <li>Raise <code>AppVersion</code> in <code>PackageContents.xml</code> and turn the <code>## Next</code> section of <code>CHANGELOG.md</code> and <code>CHANGELOG.fr.md</code> into its <code>## &lt;version&gt; - &lt;date&gt;</code> section, in a commit of its own. A change that users see adds its <code>### &lt;title&gt;</code> to <code>## Next</code> (both files) when it is merged: what they can do now and where to find it, with a picture and a link to its docs page (the format is at the top of <code>CHANGELOG.md</code>).</li>
 <li>Push a tag of that version: <code>git tag v2.1</code>, then <code>git push origin v2.1</code> (1.x versions are tagged on <code>release/1.x</code>).</li>
 </ol>
-<p>The release workflow checks the tag against <code>AppVersion</code>, builds the setup and publishes the release to the public <a href="https://github.com/Aggio-Labs/AggioCad">AggioCad</a> repository: the setup, <code>CHANGELOG.md</code> and <code>CHANGELOG.fr.md</code> as files, the section of the version as notes (its pictures and links pointed to the docs website). Dyl-Info and the automatic updates read that release without signing in to GitHub. The workflow needs the <code>RELEASE_TOKEN</code> secret: a fine-grained token with <strong>Contents: Read and write</strong> on the releases repository only (renew it when it expires, then run the workflow by hand with the tag).</p>
+<p>The release workflow checks the tag against <code>AppVersion</code>, builds the setup and publishes the release to the public <a href="https://github.com/Aggio-Labs/AggioCad">AggioCad</a> repository: the setup, <code>CHANGELOG.md</code> and <code>CHANGELOG.fr.md</code> as files, the section of the version as notes (its pictures and links pointed to the docs website). Agl-Info and the automatic updates read that release without signing in to GitHub. The workflow needs the <code>RELEASE_TOKEN</code> secret: a fine-grained token with <strong>Contents: Read and write</strong> on the releases repository only (renew it when it expires, then run the workflow by hand with the tag).</p>
 <p>&nbsp;</p>
 <h2 id="powered-by-claude">Powered By Claude</h2>
 <p><a href="https://claude.com/claude-code"><img alt="Claude" src="https://img.shields.io/badge/Claude-Anthropic-D97757?logo=claude&amp;logoColor=white&amp;style=for-the-badge" /></a></p>
@@ -247,7 +248,7 @@ dotnet test Installer\Simulation\Tests
 <li><strong>Ask for the result, one change at a time.</strong> Name the tool and the window, say what should happen ("in Quick Draw, grey out the material when Assembly is checked"); a short request reviewed and tested beats a long one.</li>
 <li><strong>Plan the large changes first.</strong> For a new tool or a window redesign, ask for a plan and answer its questions before any code is written.</li>
 <li><strong>Make new rules conventions.</strong> When you agree on how something should always be done, ask Claude to add it to the conventions, with its reason: the next sessions will follow it.</li>
-<li><strong>Test in AutoCAD.</strong> Claude cannot run AutoCAD: reload (<code>Dyl-Reload</code>, or restart AutoCAD for the ribbon and <code>dynalisp.mnl</code>), try the change, and paste back the command line text of an error.</li>
+<li><strong>Test in AutoCAD.</strong> Claude cannot run AutoCAD: reload (<code>Agl-Reload</code>, or restart AutoCAD for the ribbon and <code>AggioCad.mnl</code>), try the change, and paste back the command line text of an error.</li>
 <li><strong>Review before merging.</strong> Claude commits and pushes each step to the work branch as it goes; merging into <code>main</code> and tagging a release stay your call.</li>
 </ul>
 <p>&nbsp;</p>
@@ -287,6 +288,7 @@ dotnet test Installer\Simulation\Tests
     <li><a href="conventions.html">Core</a></li>
     <li><a href="conventions/Claude.html">Claude</a></li>
     <li><a href="conventions/Docs.html">Docs</a></li>
+    <li><a href="conventions/Modules.html">Modules</a></li>
     <li><a href="conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
     <li><a href="conventions/ProjectFiles.html">Project Files</a></li>
     <li><a href="conventions/Ribbon.html">Ribbon</a></li>
@@ -295,15 +297,16 @@ dotnet test Installer\Simulation\Tests
     <li><a href="conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
     <li><a href="conventions/Windows.html">Windows</a></li>
     </ul></details>
+    <a class="mod" href="AggioCad/index.htm">AggioCad</a>
     <p class="sec mods">Modules</p>
     <a class="mod sub" href="Dynalisp/index.htm">DynALisp</a>
     <a class="mod sub" href="LeeMac/index.htm">LeeMac</a>
     <a class="mod news" href="whats-new.html">What's New</a>
-    <a class="mod" href="../Dynalisp/Licence.htm">Licence</a>
+    <a class="mod" href="../AggioCad/Licence.htm">Licence</a>
     </nav>
 
     <div id="footer">
-        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../Dynalisp/Licence.htm">Licence</a></p>
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../AggioCad/Licence.htm">Licence</a></p>
     </div>
 </body>
 </html>
