@@ -21,12 +21,6 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
-<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/95">#95</a> Name the product AggioCad in the conventions and old What's New</h3>
-<ul>
-<li>Conventions (CLAUDE.md, CONVENTIONS.md, Conventions/*.md): the product is AggioCad; DynALisp only the module and technical names (DynALisp Dark, DLLs, settings, project folder)</li>
-<li>New rule in AggioCad And DynALisp: no former name of the product in the docs, READMEs, What's New or conventions</li>
-<li>What's New 1.0 to 2.1 (EN and FR) and Agl-WhatsNew pages: AggioCad in place of DynALisp</li>
-</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/92">#92</a> Separate the AggioCad host from the DynALisp module</h3>
 <ul>
 <li>Step 1, write the boundary between the AggioCad host and its modules</li>
@@ -65,6 +59,19 @@
 <li><code>dynalisp.mnl</code> -&gt; <code>AggioCad.mnl</code> with <code>DynALisp.cuix</code> -&gt; <code>AggioCad.cuix</code> (AutoCAD loads the MNL named as the CUIx) and <code>AggioCad.Ribbon.fr.csv</code>; menu group <code>DYNALISP</code> and UIDs <code>RBN_DYL_*</code> kept (workspaces, quick access toolbar); PackageContents.xml, BuildRibbon.py, ribbon.yml, Translations.cs, Agl-Diagnostics</li>
 <li>The Gallery, the Manager tabs, the custom presets and Rebuild Pat name the host Apps <code>AggioCad\Apps\...</code> (they still said <code>Dynalisp\Apps\...</code>: the Manager showed one tab); Boundary.py refuses a path of the Startup Suite that starts with a module in the Lisp of the host</li>
 <li>The host says AggioCad: its messages, the reports of Agl-Diagnostics (section AggioCad, <code>Pst-DiagnosticsAggioCad</code>, its alias DIAG-INSTALL carried by <code>*dyl:cmdrenamed*</code> and <code>Aliases.Renamed</code>), the temporary files and folders (<code>%TEMP%\AggioCad Diagnostics</code>, <code>AggioCad Report &lt;date&gt;</code>, <code>AggioCad Start</code>, <code>AggioCad-Hosted.txt</code>...), the beacon file <code>AGLB.txt</code>; the DLLs, the looks, the profile, the Saved settings, the <code>DynALisp</code> folder of a project and the data in the drawings keep their names for now</li>
+</ul>
+<h2><a href="https://github.com/Aggio-Labs/AggioCad/releases/tag/v2.2">2.2</a> - 2026-12-10</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/94">#94</a> Build the setup with the pages checked out in CRLF</h3>
+<ul>
+<li>BuildDocs.py: the section of a window shown on its program's page is joined with the line end of the page, so <code>--check</code> passes on Windows (CRLF checkout) as on Linux</li>
+</ul>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/93">#93</a> Release AggioCad 2.2</h3>
+<ul>
+<li>PackageContents.xml: AppVersion 2.2</li>
+<li>CHANGELOG.md, CHANGELOG.fr.md, CHANGELOG.dev.md: Next becomes 2.2; What's New sorted newest first in each kind, the fix of #67 added</li>
+<li>Make Layers (Dyl-LayerMake): a quoted cell of a layer list called <code>Local&gt;&gt;LM:csv-replacequotes</code>, never defined; now <code>Remote&gt;&gt;LM:csv-replacequotes</code> of Dyl-Basics</li>
+<li>gileCAD: <code>Remote&gt;&gt;gc:truncIf</code> called itself as <code>Remote&gt;&gt;gc:Trunctf</code> (a typo of the rename)</li>
+<li>Setup: the uninstall also removes <code>%TEMP%\DynALisp</code>, where DynALisp 2.1 downloaded its updates</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/90">#90</a> Set the default mortar hatch to 2, without a border</h3>
 <ul>
