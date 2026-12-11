@@ -21,6 +21,18 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/96">#96</a> Rename the inner names of the host to AggioCad</h3>
+<ul>
+<li>.NET plugins: projects, assemblies and namespaces <code>AggioCad.*</code> (Core, Windows, Ribbon, Startup, Properties, Simulation), PackageContents.xml, reflection lookups, Agl-Diagnostics; <code>Session.Load</code> reads <code>clr-namespace:DynALisp.Windows</code> as <code>AggioCad.Windows</code></li>
+<li>Looks: DynALisp Dark is AggioCad Dark (<code>*ec:lookwas*</code>, <code>Settings.LookWas</code>, <code>Look.Was</code> now a list, <code>Bridge.InterfaceLook</code>), witness updated</li>
+<li>Saved settings: <code>AggioCad Settings &lt;date&gt;</code>, <code>AggioCad-Settings.txt</code> (<code>Agl:SetsFileIn</code> reads the former file; the setup filter takes both)</li>
+<li>File Preferences: profile <code>AggioCad</code> (<code>*fp:profilewas*</code>, <code>Remote&gt;&gt;Agl:PrefOurs-p</code>, <code>Remote&gt;&gt;Agl:PrefRename</code>, <code>*fp:version*</code> 5); AggioCad.iss <code>RemoveProfile</code> for both names</li>
+<li>Project folder <code>AggioCad</code>, the <code>DynALisp</code> one kept while it is the only one (<code>Remote&gt;&gt;Agl:RevFolder</code>, <code>ProjectTasksFile.Folder</code>)</li>
+<li>Drawing data: XData <code>AGGIOCAD</code> (<code>*mt:app*</code>, <code>*mt:appwas*</code>, <code>*mt:apps*</code>, <code>Reader.FormerApp</code>), dictionary <code>agl-layer</code> (<code>Agl:DwgData</code>, <code>Agl:DwgDataPut</code>), <code>Agl:PrepDrawing</code> cache, phase keys <code>AggioCad.Phase</code> of the ribbon plugin</li>
+<li>Plot styles <code>AggioCad *.ctb</code> and their PDFs, templates <code>AggioCad ... .dwt</code>, AggioCad Standard</li>
+<li>Host globals <code>*dyl:*</code> -&gt; <code>*agl:*</code> (<code>*dyl:res</code> -&gt; <code>*agl:resources</code>; path variables keep a <code>*dyl:</code> alias), <code>MAJ:*</code> -&gt; <code>*agl:prep*</code>, window prefix <code>agl:</code></li>
+<li>All plugins built again (.NET 8 and 10)</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/92">#92</a> Separate the AggioCad host from the DynALisp module</h3>
 <ul>
 <li>Step 1, write the boundary between the AggioCad host and its modules</li>
