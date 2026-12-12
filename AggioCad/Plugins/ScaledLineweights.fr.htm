@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Épaisseurs à l'échelle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.fr.html" title="Accueil"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Outils</a>
+        <nav class="lang" aria-label="Language"><a href="ScaledLineweights.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.fr.htm">AggioCad</a><span>/</span><a href="../index.fr.htm#modules-d-extension">Modules d&#x27;extension</a></p>
+<h1>Épaisseurs à l'échelle</h1>
+
+<div class="programs">
+<table>
+<tr>
+<td>Requis</td>
+<td>AutoCAD 2025 ou plus récent pour Windows</td>
+</tr>
+<tr class="alt">
+<td>Licence</td>
+<td>Licence publique générale GNU v3</td>
+</tr>
+</table>
+</div>
+
+<h2>Description</h2>
+<p>Affiche les épaisseurs de ligne à la largeur où elles s'impriment, pour l'échelle du dessin, au lieu des traits fins en pixels d'AutoCAD. Un mur dessiné à 0,50 mm paraît aussi lourd à l'écran que sur la feuille, et les lignes grossissent et rapetissent avec le zoom comme le dessin lui-même.</p>
+<!-- picture: images/ScaledLineweights-use.gif -->
+<h2>Utilisation</h2>
+<div class="spacedbullets">
+<ol>
+<li>Dans <span class="fixw">Agl-Settings</span>, cochez <em>Display</em> et cliquez sur son bouton d'ouverture.</li>
+<li>Dans <em>Scaled lineweights</em>, choisissez <em>Object</em> pour l'épaisseur de chaque objet (ou de son calque), ou <em>Plot style</em> pour l'épaisseur du style de tracé de la présentation (sa plume).</li>
+<li>Cliquez sur OK, puis Save : le dessin s'affiche de nouveau avec ses lignes à leur largeur imprimée.</li>
+<li>Dans l'onglet Objet, changez l'échelle d'annotation pour voir les lignes à une autre échelle. Dans une présentation, chaque fenêtre les montre à sa propre échelle.</li>
+</ol>
+</div>
+<h2>Fonctionne avec</h2>
+<div class="spacedbullets">
+<ul>
+<li><a href="../Core/Agl-Settings.fr.htm#display">Paramètres</a> &ndash; où l'activer, dans la fenêtre Display.</li>
+<li><a href="AssistantExtension.fr.htm">Assistant</a> &ndash; demandez-lui pourquoi une ligne paraît trop épaisse : il lit d'où vient sa largeur.</li>
+</ul>
+</div>
+<h2>Bon à savoir</h2>
+<div class="spacedbullets">
+<ul>
+<li>Les lignes, arcs, cercles, polylignes, ellipses, splines et les lignes des motifs de hachure s'affichent larges, aussi dans les blocs, les xréfs et les cotes. Les textes et les remplissages pleins gardent l'affichage d'AutoCAD.</li>
+<li>Dans un bloc, un objet sur le calque 0 prend le calque du bloc, et DuBloc sa couleur et son épaisseur, comme à l'impression.</li>
+<li>Rien n'est écrit dans le dessin : quelqu'un sans AggioCad le voit comme avant, et l'impression ne change pas.</li>
+<li>Une polyligne qui a sa propre largeur la garde.</li>
+<li>Une plume épaisse du style de tracé (1,58 ou 2,11 mm) est très large à grande échelle : elle s'imprime aussi large.</li>
+</ul>
+</div>
+<h2>Limitations connues</h2>
+<div class="spacedbullets">
+<ul>
+<li>Affiché dans le style visuel Filaire 2D seulement.</li>
+<li>Une ligne qui n'est pas à plat (ses bouts à deux hauteurs) garde l'affichage d'AutoCAD.</li>
+</ul>
+</div>
+    </div>
+
+    <nav id="nav" aria-label="Outils">
+    <a class="space" href="../../dev/AggioCad/Plugins/ScaledLineweights.htm">Docs d&eacute;veloppeur &rarr;</a>
+    <a class="mod" href="../index.fr.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Bases</p>
+    <details><summary>Noyau</summary><ul>
+    <li><a href="../Core/Agl-Settings.fr.htm">Paramètres</a></li>
+    <li><a href="../Core/Agl-Suite.fr.htm">Suite de démarrage</a></li>
+    <li><a href="../Core/Agl-Info.fr.htm">Info et fichiers utilisateur</a></li>
+    <li class="window"><a href="../Core/Agl-WhatsNew.fr.htm">What's New</a></li>
+    <li><a href="../Core/Agl-StartPage.fr.htm">Page de démarrage</a></li>
+    <li class="window"><a href="../Core/Agl-StartPagePreview.fr.htm">Preview Picture</a></li>
+    </ul></details>
+    <details open><summary>Modules d&#x27;extension</summary><ul>
+    <li><a href="Ribbon.fr.htm">Ruban</a></li>
+    <li><a href="AssistantExtension.fr.htm">Extension de l'Assistant</a></li>
+    <li><a href="CleanStartup.fr.htm">Démarrage épuré</a></li>
+    <li><a href="SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
+    <li><a href="ConvertedUnits.fr.htm">Unités converties</a></li>
+    <li class="on"><a href="ScaledLineweights.fr.htm" aria-current="page">Épaisseurs à l'échelle</a></li>
+    <li><a href="Core.fr.htm">Cœur</a></li>
+    <li><a href="Windows.fr.htm">Fenêtres</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
+    </ul></details>
+    <p class="sec">Outils</p>
+    <details><summary>Analyse</summary><ul>
+    <li><a href="../Analysis/Agl-Simulation.fr.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Agl-SimulationMonths.fr.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Dessin</summary><ul>
+    <li><a href="../Draw/Agl-HatchPresets.fr.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Agl-Manager.fr.htm">Manager</a></li>
+    <li><a href="../Draw/Agl-Materials.fr.htm">Materials</a></li>
+    <li><a href="../Draw/Agl-QuickDraw.fr.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Agl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-PresetGroups.fr.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Agl-Gallery.fr.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Agl-QuickShape.fr.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Agl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Calques</summary><ul>
+    <li><a href="../Layer/Agl-DrawOrder.fr.htm">Draw Order</a></li>
+    <li><a href="../Layer/Agl-LayerKeys.fr.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Agl-LayerPhase.fr.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Agl-LayerTransfer.fr.htm">Layer Transfer</a></li>
+    <li><a href="../Layer/Agl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Sortie</summary><ul>
+    <li><a href="../Output/Agl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Agl-PrepDrawing.fr.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Agl-Revisions.fr.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Configuration</summary><ul>
+    <li><a href="../Setup/Agl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Agl-SetUnits.fr.htm">Set Units</a></li>
+    <li><a href="../Setup/Agl-StandardGrid.fr.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Agl-SysVars.fr.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Dépannage</summary><ul>
+    <li><a href="../Troubleshooting/Agl-Diagnostics.fr.htm">Diagnostics</a></li>
+    </ul></details>
+    <details><summary>Utilitaires</summary><ul>
+    <li><a href="../Utilities/Agl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.fr.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../Core/Agl-WhatsNew.fr.htm">Nouveaut&eacute;s</a>
+    <a class="mod" href="../Licence.fr.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>
