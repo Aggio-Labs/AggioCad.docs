@@ -21,6 +21,14 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/101">#101</a> Show lineweights at their plotted width for the drawing scale</h3>
+<ul>
+<li>New host plugin <code>AggioCad.Lineweights.dll</code> (<code>Installer\Lineweights</code>, .NET 8 and .NET 10, PackageContents components <em>Lineweights</em>): <code>DrawableOverrule</code> <code>Wide</code> on curves and hatches draws a wide in-memory polyline in <code>ViewportDraw</code> (lineweight mm in paper units x CANNOSCALE, or x the viewport scale, divided by the block scale); native while plotting and out of 2D Wireframe</li>
+<li><code>Context</code> overrule of BlockReference and Dimension: a <code>[ThreadStatic]</code> stack of the resolved layer, colour, lineweight and plot style (layer 0 floats, ByBlock from the insert)</li>
+<li>CTB/STB reader <code>Installer\Lineweights\Core</code> (<code>PlotStyleTable</code>, <code>Widths</code>) with 11 xunit tests, workflow <code>lineweights.yml</code></li>
+<li>Lisp <code>Agl:ScaledLineweights</code> (status, <code>"Apply"</code>, <code>"Explain" handle</code>); Assistant read tool <code>explain_lineweights</code></li>
+<li>Setting <code>DynalispScaledLineweights</code> (<code>Object</code>, <code>PlotStyle</code>), popup <code>slw</code> of the Display window (<code>Settings.cs</code>, <code>Agl:SetApply</code> slot 23, witness <code>Kept/Settings.txt</code>); check <code>dg:agl-lineweights</code> in Agl-Diagnostics</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/99">#99</a> Name the plot styles and templates Agl</h3>
 <ul>
 <li>Plot styles <code>AggioCad *.ctb</code> -&gt; <code>Agl *.ctb</code> with their PDFs, <code>Res\Layer\Agl Standard.pdf</code> of the Dynalisp module, Layer Color Weight comments and docs; templates <code>AggioCad ... .dwt</code> -&gt; <code>Agl ... .dwt</code></li>
