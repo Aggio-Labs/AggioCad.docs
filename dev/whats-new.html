@@ -21,12 +21,26 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
-<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/100">#100</a> Show objects in the colour of a mode (Display colors)</h3>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/97">#97</a> Add a Developer mode with the AggioDevs tab</h3>
 <ul>
-<li>New plugin <code>AggioCad.DisplayColors.dll</code> (<code>Installer\DisplayColors</code>, .NET 8 and 10, in PackageContents.xml): a <code>DrawableOverrule</code> of <code>Entity</code> sets the colour of the traits from the layer name (<code>Core\Modes.cs</code>, xunit tests, workflow <code>displaycolors.yml</code>), layer 0 in a block ByBlock, nothing while plotting; <code>(Agl:DisplayColors)</code> status and <code>"Apply"</code></li>
-<li>Setting <code>DynalispDisplayColors</code> (<code>BlackWhite</code>, <code>Designator</code>, <code>MajorGroup</code>, <code>Phase</code>), popup <code>dcl</code> of the Display window of Agl-Settings (<code>Settings.cs</code>, witness <code>Kept\Settings.txt</code>, <code>Agl:DisplayColorsSet</code> in <code>Agl:SetApply</code>); colours in <code>Res\DisplayColors.csv</code> (<code>Mode,Code,Color</code>), edited in <code>Agl-Settings-DisplayColors.xaml</code> (<code>SettingsColors.cs</code>)</li>
-<li>Windows engine: <code>agl:Win.PickColor</code> opens the colour window of AutoCAD (<code>Session.ColorPicker</code>, given by <code>Bridge.PickColor</code>); <code>agl:Aci.Converter</code> reads <code>r,g,b</code>; a sub-window cancelled gives the rows back as they were</li>
-<li>Agl-Diagnostics: <code>dg:agl-displaycolors</code> in the Interface section</li>
+<li>Agl-Settings: Developer section, <code>DynalispDeveloper</code> (slot <code>dev</code> of <code>Settings.cs</code> and <code>*agl:setslots*</code>, <code>Agl:DeveloperSet</code>), its line added to each state of <code>Witness\Kept\Settings.txt</code></li>
+<li>Ribbon: AggioDevs tab, <code>AggioDevs.cuix</code> from <code>Installer\Ribbon\AggioDevs\Ribbon.csv</code> (menu group <code>AGGIODEVS</code>, a <code>Target</code> of <code>BuildRibbon.py</code> not checked for missing commands), in <code>PackageContents.xml</code> and the Ribbon workflow</li>
+<li>Ribbon plugin: <code>Developer.cs</code> hides the tab while the mode is off, <code>(Agl:RibbonDeveloper)</code>; <code>Translations.cs</code> translates the tab</li>
+<li>Icons: the parts of Agl-Diagnostics, VS Code and Index Suite (<code>RibbonIcons.py</code>)</li>
+<li>TRUSTEDPATHS: the folder of AggioCad with <code>\...</code> added when the mode is turned on and at each startup while on (<code>Agl:DeveloperTrust</code>), never removed when it is turned off</li>
+<li>Agl-Diagnostics: <code>dg:agl-developer</code> in the AggioCad section</li>
+</ul>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/98">#98</a> Add AGENTS.md for every AI model</h3>
+<ul>
+<li>AGENTS.md: the entry point of every AI model or coding agent (what the repository is, the conventions to read first, the checks to run, the git rules); CLAUDE.md only imports it and CONVENTIONS.md</li>
+<li>BuildSite.py: writes the AGENTS.md and CLAUDE.md of the generated AggioCad.docs repository</li>
+<li>Conventions: AI Models in the core; <code>docs/&lt;name&gt;</code> among the branch prefixes</li>
+</ul>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/95">#95</a> Name the product AggioCad in the conventions and old What's New</h3>
+<ul>
+<li>Conventions (CLAUDE.md, CONVENTIONS.md, Conventions/*.md): the product is AggioCad; DynALisp only the module and technical names (DynALisp Dark, DLLs, settings, project folder)</li>
+<li>New rule in AggioCad And DynALisp: no former name of the product in the docs, READMEs, What's New or conventions</li>
+<li>What's New 1.0 to 2.1 (EN and FR) and Agl-WhatsNew pages: AggioCad in place of DynALisp</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/99">#99</a> Name the plot styles and templates Agl</h3>
 <ul>
