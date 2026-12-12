@@ -65,14 +65,6 @@
 <tr><td>Settings sync</td><td>Your other open drawings follow the settings you save here.</td></tr>
 </table>
 </div>
-<h2 id="developer">Developer</h2>
-<p><em>For those who change AggioCad.</em></p>
-<div class="programs commands wide">
-<table>
-<tr><th>Setting</th><th>What it does</th></tr>
-<tr><td>Developer mode</td><td>Shows the <strong>AggioDevs</strong> tab of the ribbon, with the diagnostics and the tools to read and reload the programs (<a href="../Plugins/Ribbon.htm#aggiodevs">Ribbon</a>). AutoCAD also stops asking before it loads the files of AggioCad, even when you change them. Turned off, the tab is hidden and AutoCAD still does not ask.</td></tr>
-</table>
-</div>
 <h2 id="overrides">Overrides</h2>
 <p><em>Set in every drawing you open.</em></p>
 <div class="programs commands wide">
@@ -82,7 +74,7 @@
 <tr><td>Commands</td><td>Cleans up the drawing before you save or plot (<a href="../Output/Agl-CmdOptimizer.htm">Command Optimizer</a>).</td></tr>
 <tr><td>File Preferences</td><td>Sets the folders, units and language of your drawings (<a href="../Setup/Agl-SetFilePrefs.htm">Set File Preferences</a>).</td></tr>
 <tr><td>System variables</td><td>Keeps your preferred AutoCAD variables (<a href="../Setup/Agl-SysVars.htm">System Variables</a>).</td></tr>
-<tr><td>Display</td><td>Colors of AutoCAD and of the file tabs (<a href="#display">below</a>).</td></tr>
+<tr><td>Display</td><td>Colors of AutoCAD, of the file tabs and of the objects shown (<a href="#display">below</a>).</td></tr>
 <tr><td>Revisions</td><td>Updates the title blocks of a project with its revisions when a sheet opens (<a href="../Output/Agl-Revisions.htm#sync">Revisions</a>).</td></tr>
 <tr><td>Clean startup</td><td>Clears the startup messages from the command line (<a href="../Plugins/CleanStartup.htm">Clean Startup</a>).</td></tr>
 <tr><td>Reopen sheet sets</td><td>Opens your sheet sets again each time AutoCAD starts (<a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a>).</td></tr>
@@ -117,13 +109,14 @@
 </ul>
 </div>
 <h2 id="display">Display Window</h2>
-<figure class="shot"><img class="light" src="images/Agl-Settings-Display-light.png" width="412" height="286" alt="Settings: window" loading="lazy"><img class="dark" src="images/Agl-Settings-Display.png" width="412" height="286" alt="Settings: window" loading="lazy"></figure>
+<figure class="shot"><img class="light" src="images/Agl-Settings-Display-light.png" width="412" height="318" alt="Settings: window" loading="lazy"><img class="dark" src="images/Agl-Settings-Display.png" width="412" height="318" alt="Settings: window" loading="lazy"></figure>
 <div class="spacedbullets">
 <ul>
 <li><strong>Interface</strong> &ndash; AggioCad colors for the whole interface of AutoCAD, to match your mood. <em>AggioCad Dark</em>, the default, is a neutral dark grey. Or pick <em>Midnight</em> (deep blue-grey), <em>Blueprint</em> (blue), <em>Forest</em> (green), <em>Ember</em> (warm brown) or <em>Plum</em> (violet). Works with the dark theme of AutoCAD.</li>
 <li><strong>Model space</strong> &ndash; another background for the model space: <em>Black</em>, <em>Default</em> or <em>White</em>.</li>
 <li><strong>Layouts</strong> &ndash; another paper color for the layouts: <em>White</em> or <em>Black</em>.</li>
 <li><strong>File tabs</strong> &ndash; a color on the file tab of each drawing, the same for every drawing of a <em>Project</em> or a <em>Sheet set</em>.</li>
+<li><strong>Display colors</strong> &ndash; every object shown in the color of a mode, on the screen only: <em>Black and White</em>, or a color per <em>Designator</em>, <em>Major group</em> or <em>Phases</em> of its layer. Its open button sets the color of each one (<a href="../Plugins/DisplayColors.htm">Display Colors</a>).</li>
 </ul>
 </div>
 <p>Interface and File tabs are experimental: a few parts of AutoCAD may keep their own colors.</p>
@@ -148,6 +141,7 @@
     <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
     <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
     <li><a href="../Plugins/ConvertedUnits.htm">Converted Units</a></li>
+    <li><a href="../Plugins/DisplayColors.htm">Display Colors</a></li>
     <li><a href="../Plugins/Core.htm">Core</a></li>
     <li><a href="../Plugins/Windows.htm">Windows</a></li>
     </ul></details>
