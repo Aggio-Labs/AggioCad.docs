@@ -18,7 +18,7 @@
     <div id="content" class="md">
 <p class="crumbs"><a href="../index.html">Developers</a><span>/</span><a href="../conventions.html">Conventions</a></p>
 <h1 id="spell-dictionaries">Spell Dictionaries</h1>
-<p>The Spell Dictionaries conventions of DynALisp, part of the <a href="../conventions.html">DynALisp Conventions</a>: read before changing a spell dictionary. When a new convention of this topic is agreed, add it here, with the reason for it.</p>
+<p>The Spell Dictionaries conventions of AggioCad, part of the <a href="../conventions.html">AggioCad Conventions</a>: read before changing a spell dictionary. When a new convention of this topic is agreed, add it here, with the reason for it.</p>
 <ul>
 <li>The custom dictionaries are <code>Res\Dictionaries\&lt;code&gt;.cus</code> (UTF-16 BE with BOM, CRLF, as AutoCAD writes them), each with its definitions file <code>&lt;code&gt;-def.csv</code> (UTF-8 with BOM, <code>;</code>), read by <code>Dyl-Dictionary</code>.</li>
 <li>Never re-set <code>DCTCUST</code> automatically to make AutoCAD read a changed dictionary: the user reloads it (restarts AutoCAD).</li>
