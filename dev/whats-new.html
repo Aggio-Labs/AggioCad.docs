@@ -21,6 +21,11 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/103">#103</a> Group the release notes by kind in a list</h3>
+<ul>
+<li>Release notes: written by <code>BuildDocs.py --notes</code> (a heading per kind, one bullet per change, pictures at their true size), called by <code>Build.ps1</code> in place of its own slicing of <code>CHANGELOG.md</code></li>
+<li>Conventions: how the notes look, in VersionsAndUpdates.md</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/97">#97</a> Add a Developer mode with the AggioDevs tab</h3>
 <ul>
 <li>Agl-Settings: Developer section, <code>DynalispDeveloper</code> (slot <code>dev</code> of <code>Settings.cs</code> and <code>*agl:setslots*</code>, <code>Agl:DeveloperSet</code>), its line added to each state of <code>Witness\Kept\Settings.txt</code></li>
