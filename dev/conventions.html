@@ -622,9 +622,9 @@ before changing data kept with a project (the revisions).</p>
   told the most, a fix in its title and one sentence at most), to <code>## Next</code> when
   it is merged, a picture only when it shows what the text cannot (shown at its
   true size, never enlarged), no link; never how the code changed.</li>
-<li><code>CHANGELOG.dev.md</code> is <strong>What's New for Developers</strong>: each pull request adds
-  its <code>### #&lt;number&gt; &lt;title&gt;</code> section and a line per change to its <code>## Next</code>
-  when it is merged, in English, what users see or not.</li>
+<li><code>Installer\Docs\CHANGELOG.dev.md</code> is <strong>What's New for Developers</strong>: each pull
+  request adds its <code>### #&lt;number&gt; &lt;title&gt;</code> section and a line per change to its
+  <code>## Next</code> when it is merged, in English, what users see or not.</li>
 <li>AggioCad 2.0 runs in AutoCAD 2025 and later; 1.x, for AutoCAD 2015 to 2024,
   lives on the branch <code>release/1.x</code> (fixes only).</li>
 <li>A .NET plugin is built for .NET 8 (AutoCAD 2025 and 2026) and for .NET 10
@@ -682,8 +682,8 @@ asked.</p>
   made when the step is done, never one commit for a whole session.<ul>
 <li>A step is committed whole: a tool with its docs page, its rows of
   <code>StartupSuite.csv</code> and <code>Aliases.csv</code>, its ribbon row with <code>AggioCad.cuix</code>
-  built again, and the convention it brings in <code>CONVENTIONS.md</code> or the file
-  of its topic.</li>
+  built again, and the convention it brings in the core or the file of its
+  topic.</li>
 <li>A rename is a commit of its own (<code>git mv</code>, then the lines that name it),
   before the file is edited, so that git follows its history.</li>
 <li>The message is a short summary line in the imperative (<em>Add Object Layer
@@ -711,18 +711,22 @@ changes tried and merged in batches cost that once, not after every fix.</em></p
   <code>AggioCad</code>, <code>AggioCad.docs</code>), is the entry point of every AI model or coding
   agent (Claude Code, Codex, Cursor, Copilot, Gemini...): what the repository
   is, the conventions to read first, the checks to run. It only points to the
-  rules: they live in <code>CONVENTIONS.md</code> and the files of <code>Conventions</code>, never in
-  <code>AGENTS.md</code>.</li>
-<li><code>CLAUDE.md</code> only imports it (<code>@AGENTS.md</code>), with <code>@CONVENTIONS.md</code> in this
-  repository so Claude Code loads the core in every session; nothing else is
-  written there but its heading (<code># Claude Code</code>, which markdownlint asks for).</li>
-<li>The <code>AGENTS.md</code> and <code>CLAUDE.md</code> of <code>AggioCad.docs</code> are written by
-  <code>Installer\Docs\BuildSite.py</code> (<code>AGENTS</code>, <code>CLAUDE</code>), like its README, never
-  edited in that repository.</li>
+  rules: they live in the files of <code>Conventions</code>, never in <code>AGENTS.md</code>.</li>
+<li>In this repository it ends by importing the core (<code>@Conventions/README.md</code>),
+  which Claude Code loads in every session; the other models read that line as
+  a pointer.</li>
+<li>A repository of AggioCad has <strong>no <code>CLAUDE.md</code></strong>, and no <code>CLAUDE.local.md</code>:
+  Claude Code (2.1.281 and later) reads <code>AGENTS.md</code> only when neither is there.
+  Instructions of one's own for Claude go in <code>~/.claude/CLAUDE.md</code>, or with
+  <strong>Project instructions</strong> set to <code>claude-md-and-agents-md</code> in <code>/config</code>.</li>
+<li>The <code>AGENTS.md</code> of <code>AggioCad.docs</code> is written by <code>Installer\Docs\BuildSite.py</code>
+  (<code>AGENTS</code>), like its README, never edited in that repository; <code>BuildSite.py</code>
+  removes a <code>CLAUDE.md</code> left there.</li>
 </ul>
-<p><em>Why: every model reads <code>AGENTS.md</code>, Claude Code reads <code>CLAUDE.md</code>; with one
-file importing the other and both pointing to the conventions, every model
-follows the same rules, kept in one place.</em></p>
+<p><em>Why: every model reads <code>AGENTS.md</code>, Claude Code too when no <code>CLAUDE.md</code> takes
+its place; one entry file pointing to the conventions keeps the rules in one
+place and the root of the repository short (Samuel, 2026-12-13; see
+<code>conventions/NewRepository.md</code> of <code>Aggio-Labs/.github</code>).</em></p>
 <h2 id="markdown">Markdown</h2>
 <ul>
 <li>Every Markdown file of AggioCad follows the <strong>Markdown convention of Aggio
@@ -731,7 +735,7 @@ follows the same rules, kept in one place.</em></p>
   comes but for the settings of <code>.markdownlint.jsonc</code> (an exact copy of the one
   of <code>Aggio-Labs/.github</code>, never edited here), the prose and the code wrapped at
   80 characters. It covers the files a program writes too: What's New, the
-  README, <code>AGENTS.md</code> and <code>CLAUDE.md</code> of <code>AggioCad.docs</code>, the release notes.</li>
+  README and <code>AGENTS.md</code> of <code>AggioCad.docs</code>, the release notes.</li>
 <li>Check before each commit that changes a Markdown file:
   <code>npx markdownlint-cli2@latest "**/*.md"</code>; the <em>Markdown</em> workflow calls the
   shared one on each push, and checks the release notes of the version too.</li>

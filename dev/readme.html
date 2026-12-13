@@ -164,8 +164,9 @@ AggioCad or help work on it:</p>
 ├─ PackageContents.xml  Autodesk bundle manifest (AppVersion: the version)
 ├─ CHANGELOG.md         What's New: what each version brings, shown by Agl-Info
 ├─ CHANGELOG.fr.md      Its French copy
-├─ CHANGELOG.dev.md     What's New for Developers: what each PR changed
-├─ CONVENTIONS.md       The rules every change follows; Conventions\: by topic
+├─ AGENTS.md            What an AI model reads first: the conventions, the checks
+├─ Conventions          The rules every change follows: README.md the core,
+│                       then a file per topic
 ├─ Contents
 │  ├─ Resources         Core: AggioCad.mnl, Startup Suite, aliases, ribbon,
 │  │                    plugins (Net10\: .NET 10 builds), docs.css, and the
@@ -176,10 +177,11 @@ AggioCad or help work on it:</p>
 │     ├─ gileCAD        The gileCAD subfunctions
 │     └─ MyTools        Your own module (not in git)
 ├─ User                 Your edited copies of the data files (not in git)
-├─ Licences             Licences of the third-party code
+├─ LICENSE              The licence of AggioCad (GPL v3)
 ├─ Installer            The setup and the sources of all that is built (below)
 ├─ .github              The workflows: release, docs website, builds and tests
-└─ .vscode              VS Code settings and subfunction snippets
+├─ .vscode              VS Code settings and subfunction snippets
+└─ .markdownlint.jsonc  The settings of markdownlint (copy of Aggio-Labs/.github)
 </code></pre>
 <p>Each module has the same folders, and so does the host in <code>Contents\Resources</code>:</p>
 <ul>
@@ -236,11 +238,15 @@ AggioCad or help work on it:</p>
 </tr>
 <tr>
 <td><code>Docs</code></td>
-<td>The docs switch and index (<code>BuildDocs.py</code>) and the docs website (<code>BuildSite.py</code>)</td>
+<td>The docs switch and index (<code>BuildDocs.py</code>) and the docs website (<code>BuildSite.py</code>), with What's New for Developers (<code>CHANGELOG.dev.md</code>)</td>
 </tr>
 <tr>
 <td><code>Logo</code></td>
 <td>The logo and the banner of the README (<code>BuildLogo.py</code>)</td>
+</tr>
+<tr>
+<td><code>Check</code></td>
+<td>The checks run before a commit (<code>Boundary.py</code>: the host and the modules)</td>
 </tr>
 <tr>
 <td><code>AggioCad.iss</code>, <code>Build.ps1</code></td>
@@ -261,10 +267,10 @@ missing). The workspace recommends the AutoLISP extension and adds two snippet
 files for the Lee Mac subfunctions: <code>LM-LocalSub</code> inserts one as local code,
 <code>LM-RemoteSub</code> as a call to its <code>Remote&gt;&gt;</code> copy. <code>.vscode\lmsnippets.py</code>
 regenerates them from <code>LM-Sub.lsp</code>.</p>
-<p>Before writing a tool, read <a href="conventions.html">CONVENTIONS.md</a>: command naming
-(<code>Dyl-*</code> main command, <code>Pst-*</code> children, aliases), where files go, settings,
-reactors, user files and git, then the file of <code>Conventions</code> for each topic the
-tool touches (its windows, its docs, its ribbon, its presets...).</p>
+<p>Before writing a tool, read <a href="conventions.html">the conventions</a>: command
+naming (<code>Dyl-*</code> main command, <code>Pst-*</code> children, aliases), where files go,
+settings, reactors, user files and git, then the file of <code>Conventions</code> for each
+topic the tool touches (its windows, its docs, its ribbon, its presets...).</p>
 <p>&nbsp;</p>
 <h2 id="building">Building</h2>
 <h3 id="the-net-plugins">The .NET Plugins</h3>
@@ -324,11 +330,11 @@ knows.</p>
 <p>&nbsp;</p>
 <h2 id="contributing">Contributing</h2>
 <ul>
-<li><strong>Read the conventions first.</strong> <a href="conventions.html">CONVENTIONS.md</a> is the core,
-  read for every change; the larger topics (presets and materials, windows,
-  docs, ribbon, versions, Claude, simulation...) have their file in
-  <code>Conventions</code>, read before changing what they cover. A new rule goes there,
-  with its reason, in the same change.</li>
+<li><strong>Read the conventions first.</strong> Their core,
+  <a href="conventions.html">Conventions/README.md</a>, is read for every change; the
+  larger topics (presets and materials, windows, docs, ribbon, versions, Claude,
+  simulation...) have their file in <code>Conventions</code>, read before changing what
+  they cover. A new rule goes there, with its reason, in the same change.</li>
 <li><strong>Branches.</strong> <code>main</code> always loads in AutoCAD. Work of several steps goes on a
   branch made from <code>main</code>: <code>feature/&lt;name&gt;</code>, <code>fix/&lt;name&gt;</code> or <code>refactor/&lt;name&gt;</code>.
   The changes of a period of work are tried in AutoCAD together, then merged
@@ -369,18 +375,20 @@ workflow by hand with the tag).</p>
 <p>AggioCad is developed with <a href="https://claude.com/claude-code">Claude Code</a>,
 Anthropic's coding assistant: the ribbon and its icons, the windows, the Quick
 Draw gallery and assemblies, the layer keys, the .NET plugins, the docs and the
-<a href="conventions.html">conventions</a> were written with it. AggioCad itself never asks
-Claude: the <a href="https://github.com/Aggio-Labs/Assistant-forAutocad">Aggio Labs Assistant for
+<a href="conventions.html">conventions</a> were written with it. AggioCad itself
+never asks Claude: the <a href="https://github.com/Aggio-Labs/Assistant-forAutocad">Aggio Labs Assistant for
 AutoCAD</a>, a plugin of its
 own, does, and AggioCad is one of its extensions
 (<a href="conventions/Claude.html">Conventions/Claude.md</a>).</p>
 <h3 id="working-on-aggiocad-with-claude-code">Working on AggioCad with Claude Code</h3>
 <ul>
-<li><strong>Start it in the bundle folder.</strong> CLAUDE.md loads
-  AGENTS.md, the entry point any AI model reads, and
-  <a href="conventions.html">CONVENTIONS.md</a> in every session, so each change follows the
-  AggioCad rules without repeating them; Claude reads the file of <code>Conventions</code>
-  of a topic before changing what it covers.</li>
+<li><strong>Start it in the bundle folder.</strong> AGENTS.md, the entry point
+  any AI model reads, loads the core of <a href="conventions.html">the conventions</a>
+  in every session, so each change follows the AggioCad rules without repeating
+  them; Claude reads the file of <code>Conventions</code> of a topic before changing what
+  it covers. There is no <code>CLAUDE.md</code>: Claude Code 2.1.281 and later reads
+  <code>AGENTS.md</code> when there is none. Keep your own instructions in
+  <code>~/.claude/CLAUDE.md</code>.</li>
 <li><strong>Ask for the result, one change at a time.</strong> Name the tool and the window,
   say what should happen ("in Quick Draw, grey out the material when Assembly is
   checked"); a short request reviewed and tested beats a long one.</li>
