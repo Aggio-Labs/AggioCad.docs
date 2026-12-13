@@ -23,102 +23,164 @@
 <h2>Next</h2>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/103">#103</a> Group the release notes by kind in a list</h3>
 <ul>
-<li>Release notes: <code>BuildDocs.py --notes</code> writes them (a heading per kind, a bullet per change, pictures 600 px at most); <code>Build.ps1</code> calls it</li>
-<li>What's New: Next, 2.2 and 2.1 shortened and grouped, in both languages; What's New for Developers tightened</li>
-<li>Docs website: What's New for Developers shows each version larger, under a rule, its date apart (<code>.devnews h2</code> of docs.css)</li>
+<li>Release notes: <code>BuildDocs.py --notes</code> writes them (a heading per kind, a
+  bullet per change, pictures 600 px at most); <code>Build.ps1</code> calls it</li>
+<li>What's New: Next, 2.2 and 2.1 shortened and grouped, in both languages; What's
+  New for Developers tightened</li>
+<li>Docs website: What's New for Developers shows each version larger, under a
+  rule, its date apart (<code>.devnews h2</code> of docs.css)</li>
 <li>Conventions: VersionsAndUpdates.md (how the notes look, how long an entry is)</li>
+<li>Markdown: the What's New files follow markdownlint (<code>.markdownlint.jsonc</code>),
+  wrapped at 80; What's New joins the lines of a wrapped bullet</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/97">#97</a> Add a Developer mode with the AggioDevs tab</h3>
 <ul>
-<li>Agl-Settings: Developer section, setting <code>DynalispDeveloper</code> (<code>Agl:DeveloperSet</code>, slot <code>dev</code> of <code>Settings.cs</code>)</li>
-<li>Ribbon: AggioDevs tab (<code>AggioDevs.cuix</code>, from <code>Installer\Ribbon\AggioDevs\Ribbon.csv</code>), hidden while the mode is off (<code>Developer.cs</code>)</li>
-<li>TRUSTEDPATHS: the AggioCad folder added when the mode is on (<code>Agl:DeveloperTrust</code>), never removed</li>
+<li>Agl-Settings: Developer section, setting <code>DynalispDeveloper</code>
+  (<code>Agl:DeveloperSet</code>, slot <code>dev</code> of <code>Settings.cs</code>)</li>
+<li>Ribbon: AggioDevs tab (<code>AggioDevs.cuix</code>, from
+  <code>Installer\Ribbon\AggioDevs\Ribbon.csv</code>), hidden while the mode is off
+  (<code>Developer.cs</code>)</li>
+<li>TRUSTEDPATHS: the AggioCad folder added when the mode is on
+  (<code>Agl:DeveloperTrust</code>), never removed</li>
 <li>Agl-Diagnostics: <code>dg:agl-developer</code></li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/98">#98</a> Add AGENTS.md for every AI model</h3>
 <ul>
-<li>AGENTS.md: the entry point of every AI model (what the repository is, what to read, the checks); CLAUDE.md only imports it</li>
+<li>AGENTS.md: the entry point of every AI model (what the repository is, what to
+  read, the checks); CLAUDE.md only imports it</li>
 <li>BuildSite.py writes the AGENTS.md and CLAUDE.md of AggioCad.docs</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/95">#95</a> Name the product AggioCad in the conventions and old What's New</h3>
 <ul>
-<li>Conventions, What's New 1.0 to 2.1 and the Agl-WhatsNew pages: AggioCad is the product, DynALisp only the module</li>
+<li>Conventions, What's New 1.0 to 2.1 and the Agl-WhatsNew pages: AggioCad is the
+  product, DynALisp only the module</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/99">#99</a> Name the plot styles and templates Agl</h3>
 <ul>
-<li><code>AggioCad *.ctb</code> -&gt; <code>Agl *.ctb</code> (with their PDFs), <code>AggioCad ... .dwt</code> -&gt; <code>Agl ... .dwt</code></li>
+<li><code>AggioCad *.ctb</code> -&gt; <code>Agl *.ctb</code> (with their PDFs), <code>AggioCad ... .dwt</code> -&gt;
+  <code>Agl ... .dwt</code></li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/96">#96</a> Rename the inner names of the host to AggioCad</h3>
 <ul>
-<li>.NET plugins: assemblies and namespaces <code>AggioCad.*</code> (a window naming <code>DynALisp.Windows</code> is still read)</li>
-<li>Renamed, the former name still read: look AggioCad Dark, Saved settings, profile, project folder, XData <code>AGGIOCAD</code>, dictionary <code>agl-layer</code></li>
-<li>Host globals <code>*dyl:*</code> -&gt; <code>*agl:*</code> (path variables keep a <code>*dyl:</code> alias), <code>MAJ:*</code> -&gt; <code>*agl:prep*</code>, window prefix <code>agl:</code></li>
+<li>.NET plugins: assemblies and namespaces <code>AggioCad.*</code> (a window naming
+  <code>DynALisp.Windows</code> is still read)</li>
+<li>Renamed, the former name still read: look AggioCad Dark, Saved settings,
+  profile, project folder, XData <code>AGGIOCAD</code>, dictionary <code>agl-layer</code></li>
+<li>Host globals <code>*dyl:*</code> -&gt; <code>*agl:*</code> (path variables keep a <code>*dyl:</code> alias),
+  <code>MAJ:*</code> -&gt; <code>*agl:prep*</code>, window prefix <code>agl:</code></li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/92">#92</a> Separate the AggioCad host from the DynALisp module</h3>
 <ul>
-<li>Conventions/Modules.md: what the host and a module are, the host API, the manifest, a ribbon tab per module</li>
-<li><code>Installer/Check/Boundary.py</code>: finds the crossings between host and modules (102 at the start, 0 at the end, <code>Boundary.txt</code>)</li>
-<li>Host API: 32 functions under <code>Agl:</code> (<code>Agl:WinShow</code>, <code>Agl:UserFile</code>...), their former names kept as aliases for the user's modules</li>
-<li>Manifests: <code>Module.csv</code> of each module (<code>Agl:ModulesRead</code>); a module needing a later host API is not loaded</li>
-<li>Files: the Apps, Remote, Res and docs of the host move to <code>Contents\Resources</code>; user copies at the former paths still read (<code>*agl:moved*</code>)</li>
-<li>Docs: an index for the host and one per module; BuildDocs.py and BuildSite.py know the host as the module <code>AggioCad</code></li>
-<li>Names: host functions <code>Agl:</code> (206 in the MNL, 47 in the plugins), host commands <code>Agl-*</code> (301 files, <code>git mv</code> first); aliases, Load values and window places carried over</li>
-<li>Ribbon: a tab per module (<code>DynALispModule.cuix</code>); Layer Transfer moves to the host</li>
-<li><code>dynalisp.mnl</code> -&gt; <code>AggioCad.mnl</code>, <code>DynALisp.cuix</code> -&gt; <code>AggioCad.cuix</code> (menu group <code>DYNALISP</code> and UIDs <code>RBN_DYL_*</code> kept); <code>Agl:MenuLoad</code> reloads the CUIx when missing</li>
-<li>The host speaks AggioCad: messages, Agl-Diagnostics (<code>Pst-DiagnosticsAggioCad</code>), temporary files, beacon <code>AGLB.txt</code></li>
+<li>Conventions/Modules.md: what the host and a module are, the host API, the
+  manifest, a ribbon tab per module</li>
+<li><code>Installer/Check/Boundary.py</code>: finds the crossings between host and modules
+  (102 at the start, 0 at the end, <code>Boundary.txt</code>)</li>
+<li>Host API: 32 functions under <code>Agl:</code> (<code>Agl:WinShow</code>, <code>Agl:UserFile</code>...), their
+  former names kept as aliases for the user's modules</li>
+<li>Manifests: <code>Module.csv</code> of each module (<code>Agl:ModulesRead</code>); a module needing a
+  later host API is not loaded</li>
+<li>Files: the Apps, Remote, Res and docs of the host move to
+  <code>Contents\Resources</code>; user copies at the former paths still read
+  (<code>*agl:moved*</code>)</li>
+<li>Docs: an index for the host and one per module; BuildDocs.py and BuildSite.py
+  know the host as the module <code>AggioCad</code></li>
+<li>Names: host functions <code>Agl:</code> (206 in the MNL, 47 in the plugins), host
+  commands <code>Agl-*</code> (301 files, <code>git mv</code> first); aliases, Load values and window
+  places carried over</li>
+<li>Ribbon: a tab per module (<code>DynALispModule.cuix</code>); Layer Transfer moves to the
+  host</li>
+<li><code>dynalisp.mnl</code> -&gt; <code>AggioCad.mnl</code>, <code>DynALisp.cuix</code> -&gt; <code>AggioCad.cuix</code> (menu
+  group <code>DYNALISP</code> and UIDs <code>RBN_DYL_*</code> kept); <code>Agl:MenuLoad</code> reloads the CUIx
+  when missing</li>
+<li>The host speaks AggioCad: messages, Agl-Diagnostics
+  (<code>Pst-DiagnosticsAggioCad</code>), temporary files, beacon <code>AGLB.txt</code></li>
 </ul>
 <h2><a href="https://github.com/Aggio-Labs/AggioCad/releases/tag/v2.2">2.2</a> <span class="date">2026-12-10</span></h2>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/94">#94</a> Build the setup with the pages checked out in CRLF</h3>
 <ul>
-<li>BuildDocs.py: the section of a window shown on its program's page is joined with the line end of the page, so <code>--check</code> passes on Windows (CRLF checkout) as on Linux</li>
+<li>BuildDocs.py: the section of a window shown on its program's page is joined
+  with the line end of the page, so <code>--check</code> passes on Windows (CRLF checkout)
+  as on Linux</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/93">#93</a> Release AggioCad 2.2</h3>
 <ul>
 <li>PackageContents.xml: AppVersion 2.2</li>
-<li>CHANGELOG.md, CHANGELOG.fr.md, CHANGELOG.dev.md: Next becomes 2.2; What's New sorted newest first in each kind, the fix of #67 added</li>
-<li>Make Layers (Dyl-LayerMake): a quoted cell of a layer list called <code>Local&gt;&gt;LM:csv-replacequotes</code>, never defined; now <code>Remote&gt;&gt;LM:csv-replacequotes</code> of Dyl-Basics</li>
-<li>gileCAD: <code>Remote&gt;&gt;gc:truncIf</code> called itself as <code>Remote&gt;&gt;gc:Trunctf</code> (a typo of the rename)</li>
-<li>Setup: the uninstall also removes <code>%TEMP%\DynALisp</code>, where DynALisp 2.1 downloaded its updates</li>
+<li>CHANGELOG.md, CHANGELOG.fr.md, CHANGELOG.dev.md: Next becomes 2.2; What's New
+  sorted newest first in each kind, the fix of #67 added</li>
+<li>Make Layers (Dyl-LayerMake): a quoted cell of a layer list called
+  <code>Local&gt;&gt;LM:csv-replacequotes</code>, never defined; now
+  <code>Remote&gt;&gt;LM:csv-replacequotes</code> of Dyl-Basics</li>
+<li>gileCAD: <code>Remote&gt;&gt;gc:truncIf</code> called itself as <code>Remote&gt;&gt;gc:Trunctf</code> (a typo of
+  the rename)</li>
+<li>Setup: the uninstall also removes <code>%TEMP%\DynALisp</code>, where DynALisp 2.1
+  downloaded its updates</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/90">#90</a> Set the default mortar hatch to 2, without a border</h3>
 <ul>
-<li>Res\HatchPresets.csv: Mortar (<code>hp-Mortar</code>, GENERAL_STIPPLE, metric) at 2 instead of 6 (<code>*hp:defaults*</code> too), <code>NoBorder</code> 1</li>
-<li>Res\QuickDraw.csv: the Quick Draw preset Mortar (<code>qd-Mortar</code>) without a border (<code>NoBorder</code> 1)</li>
+<li>Res\HatchPresets.csv: Mortar (<code>hp-Mortar</code>, GENERAL_STIPPLE, metric) at 2
+  instead of 6 (<code>*hp:defaults*</code> too), <code>NoBorder</code> 1</li>
+<li>Res\QuickDraw.csv: the Quick Draw preset Mortar (<code>qd-Mortar</code>) without a border
+  (<code>NoBorder</code> 1)</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/89">#89</a> Ask before replacing the border with Pick, Select and Replace</h3>
 <ul>
-<li>Quick Draw (Dyl-QuickDraw): Pick, Select and Replace never add the border of the preset; <code>Dyl:QuickDrawBorderAsk</code> asks whether it replaces the existing border</li>
-<li>Quick Draw: Yes erases the existing border (<code>Dyl:QuickDrawBorderOld</code>, <code>Dyl:QuickDrawBorderRenew</code>) and draws it again, phased by Auto-phase</li>
-<li>Quick Draw: Pick hatches with the points picked in <code>-HATCH</code> itself (<code>Dyl:QuickDrawPick</code>), not the polylines of <code>-BOUNDARY</code></li>
-<li>Quick Draw: Replace recreates the boundary of each hatch (<code>Dyl:QuickDrawReplaceBorder</code>, <code>-HATCHEDIT</code> recreate Boundary)</li>
-<li>Remote&gt;&gt;Dyl:MaterialHatchAt: outlines kept without border (<code>mt:keepouts</code>) stay on their layer</li>
+<li>Quick Draw (Dyl-QuickDraw): Pick, Select and Replace never add the border of
+  the preset; <code>Dyl:QuickDrawBorderAsk</code> asks whether it replaces the existing
+  border</li>
+<li>Quick Draw: Yes erases the existing border (<code>Dyl:QuickDrawBorderOld</code>,
+  <code>Dyl:QuickDrawBorderRenew</code>) and draws it again, phased by Auto-phase</li>
+<li>Quick Draw: Pick hatches with the points picked in <code>-HATCH</code> itself
+  (<code>Dyl:QuickDrawPick</code>), not the polylines of <code>-BOUNDARY</code></li>
+<li>Quick Draw: Replace recreates the boundary of each hatch
+  (<code>Dyl:QuickDrawReplaceBorder</code>, <code>-HATCHEDIT</code> recreate Boundary)</li>
+<li>Remote&gt;&gt;Dyl:MaterialHatchAt: outlines kept without border (<code>mt:keepouts</code>) stay
+  on their layer</li>
 <li>Conventions: Presets And Materials (Pick, Select and Replace and the border)</li>
-<li>Quick Draw, Quick Shape: a layer off or frozen is asked about (<code>Remote&gt;&gt;Dyl:LayerKeyAskHidden</code>: Yes / No / Phase), not turned on silently</li>
-<li>Theme.xaml (<code>Dyl.Search</code>): the caret where the hint starts (Padding applied twice), the hint hidden while the box has the caret</li>
-<li>Gallery.cs: the search box has the keyboard focus as the window opens (<code>FocusSearch</code>); DynALisp.Windows.dll built again (.NET 8 and 10)</li>
-<li>Gallery, Quick Shape tab: each tile shows its shape (<code>Dyl:QuickShapeGeomSpec</code>, read with ObjectDBX; <code>G</code> part of a spec in Hatch.cs)</li>
+<li>Quick Draw, Quick Shape: a layer off or frozen is asked about
+  (<code>Remote&gt;&gt;Dyl:LayerKeyAskHidden</code>: Yes / No / Phase), not turned on silently</li>
+<li>Theme.xaml (<code>Dyl.Search</code>): the caret where the hint starts (Padding applied
+  twice), the hint hidden while the box has the caret</li>
+<li>Gallery.cs: the search box has the keyboard focus as the window opens
+  (<code>FocusSearch</code>); DynALisp.Windows.dll built again (.NET 8 and 10)</li>
+<li>Gallery, Quick Shape tab: each tile shows its shape (<code>Dyl:QuickShapeGeomSpec</code>,
+  read with ObjectDBX; <code>G</code> part of a spec in Hatch.cs)</li>
 </ul>
-<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/87">#87</a> Gallery with Quick Draw and Quick Shape tabs, Scale and Sort lists, ribbon simplified</h3>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/87">#87</a> Gallery with Quick Draw and Quick Shape tabs, Scale and Sort lists</h3>
 <ul>
-<li>Gallery (Dyl-QuickDrawGallery): Scale list; previews made at a probe drawing scale (<code>*mt:drawscaleat*</code>), rescaled in C# (<code>HatchTile.DrawScale</code>)</li>
-<li>Gallery: Quick Draw and Quick Shape tabs, two <code>dyl:Gallery</code> in one window switched by pills (<code>tqd</code>/<code>tqs</code>, <code>Win.VisibleBy</code>); title AggioCad - Gallery</li>
-<li>Gallery.cs: <code>DrawOnClick</code> (a tile clicked draws), <code>Scale</code>, <code>Sort</code> (Recent, Name, Type, in the window itself)</li>
-<li>Quick Shape: presets drawn last kept for the session (<code>*qs:recent*</code>, <code>Dyl:QuickShapeRecentAdd</code>)</li>
-<li>Ribbon: Draw panel down to Gallery and Manager (<code>IN_GALLERY_MANAGER</code> of <code>BuildRibbon.py</code>); AggioCad panel at the left end</li>
-<li>Conventions: Windows (the tabs of the Gallery) and Ribbon (two buttons, AggioCad panel first)</li>
+<li>Gallery (Dyl-QuickDrawGallery): Scale list; previews made at a probe drawing
+  scale (<code>*mt:drawscaleat*</code>), rescaled in C# (<code>HatchTile.DrawScale</code>)</li>
+<li>Gallery: Quick Draw and Quick Shape tabs, two <code>dyl:Gallery</code> in one window
+  switched by pills (<code>tqd</code>/<code>tqs</code>, <code>Win.VisibleBy</code>); title AggioCad - Gallery</li>
+<li>Gallery.cs: <code>DrawOnClick</code> (a tile clicked draws), <code>Scale</code>, <code>Sort</code> (Recent,
+  Name, Type, in the window itself)</li>
+<li>Quick Shape: presets drawn last kept for the session (<code>*qs:recent*</code>,
+  <code>Dyl:QuickShapeRecentAdd</code>)</li>
+<li>Ribbon: Draw panel down to Gallery and Manager (<code>IN_GALLERY_MANAGER</code> of
+  <code>BuildRibbon.py</code>); AggioCad panel at the left end</li>
+<li>Conventions: Windows (the tabs of the Gallery) and Ribbon (two buttons,
+  AggioCad panel first)</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/88">#88</a> Name the product AggioCad in the docs, switch sets from the column</h3>
 <ul>
-<li>Docs pages (User Guide and Developer docs, EN and FR): "DynALisp" as the product becomes "AggioCad"; the module and the technical names keep DynALisp</li>
-<li>README, README of AggioCad.docs, What's New: no "formerly DynALisp", no note on the name</li>
-<li>Docs website: the User Guide | Developers switch moves from the header to the top of the navigation column</li>
-<li>Docs website: What's New moves from the header to the foot of the column, above the Licence</li>
-<li>Docs website: the two homes built alike (banner, two buttons, search box, modules), no lead text or tiles</li>
-<li>Docs website: README.md becomes the Read me page of the Developer docs (<code>dev/readme.html</code>)</li>
-<li>Docs website: What's New for Developers, written from <code>CHANGELOG.dev.md</code> (new), kept by each pull request; 1.1 to 2.1 filled in once from git</li>
+<li>Docs pages (User Guide and Developer docs, EN and FR): "DynALisp" as the
+  product becomes "AggioCad"; the module and the technical names keep DynALisp</li>
+<li>README, README of AggioCad.docs, What's New: no "formerly DynALisp", no note
+  on the name</li>
+<li>Docs website: the User Guide | Developers switch moves from the header to the
+  top of the navigation column</li>
+<li>Docs website: What's New moves from the header to the foot of the column,
+  above the Licence</li>
+<li>Docs website: the two homes built alike (banner, two buttons, search box,
+  modules), no lead text or tiles</li>
+<li>Docs website: README.md becomes the Read me page of the Developer docs
+  (<code>dev/readme.html</code>)</li>
+<li>Docs website: What's New for Developers, written from <code>CHANGELOG.dev.md</code>
+  (new), kept by each pull request; 1.1 to 2.1 filled in once from git</li>
 <li>docs.css: page titles smaller (60 px at most, from 88)</li>
-<li>Docs website: the column groups the modules under a Modules section, a sub-section each (DynALisp, LeeMac), in both sets</li>
-<li>Conventions: Docs and Versions And Updates say how the column, the homes and this file work</li>
+<li>Docs website: the column groups the modules under a Modules section, a
+  sub-section each (DynALisp, LeeMac), in both sets</li>
+<li>Conventions: Docs and Versions And Updates say how the column, the homes and
+  this file work</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/86">#86</a> Use the origami ag logo of AggioCad</h3>
 <ul>
