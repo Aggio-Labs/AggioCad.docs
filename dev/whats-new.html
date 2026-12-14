@@ -21,6 +21,16 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/113">#113</a> Fix the lineweights of multileader blocks and during a plot</h3>
+<ul>
+<li>Scaled lineweights: the idle check waits during a plot or its preview
+  (<code>BeginPlot</code> to <code>EndPlot</code>) and while a command runs</li>
+<li>Multileader block content: <code>Context</code> frame of <code>MLeader</code> (layer, block
+  colour, content scale counted when the transform lacks it, <code>Wide.Lack</code>)</li>
+<li>The overrules are added to the classes <code>Hatch</code> (Wide) and <code>MLeader</code>
+  (Context): <code>IsApplicable</code> named them, but only <code>Curve</code> and <code>BlockReference</code>
+  were registered</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/112">#112</a> Fix leaders, annotative objects and plot preview in Display colors</h3>
 <ul>
 <li>Display colors: a <code>Leader</code> (its lines ByBlock) drawn in parts by <code>Parts</code></li>
