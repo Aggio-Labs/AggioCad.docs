@@ -21,6 +21,15 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/110">#110</a> Declare the variables the Lisp functions leak</h3>
+<ul>
+<li>Check: <code>Installer/Check/Lisp.py</code> lists the variables set without being
+  declared, <code>Lisp.txt</code> those set on purpose for another function</li>
+<li>Lisp: the child commands and workers of DrawingScale, Layer Filter, Layer
+  Groups, Make Layers, Layer Transfer and <code>Agl:load</code> declare what they set</li>
+<li>Make Layers: <code>Local&gt;&gt;getMatching</code> gives back "Yes", so the stack, the
+  discipline and the major group are asked</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/108">#108</a> Give the C# plugins their culture</h3>
 <ul>
 <li>Plugins: numbers and dates for files, the Lisp and reports are invariant,
