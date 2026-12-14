@@ -21,19 +21,23 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
-<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/108">#108</a> Give the C# plugins their culture</h3>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/101">#101</a> Show lineweights at their plotted width for the drawing scale</h3>
 <ul>
-<li>Plugins: numbers and dates for files, the Lisp and reports are invariant,
-  text compares ordinal (CA1305, CA1307, CA1310), the tests too</li>
-<li>Build: <code>Installer/Analyzers.globalconfig</code> makes these rules errors for every
-  project of <code>Installer</code> (<code>Directory.Build.props</code>)</li>
-</ul>
-<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/109">#109</a> Fix the other C# warnings that hide a defect</h3>
-<ul>
-<li>Plugins: the results of the Win32 calls and <code>TryParse</code> are checked or
-  discarded with a reason (CA1806), <code>checked</code> pointers (CA2020)</li>
-<li>Code: <code>Assembly.DrawScale</code> is <code>PaperScale</code>, <code>Start.Measure</code> is
-  <code>MeasureShown</code>; SHA1 kept with its reason (CA5350)</li>
+<li>New host plugin <code>AggioCad.Lineweights.dll</code> (<code>Installer\Lineweights</code>, .NET 8
+  and .NET 10, PackageContents components <em>Lineweights</em>): the <code>DrawableOverrule</code>
+  <code>Wide</code> on curves and hatches draws a wide in-memory polyline in <code>ViewportDraw</code>
+  (lineweight mm in paper units x CANNOSCALE, or x the viewport scale, divided
+  by the block scale); native while plotting and out of 2D Wireframe</li>
+<li><code>Context</code> overrule of BlockReference and Dimension: a <code>[ThreadStatic]</code> stack
+  of the resolved layer, colour, lineweight and plot style (layer 0 floats,
+  ByBlock from the insert)</li>
+<li>CTB/STB reader <code>Installer\Lineweights\Core</code> (<code>PlotStyleTable</code>, <code>Widths</code>), 11
+  xunit tests, workflow <code>lineweights.yml</code></li>
+<li>Lisp <code>Agl:ScaledLineweights</code> (status, <code>"Apply"</code>, <code>"Explain" handle</code>);
+  Assistant read tool <code>explain_lineweights</code></li>
+<li>Setting <code>DynalispScaledLineweights</code> (<code>Object</code>, <code>PlotStyle</code>), popup <code>slw</code> of
+  the Display window (<code>Settings.cs</code>, slot 24 of <code>Agl:SetApply</code>, its line in
+  <code>Witness\Kept\Settings.txt</code>); check <code>dg:agl-lineweights</code> in Agl-Diagnostics</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/107">#107</a> Keep the tags and the ruleset bypass in the Git rules of AggioCad</h3>
 <ul>
