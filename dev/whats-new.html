@@ -41,6 +41,25 @@
 <li>Regenerates only when a width changes (<code>State.Refresh</code> when idle), never on
   a switch between the Model tab and a layout</li>
 </ul>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/100">#100</a> Show objects in the colour of a mode (Display colors)</h3>
+<ul>
+<li>New host plugin <code>AggioCad.DisplayColors.dll</code> (<code>Installer\DisplayColors</code>, .NET
+  8 and .NET 10, PackageContents <em>DisplayColors</em>): <code>Paints</code> overrule of
+  <code>Entity</code> sets the traits colour (<code>Core\Modes.cs</code>, xunit tests, workflow
+  <code>displaycolors.yml</code>); Lisp <code>Agl:DisplayColors</code> (status, <code>"Apply"</code>)</li>
+<li>Setting <code>DynalispDisplayColors</code> (<code>PlotStyle</code>, <code>Designator</code>, <code>MajorGroup</code>,
+  <code>Phase</code>), popup <code>dcl</code> (slot 25) and toggle <code>dcn</code> (slot 26, non-plotting
+  layers kept); colours in <code>Res\DisplayColors.csv</code>, edited in
+  <code>Agl-Settings-DisplayColors.xaml</code></li>
+<li><code>PlotStyle</code>: the pen of the .ctb/.stb of the layout, read by <code>PlotStyles.cs</code>
+  of <code>Installer\Lineweights\Core</code> (now with <code>mode_color</code>, <code>screen</code>...)</li>
+<li><code>Context</code> overrule of block references and dimensions resolves layer 0 and
+  ByBlock; <code>Parts</code> draws Mtexts as copies, multileaders and tables exploded</li>
+<li>State read for the drawing and its xrefs on the main thread when idle, never
+  from a draw</li>
+<li>Windows engine: <code>agl:Win.PickColor</code> opens the colour window of AutoCAD</li>
+<li>Model space backgrounds Dark gray and Dark blue (<code>*ec:colors*</code>)</li>
+</ul>
 <h2><a href="https://github.com/Aggio-Labs/AggioCad/releases/tag/v2.3">2.3</a> <span class="date">2026-12-14</span></h2>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/102">#102</a> Release AggioCad 2.3</h3>
 <ul>
