@@ -47,11 +47,19 @@
   name (<code>Core\Modes.cs</code>, 30 xunit tests, workflow <code>displaycolors.yml</code>), layer 0
   in a block ByBlock, nothing while plotting; Lisp <code>Agl:DisplayColors</code> (status,
   <code>"Apply"</code>)</li>
-<li>Setting <code>DynalispDisplayColors</code> (<code>BlackWhite</code>, <code>Designator</code>, <code>MajorGroup</code>,
-  <code>Phase</code>), popup <code>dcl</code> of the Display window (<code>Settings.cs</code>, slot 25 of
-  <code>Agl:SetApply</code>, its lines in <code>Witness\Kept\Settings.txt</code>); colours in
-  <code>Res\DisplayColors.csv</code> (<code>Mode,Code,Color</code>), edited in
-  <code>Agl-Settings-DisplayColors.xaml</code> (<code>SettingsColors.cs</code>)</li>
+<li>Setting <code>DynalispDisplayColors</code> (<code>PlotStyle</code>, <code>Designator</code>, <code>MajorGroup</code>,
+  <code>Phase</code>; <code>BlackWhite</code> read as <code>PlotStyle</code>), popup <code>dcl</code> of the Display window
+  (<code>Settings.cs</code>, slot 25 of <code>Agl:SetApply</code>, its lines in
+  <code>Witness\Kept\Settings.txt</code>); colours in <code>Res\DisplayColors.csv</code>
+  (<code>Mode,Code,Color</code>), edited in <code>Agl-Settings-DisplayColors.xaml</code>
+  (<code>SettingsColors.cs</code>), with its toggle <code>dcn</code> (<code>DynalispDisplayColorsNoPlot</code>,
+  slot 26: non-plotting layers keep their colours)</li>
+<li><code>PlotStyle</code>: the pen of the .ctb/.stb of the layout (<code>Modes.Plotted</code>:
+  grayscale, screen, black in colour 7), read by <code>PlotStyles.cs</code> of
+  <code>Installer\Lineweights\Core</code> (now reads <code>color</code>, <code>mode_color</code>, <code>color_policy</code>,
+  <code>screen</code>), compiled in</li>
+<li>Mtext with colour codes, multileaders and tables drawn in parts in <code>WorldDraw</code>
+  (an Mtext copy without its codes, the others exploded)</li>
 <li>Windows engine: <code>agl:Win.PickColor</code> opens the colour window of AutoCAD
   (<code>Session.ColorPicker</code>, given by <code>Bridge.PickColor</code>); <code>agl:Aci.Converter</code>
   reads <code>r,g,b</code>; a sub-window cancelled gives its rows back; the colour swatch
