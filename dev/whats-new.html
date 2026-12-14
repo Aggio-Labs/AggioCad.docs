@@ -21,52 +21,11 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
-<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/101">#101</a> Show lineweights at their plotted width for the drawing scale</h3>
+<h2><a href="https://github.com/Aggio-Labs/AggioCad/releases/tag/v2.3">2.3</a> <span class="date">2026-12-14</span></h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/102">#102</a> Release AggioCad 2.3</h3>
 <ul>
-<li>New host plugin <code>AggioCad.Lineweights.dll</code> (<code>Installer\Lineweights</code>, .NET 8
-  and .NET 10, PackageContents components <em>Lineweights</em>): the <code>DrawableOverrule</code>
-  <code>Wide</code> on curves and hatches draws a wide in-memory polyline in <code>ViewportDraw</code>
-  (lineweight mm in paper units x CANNOSCALE, or x the viewport scale, divided
-  by the block scale); native while plotting and out of 2D Wireframe</li>
-<li><code>Context</code> overrule of BlockReference and Dimension: a <code>[ThreadStatic]</code> stack
-  of the resolved layer, colour, lineweight and plot style (layer 0 floats,
-  ByBlock from the insert)</li>
-<li>CTB/STB reader <code>Installer\Lineweights\Core</code> (<code>PlotStyleTable</code>, <code>Widths</code>), 11
-  xunit tests, workflow <code>lineweights.yml</code></li>
-<li>Lisp <code>Agl:ScaledLineweights</code> (status, <code>"Apply"</code>, <code>"Explain" handle</code>);
-  Assistant read tool <code>explain_lineweights</code></li>
-<li>Setting <code>DynalispScaledLineweights</code> (<code>Object</code>, <code>PlotStyle</code>), popup <code>slw</code> of
-  the Display window (<code>Settings.cs</code>, slot 24 of <code>Agl:SetApply</code>, its line in
-  <code>Witness\Kept\Settings.txt</code>); check <code>dg:agl-lineweights</code> in Agl-Diagnostics</li>
-</ul>
-<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/100">#100</a> Show objects in the colour of a mode (Display colors)</h3>
-<ul>
-<li>New host plugin <code>AggioCad.DisplayColors.dll</code> (<code>Installer\DisplayColors</code>, .NET
-  8 and .NET 10, PackageContents components <em>DisplayColors</em>): a
-  <code>DrawableOverrule</code> of <code>Entity</code> sets the colour of the traits from the layer
-  name (<code>Core\Modes.cs</code>, 30 xunit tests, workflow <code>displaycolors.yml</code>), layer 0
-  in a block ByBlock, nothing while plotting; Lisp <code>Agl:DisplayColors</code> (status,
-  <code>"Apply"</code>)</li>
-<li>Setting <code>DynalispDisplayColors</code> (<code>PlotStyle</code>, <code>Designator</code>, <code>MajorGroup</code>,
-  <code>Phase</code>; <code>BlackWhite</code> read as <code>PlotStyle</code>), popup <code>dcl</code> of the Display window
-  (<code>Settings.cs</code>, slot 25 of <code>Agl:SetApply</code>, its lines in
-  <code>Witness\Kept\Settings.txt</code>); colours in <code>Res\DisplayColors.csv</code>
-  (<code>Mode,Code,Color</code>), edited in <code>Agl-Settings-DisplayColors.xaml</code>
-  (<code>SettingsColors.cs</code>), with its toggle <code>dcn</code> (<code>DynalispDisplayColorsNoPlot</code>,
-  slot 26: non-plotting layers keep their colours)</li>
-<li><code>PlotStyle</code>: the pen of the .ctb/.stb of the layout (<code>Modes.Plotted</code>:
-  grayscale, screen, black in colour 7), read by <code>PlotStyles.cs</code> of
-  <code>Installer\Lineweights\Core</code> (now reads <code>color</code>, <code>mode_color</code>, <code>color_policy</code>,
-  <code>screen</code>), compiled in</li>
-<li>Mtext with colour codes, multileaders and tables drawn in parts in <code>WorldDraw</code>
-  (an Mtext copy without its codes, the others exploded)</li>
-<li>Windows engine: <code>agl:Win.PickColor</code> opens the colour window of AutoCAD
-  (<code>Session.ColorPicker</code>, given by <code>Bridge.PickColor</code>); <code>agl:Aci.Converter</code>
-  reads <code>r,g,b</code>; a sub-window cancelled gives its rows back; the colour swatch
-  of Layer Keys shown again (a fixed width)</li>
-<li>Check <code>dg:agl-displaycolors</code> in Agl-Diagnostics (Interface)</li>
-<li>Model space backgrounds Dark gray (#282828) and Dark blue (#142D50) in
-<code>*ec:colors*</code> (<code>Agl-EnvColor.lsp</code>) and <code>Settings.ModelColors</code></li>
+<li>Version 2.3: AppVersion, <code>## 2.3 - 2026-12-14</code> in the three CHANGELOGs</li>
+<li><code>docs.yml</code>: the docs website is published from <code>main</code> only again</li>
 </ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/111">#111</a> Fix the HTML and Python errors</h3>
 <ul>
