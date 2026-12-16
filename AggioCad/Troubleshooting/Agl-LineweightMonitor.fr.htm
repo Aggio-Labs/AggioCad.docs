@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Moniteur d'épaisseurs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.fr.html" title="Accueil"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Outils</a>
+        <nav class="lang" aria-label="Language"><a href="Agl-LineweightMonitor.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.fr.htm">AggioCad</a><span>/</span><a href="../index.fr.htm#depannage-troubleshooting">Dépannage</a></p>
+<h1>Moniteur d'épaisseurs (Lineweight Monitor)</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Commande</td>
+<td><span class="fixw">Agl-LineweightMonitor</span></td>
+</tr>
+<tr>
+<td>Alias par défaut</td>
+<td><span class="fixw alias">LWM</span></td>
+</tr>
+</table>
+</div>
+<h2>Description du programme</h2>
+<p>Une ligne paraît trop épaisse, trop fine ou de la mauvaise couleur ? Passez le curseur dessus : une petite boîte suit le curseur et montre comment elle est réglée et ce avec quoi elle est affichée, pour voir tout de suite d'où viennent sa largeur et sa couleur.</p>
+<!-- picture: images/Agl-LineweightMonitor-use.gif -->
+<h2>Utilisation</h2>
+<div class="spacedbullets">
+<ol>
+<li>Tapez <span class="fixw">LWM</span>, ou cliquez sur <em>Moniteur d'épaisseurs</em> dans le groupe de fonctions Dépannage du ruban.</li>
+<li>Passez le curseur sur les objets, sans commande en cours : la boîte montre aussitôt l'objet sous le curseur.</li>
+<li>Lisez chaque propriété telle qu'elle est réglée sur l'objet, puis, après <span class="fixw">&gt;</span>, la valeur qu'elle prend (DuCalque, DuBloc, calque 0 d'un bloc).</li>
+<li>Appuyez sur Échap, ou tapez <span class="fixw">LWM</span> de nouveau, pour l'éteindre.</li>
+</ol>
+</div>
+<h2>La boîte</h2>
+<div class="spacedbullets">
+<ul>
+<li><strong>Pastille</strong> &ndash; la couleur dans laquelle l'objet est affiché.</li>
+<li><strong>Première ligne</strong> &ndash; le type d'objet, et les blocs ou xréfs où il se trouve.</li>
+<li><strong>Layer</strong> &ndash; son calque ; dans un bloc, un objet sur le calque 0 montre le calque du bloc qu'il prend.</li>
+<li><strong>Color, Linetype, Lineweight, Transparency</strong> &ndash; tels que réglés, puis tels que résolus. <strong>Plot style</strong> aussi dans un dessin à styles de tracé nommés.</li>
+<li><strong>Pen</strong> &ndash; avec Scaled lineweights sur Plot style : l'épaisseur de la plume de la table de styles de tracé, ou le fait que la plume prend l'épaisseur de l'objet.</li>
+<li><strong>Shown</strong> &ndash; la largeur à laquelle il est dessiné à l'écran, en unités du dessin, et l'échelle ; ou pourquoi AutoCAD l'affiche lui-même (un remplissage, une polyligne qui a sa propre largeur, Scaled lineweights éteint).</li>
+<li><strong>Shown in</strong> &ndash; avec Display colors actif : la couleur dans laquelle il est affiché, et le mode.</li>
+</ul>
+</div>
+<h2>Fonctionne avec</h2>
+<div class="spacedbullets">
+<ul>
+<li><a href="../Plugins/ScaledLineweights.fr.htm">Épaisseurs à l'échelle</a> &ndash; la plume et la largeur affichée.</li>
+<li><a href="../Plugins/DisplayColors.fr.htm">Couleurs d'affichage</a> &ndash; la couleur affichée.</li>
+<li><a href="../Core/Agl-Settings.fr.htm#display">Paramètres</a> &ndash; où les deux se choisissent, dans la fenêtre Display.</li>
+</ul>
+</div>
+<h2>Bon à savoir</h2>
+<div class="spacedbullets">
+<ul>
+<li>Il reste allumé jusqu'à ce que vous appuyiez sur Échap, l'éteigniez ou fermiez AutoCAD, dans tous les dessins.</li>
+<li>Pendant qu'il est allumé, l'info-bulle d'AutoCAD qui apparaît environ une seconde après le survol d'un objet (info-bulle de survol) est éteinte, pour ne pas cacher la boîte. Elle revient comme avant quand le moniteur s'éteint.</li>
+<li>Il fonctionne sans Scaled lineweights ni Display colors : les propriétés sont toujours montrées.</li>
+<li>Rien n'est changé dans le dessin.</li>
+</ul>
+</div>
+<h2>Limitations connues</h2>
+<div class="spacedbullets">
+<ul>
+<li>Une cote ou un multirepère est montré comme un seul objet : les lignes qu'il contient gardent leurs propres épaisseurs.</li>
+<li>Pas de boîte pendant qu'une commande est en cours.</li>
+</ul>
+</div>
+    </div>
+
+    <nav id="nav" aria-label="Outils">
+    <a class="space" href="../../dev/AggioCad/Troubleshooting/Agl-LineweightMonitor.htm">Docs d&eacute;veloppeur &rarr;</a>
+    <a class="mod" href="../index.fr.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Bases</p>
+    <details><summary>Noyau</summary><ul>
+    <li><a href="../Core/Agl-Settings.fr.htm">Paramètres</a></li>
+    <li><a href="../Core/Agl-Suite.fr.htm">Suite de démarrage</a></li>
+    <li><a href="../Core/Agl-Info.fr.htm">Info et fichiers utilisateur</a></li>
+    <li class="window"><a href="../Core/Agl-WhatsNew.fr.htm">What's New</a></li>
+    <li><a href="../Core/Agl-StartPage.fr.htm">Page de démarrage</a></li>
+    <li class="window"><a href="../Core/Agl-StartPagePreview.fr.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Modules d&#x27;extension</summary><ul>
+    <li><a href="../Plugins/Ribbon.fr.htm">Ruban</a></li>
+    <li><a href="../Plugins/AssistantExtension.fr.htm">Extension de l'Assistant</a></li>
+    <li><a href="../Plugins/CleanStartup.fr.htm">Démarrage épuré</a></li>
+    <li><a href="../Plugins/SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
+    <li><a href="../Plugins/ConvertedUnits.fr.htm">Unités converties</a></li>
+    <li><a href="../Plugins/ScaledLineweights.fr.htm">Épaisseurs à l'échelle</a></li>
+    <li><a href="../Plugins/DisplayColors.fr.htm">Couleurs d'affichage</a></li>
+    <li><a href="../Plugins/Core.fr.htm">Cœur</a></li>
+    <li><a href="../Plugins/Windows.fr.htm">Fenêtres</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
+    </ul></details>
+    <p class="sec">Outils</p>
+    <details><summary>Analyse</summary><ul>
+    <li><a href="../Analysis/Agl-Simulation.fr.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Agl-SimulationMonths.fr.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Dessin</summary><ul>
+    <li><a href="../Draw/Agl-HatchPresets.fr.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Agl-Manager.fr.htm">Manager</a></li>
+    <li><a href="../Draw/Agl-Materials.fr.htm">Materials</a></li>
+    <li><a href="../Draw/Agl-QuickDraw.fr.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Agl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-PresetGroups.fr.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Agl-Gallery.fr.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Agl-QuickShape.fr.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Agl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details><summary>Calques</summary><ul>
+    <li><a href="../Layer/Agl-DrawOrder.fr.htm">Draw Order</a></li>
+    <li><a href="../Layer/Agl-LayerKeys.fr.htm">Layer Keys</a></li>
+    <li><a href="../Layer/Agl-LayerPhase.fr.htm">Layer Phase</a></li>
+    <li><a href="../Layer/Agl-LayerTransfer.fr.htm">Layer Transfer</a></li>
+    <li><a href="../Layer/Agl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Sortie</summary><ul>
+    <li><a href="../Output/Agl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Agl-PrepDrawing.fr.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Agl-Revisions.fr.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Configuration</summary><ul>
+    <li><a href="../Setup/Agl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Agl-SetUnits.fr.htm">Set Units</a></li>
+    <li><a href="../Setup/Agl-StandardGrid.fr.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Agl-SysVars.fr.htm">System Variables</a></li>
+    </ul></details>
+    <details open><summary>Dépannage</summary><ul>
+    <li><a href="Agl-Diagnostics.fr.htm">Diagnostics</a></li>
+    <li class="on"><a href="Agl-LineweightMonitor.fr.htm" aria-current="page">Lineweight Monitor</a></li>
+    </ul></details>
+    <details><summary>Utilitaires</summary><ul>
+    <li><a href="../Utilities/Agl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.fr.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../Core/Agl-WhatsNew.fr.htm">Nouveaut&eacute;s</a>
+    <a class="mod" href="../Licence.fr.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

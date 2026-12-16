@@ -21,6 +21,21 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/122">#122</a> Show the lineweight and the properties of the object under the cursor</h3>
+<ul>
+<li>New host App <code>Agl-LineweightMonitor</code> (alias <code>LWM</code>, Troubleshooting): toggles
+  <code>(Agl:LineweightMonitor)</code> of <code>AggioCad.Lineweights.dll</code> for the session</li>
+<li><code>Monitor.cs</code>: at each move of the <code>PointMonitor</code>, each property as set then
+  resolved along the block path, pen and width as <code>Wide.cs</code> draws them</li>
+<li><code>Box.cs</code>: a see-through WPF box beside the cursor (swatch and rows), the mouse
+  goes through it; Escape (<code>PreTranslateMessage</code>) turns the monitor off</li>
+<li><code>ROLLOVERTIPS</code> is 0 while the monitor is on (it covered the box), its value
+  kept in <code>DynalispLineweightMonitorTips</code> and given back off, at quit or at the
+  next start</li>
+<li><code>AggioCad.DisplayColors.dll</code>: <code>Explain.Shown(ObjectId[], out int)</code>, the colour,
+  called by reflection (no reference between the two plugins)</li>
+<li>Ribbon button and icon, docs EN/FR and DevDocs page</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/113">#113</a> Fix the lineweights of multileader blocks and during a plot</h3>
 <ul>
 <li>Scaled lineweights: the idle check waits during a plot or its preview
