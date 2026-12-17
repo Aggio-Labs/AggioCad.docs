@@ -21,6 +21,21 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/125">#125</a> Choose the display of layer 0 and of the non-plotting layers</h3>
+<ul>
+<li>Display colors: <code>Rule</code> (Core <code>Modes.cs</code>: the colour of the mode, own, or a
+  colour chosen) for layer 0 and the layers that do not plot (Plot off, and
+  Defpoints: <code>Modes.NeverPlots</code>), in every mode; <code>Frame.Zero</code>, layer 0 first</li>
+<li>Settings <code>DynalispDisplayColorsLayer0</code>, <code>...Layer0Color</code>, <code>...NoPlot</code> ("1"
+  own, as Keep non-plotting layers wrote it), <code>...NoPlotColor</code>: rows of the
+  Display colors window (<code>dz0</code>, <code>dzc</code>, <code>dnp</code>, <code>dnc</code>) in place of the <code>dcn</code>
+  check box; the <code>dcn</code> slot of the Lisp and the witness unchanged</li>
+<li>Scaled lineweights: <code>DynalispScaledLineweightsLayer0</code>, <code>...NoPlot</code>
+  (hundredths of mm, <code>Widths.Chosen</code>), <code>Wide.Chosen</code> before the pen; new
+  window <code>Agl-Settings-Lineweights.xaml</code> (<code>lw0</code>, <code>lwn</code>), open button <code>slm</code></li>
+<li>Both read and written by <code>SettingsMore.cs</code> (<code>Rules</code>, slots <code>dcl</code> and <code>slw</code>
+  given to the Lisp); listed by DIAG-INTERFACE</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/114">#114</a> Settings in pages with a side bar and a search</h3>
 <ul>
 <li>Windows engine: windows of pages, <code>Engine/Pages.cs</code>, <code>Win.Page</code> (<code>"*"</code> the
