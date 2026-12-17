@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roue d'affichage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.fr.html" title="Accueil"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Outils</a>
+        <nav class="lang" aria-label="Language"><a href="Agl-DisplayWheel.htm" hreflang="en" lang="en" title="English">EN</a><span class="on" title="Français">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.fr.htm">AggioCad</a><span>/</span><a href="../index.fr.htm#calques-layer">Calques</a></p>
+<h1>Roue d'affichage</h1>
+
+<div class="programs">
+<table>
+<tr class="alt">
+<td>Commande</td>
+<td><span class="fixw">Agl-DisplayWheel</span></td>
+</tr>
+<tr>
+<td>Alias par défaut</td>
+<td><span class="fixw alias">DW</span></td>
+</tr>
+</table>
+</div>
+<h2>Description du programme</h2>
+<p>Vos réglages d'affichage du bout des doigts : une roue de choix s'ouvre autour du curseur, comme le menu radial d'une souris 3D. Un clic montre les lignes à leur épaisseur tracée, les objets aux couleurs de leur phase, ou change la phase active, sans ouvrir les Paramètres.</p>
+<!-- picture: images/Agl-DisplayWheel-window.png -->
+<!-- picture: images/Agl-DisplayWheel-use.gif -->
+<h2>Mode d'emploi</h2>
+<div class="spacedbullets">
+<ol>
+<li>Le raccourci est <span class="fixw">Ctrl+W</span>. Pour le changer, dans les <a href="../Core/Agl-Settings.fr.htm#displaywheel">Paramètres</a>, page Display, cliquez la case <strong>Shortcut</strong> de <em>Display wheel</em> et appuyez sur un bouton latéral de votre souris, ou sur d'autres touches comme <span class="fixw">Ctrl+Shift+W</span>.</li>
+<li>Dans un dessin, appuyez sur votre raccourci (ou tapez <span class="fixw">DW</span>) : la roue s'ouvre autour du curseur.</li>
+<li>Cliquez un segment. Un menu (<em>Colors</em>, <em>Lineweights</em>, <em>Phase</em>) remplit la roue de ses choix, celui en cours marqué ; cliquez-en un. Cliquer les couleurs ou les épaisseurs déjà en cours les éteint (<em>Not set</em>).</li>
+<li>Ou gardez le raccourci enfoncé, glissez sur un segment et relâchez.</li>
+</ol>
+</div>
+<h2 id="workswith">Fonctionne avec</h2>
+<div class="spacedbullets">
+<ul>
+<li><a href="../Core/Agl-Settings.fr.htm#displaywheel">Paramètres</a> &ndash; le raccourci et ce que fait chaque segment</li>
+<li><a href="../Plugins/ScaledLineweights.fr.htm">Épaisseurs à l'échelle</a> &ndash; les lignes à leur épaisseur tracée</li>
+<li><a href="../Plugins/DisplayColors.fr.htm">Couleurs d'affichage</a> &ndash; les objets à la couleur d'un mode</li>
+<li><a href="Agl-LayerPhase.fr.htm">Phase des calques</a> &ndash; la phase active et l'Auto-phase</li>
+</ul>
+</div>
+<h2>La roue</h2>
+<div class="spacedbullets">
+<ul>
+<li><strong>Segments</strong> &ndash; 8, ou 4 (haut, droite, bas, gauche). Chacun montre ce qu'il fait et, dessous, la valeur en cours ; un arc bleu marque la valeur utilisée ou un choix activé.</li>
+<li><strong>Un menu</strong> &ndash; <em>Colors</em>, <em>Lineweights</em> et <em>Phase</em> ouvrent leurs choix dans la roue.</li>
+<li><strong>Une valeur</strong> &ndash; comme <em>Plot style</em> des couleurs : appliquée tout de suite.</li>
+<li><strong>Auto-phase</strong> et <strong>Monitor</strong> &ndash; activés ou désactivés.</li>
+<li><strong>Le centre</strong> &ndash; ferme la roue, ou revient d'un menu. Échap, un clic droit ou un clic hors de la roue font de même.</li>
+</ul>
+</div>
+<h2>Bon à savoir</h2>
+<div class="spacedbullets">
+<ul>
+<li>Colors et Lineweights sont grisés tant que Display est désactivé dans les Paramètres.</li>
+<li>Votre raccourci l'emporte sur un raccourci d'AutoCAD fait des mêmes touches : avec <span class="fixw">Ctrl+W</span>, le cycle de sélection d'AutoCAD s'active alors par son bouton de la barre d'état. Dans les Paramètres, une ligne sous la case <strong>Shortcut</strong> nomme la commande d'AutoCAD (de chaque fichier CUIx chargé, aussi ceux d'AutoCAD Architecture) qui a les mêmes touches.</li>
+<li>Un segment qui choisit <em>Plot style</em> indique <em>No plot style table</em> ou <em>Table not found</em> quand l'onglet affiché n'en a pas : Plot style affiche alors cet onglet comme <em>Not set</em>.</li>
+<li>Choisi pendant une commande, un choix s'applique dès qu'elle se termine.</li>
+</ul>
+</div>
+<h2>Limites connues</h2>
+<div class="spacedbullets">
+<ul>
+<li>Le raccourci fonctionne dans le dessin, la ligne de commande et le ruban, pas dans une palette flottante ni quand une boîte de dialogue est ouverte.</li>
+<li>Une souris dont le logiciel donne un autre usage à ses boutons latéraux (Précédent et Suivant d'un navigateur, une touche) envoie cet usage : réglez le raccourci logiciel en marche, ou donnez-y une touche aux boutons.</li>
+</ul>
+</div>
+<!-- dyl:aliases -->
+<!-- /dyl:aliases -->
+    </div>
+
+    <nav id="nav" aria-label="Outils">
+    <a class="space" href="../../dev/AggioCad/Layer/Agl-DisplayWheel.htm">Docs d&eacute;veloppeur &rarr;</a>
+    <a class="mod" href="../index.fr.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Bases</p>
+    <details><summary>Noyau</summary><ul>
+    <li><a href="../Core/Agl-Settings.fr.htm">Paramètres</a></li>
+    <li><a href="../Core/Agl-Suite.fr.htm">Suite de démarrage</a></li>
+    <li><a href="../Core/Agl-Info.fr.htm">Info et fichiers utilisateur</a></li>
+    <li class="window"><a href="../Core/Agl-WhatsNew.fr.htm">What's New</a></li>
+    <li><a href="../Core/Agl-StartPage.fr.htm">Page de démarrage</a></li>
+    <li class="window"><a href="../Core/Agl-StartPagePreview.fr.htm">Preview Picture</a></li>
+    </ul></details>
+    <details><summary>Modules d&#x27;extension</summary><ul>
+    <li><a href="../Plugins/Ribbon.fr.htm">Ruban</a></li>
+    <li><a href="../Plugins/AssistantExtension.fr.htm">Extension de l'Assistant</a></li>
+    <li><a href="../Plugins/CleanStartup.fr.htm">Démarrage épuré</a></li>
+    <li><a href="../Plugins/SheetSets.fr.htm">Rouvrir les jeux de feuilles</a></li>
+    <li><a href="../Plugins/ConvertedUnits.fr.htm">Unités converties</a></li>
+    <li><a href="../Plugins/ScaledLineweights.fr.htm">Épaisseurs à l'échelle</a></li>
+    <li><a href="../Plugins/DisplayColors.fr.htm">Couleurs d'affichage</a></li>
+    <li><a href="../Plugins/Core.fr.htm">Cœur</a></li>
+    <li><a href="../Plugins/Windows.fr.htm">Fenêtres</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.fr.htm">Nommage des calques</a></li>
+    </ul></details>
+    <p class="sec">Outils</p>
+    <details><summary>Analyse</summary><ul>
+    <li><a href="../Analysis/Agl-Simulation.fr.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Agl-SimulationMonths.fr.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Dessin</summary><ul>
+    <li><a href="../Draw/Agl-HatchPresets.fr.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Agl-Manager.fr.htm">Manager</a></li>
+    <li><a href="../Draw/Agl-Materials.fr.htm">Materials</a></li>
+    <li><a href="../Draw/Agl-QuickDraw.fr.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Agl-AssemblyPresets.fr.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBandSettings.fr.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBorderSettings.fr.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawHatchSettings.fr.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-PresetGroups.fr.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Agl-Gallery.fr.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Agl-QuickShape.fr.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Agl-Shrinkwrap.fr.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details open><summary>Calques</summary><ul>
+    <li class="on"><a href="Agl-DisplayWheel.fr.htm" aria-current="page">Display Wheel</a></li>
+    <li><a href="Agl-DrawOrder.fr.htm">Draw Order</a></li>
+    <li><a href="Agl-LayerKeys.fr.htm">Layer Keys</a></li>
+    <li><a href="Agl-LayerPhase.fr.htm">Layer Phase</a></li>
+    <li><a href="Agl-LayerTransfer.fr.htm">Layer Transfer</a></li>
+    <li><a href="Agl-ObjectLayerKeys.fr.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Sortie</summary><ul>
+    <li><a href="../Output/Agl-CmdOptimizer.fr.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Agl-PrepDrawing.fr.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Agl-Revisions.fr.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Configuration</summary><ul>
+    <li><a href="../Setup/Agl-SetFilePrefs.fr.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Agl-SetUnits.fr.htm">Set Units</a></li>
+    <li><a href="../Setup/Agl-StandardGrid.fr.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Agl-SysVars.fr.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Dépannage</summary><ul>
+    <li><a href="../Troubleshooting/Agl-Diagnostics.fr.htm">Diagnostics</a></li>
+    <li><a href="../Troubleshooting/Agl-LineweightMonitor.fr.htm">Lineweight Monitor</a></li>
+    </ul></details>
+    <details><summary>Utilitaires</summary><ul>
+    <li><a href="../Utilities/Agl-RebuildPat.fr.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.fr.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../Core/Agl-WhatsNew.fr.htm">Nouveaut&eacute;s</a>
+    <a class="mod" href="../Licence.fr.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Auteur : Samuel Martineau, Copyright &copy; 2026 &ndash; logiciel libre, voir la <a href="../Licence.fr.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Display Wheel &ndash; Developer docs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../../docs.css">
+</head>
+
+<body>
+    <div id="header">
+        <a id="home" href="../../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../../images/aggiocad-logo-dark.svg"><img src="../../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+    </div>
+
+    <div id="content">
+        <p class="crumbs"><a href="../index.htm">AggioCad</a><span>/</span><a href="../index.htm#layer">Layer</a></p>
+<h1>Display Wheel</h1>
+
+<p class="note">The developer docs of Display Wheel: its files and how its code works. What it does and how to use it are in its <a href="../../../AggioCad/Layer/Agl-DisplayWheel.htm">User Guide</a> page.</p>
+<div class="programs">
+<table>
+<tr class="alt"><td>Source Files</td><td><span class="fixw">Installer\Windows\Wheel.cs</span> (the ring, its shortcut, <span class="fixw">WheelItems</span>: the choices), <span class="fixw">Installer\Windows\Engine\Shortcut.cs</span> (the box of the shortcut in Settings, <span class="fixw">agl:Win.Shortcut</span>), <span class="fixw">Installer\Windows\SettingsMore.cs</span> (its settings in the Settings window), <span class="fixw">Agl:WheelDo</span> in the Settings region of <span class="fixw">AggioCad.mnl</span> (a choice applied), <span class="fixw">Resources\Apps\Layer\Agl-DisplayWheel.lsp</span> (the command).</td></tr>
+<tr><td>Data</td><td>The user settings <span class="fixw">DynalispDisplayWheelKey</span> (the shortcut, <span class="fixw">Ctrl+W</span> while not set, <span class="fixw">None</span>: none; <span class="fixw">WheelItems.KeyText</span>), <span class="fixw">DynalispDisplayWheelSegments</span> (<span class="fixw">4</span> or <span class="fixw">8</span>, 8 when not set), <span class="fixw">DynalispDisplayWheelSlot1</span> to <span class="fixw">8</span> (what each segment holds, clockwise from the top, its default when not set), <span class="fixw">DynalispDisplayWheelPhases</span> (the phases of its menu, <span class="fixw">E,D,N,T,F</span> when not set). Nothing is kept in the drawing.</td></tr>
+</table>
+</div>
+
+<h2>The Segments</h2>
+<p>Each <span class="fixw">DynalispDisplayWheelSlot&lt;n&gt;</span> holds one choice (<span class="fixw">WheelItems.Catalog</span>, also the items of its list in Settings):</p>
+<div class="programs commands wide">
+<table>
+<tr><th>Value</th><th>Segment</th></tr>
+<tr><td><span class="fixw">slw</span>, <span class="fixw">dcl</span>, <span class="fixw">phs</span></td><td>A menu: Scaled lineweights, Display colors, the active phase. Picked, its values fill the ring, the current one marked; the middle goes back.</td></tr>
+<tr><td><span class="fixw">slw:&lt;key&gt;</span>, <span class="fixw">dcl:&lt;key&gt;</span></td><td>A value of Scaled lineweights or Display colors (the keys of <span class="fixw">*agl:lineweights*</span> and <span class="fixw">*agl:displaycolors*</span>, empty: not set); the one in use, clicked again, sends an empty value (turned off). Greyed out while <span class="fixw">DynalispDisplayOn</span> is not <span class="fixw">1</span>.</td></tr>
+<tr><td><span class="fixw">phs:&lt;code&gt;</span></td><td>A phase made active (empty: none).</td></tr>
+<tr><td><span class="fixw">aph</span>, <span class="fixw">lwm</span></td><td>Auto-phase, the Lineweight monitor (<span class="fixw">Monitor.On</span> of <span class="fixw">AggioCad.Lineweights.dll</span>, read by reflection), turned on or off.</td></tr>
+<tr><td><span class="fixw">-</span></td><td>Nothing.</td></tr>
+</table>
+</div>
+<p>The default ring (<span class="fixw">WheelItems.Defaults</span>) puts the four menus at the top, right, bottom and left (Display colors, Scaled lineweights, the phases, Auto-phase), so that 4 segments keep them, and between them Plot style of each, Phases of Display colors and the Lineweight monitor. The current values are read when the ring opens: the user settings, and the active phase as the Lisp last gave it (<span class="fixw">Document.UserData["AggioCad.Phase"]</span> of the ribbon, else <span class="fixw">Reactors.PhaseOf</span>).</p>
+
+<h2>How It Works</h2>
+<div class="spacedbullets">
+<ol>
+<li><span class="fixw">Wheel.Init</span> (at the start of <span class="fixw">AggioCad.Windows.dll</span>) reads the shortcut; <span class="fixw">Wheel.Reload</span> again when the Settings window saves a <span class="fixw">DynalispDisplayWheel*</span> setting. While one is set, or the ring is open, <span class="fixw">Application.PreTranslateMessage</span> is followed.</li>
+<li>The shortcut down (<span class="fixw">WM_KEYDOWN</span> / <span class="fixw">WM_SYSKEYDOWN</span> of its key, <span class="fixw">WM_XBUTTONDOWN</span> of its side button, <span class="fixw">WM_MBUTTONDOWN</span>), with exactly its modifiers (<span class="fixw">GetKeyState</span>), in the main window of AutoCAD or a window inside it while it is enabled (no dialog open), is swallowed and opens the ring (<span class="fixw">Wheel.Open</span>); pressed again, it closes it. Its key up is swallowed too: held 300 ms or more, the segment under the cursor is picked.</li>
+<li>The ring is a WPF window without title bar, see through (<span class="fixw">AllowsTransparency</span>), owned by AutoCAD, <span class="fixw">WS_EX_NOACTIVATE</span> so the keyboard stays with AutoCAD, centred on the cursor and kept on its screen, in <span class="fixw">Theme.Brushes</span> of <span class="fixw">COLORTHEME</span> and the look of the Interface. Its segments are paths (outer radius 150, inner 46), their glyphs those of Segoe Fluent Icons.</li>
+<li>While it is open, Escape and a right click go back or close it, another key closes it and goes to AutoCAD, a click outside closes it and is swallowed with its button up.</li>
+<li>A value picked sends <span class="fixw">(Agl:WheelDo what value)</span> to the command line of the drawing (<span class="fixw">SendStringToExecute</span>) when it is quiescent with no command running, else when AutoCAD is idle once the command ended (dropped when another drawing became current). <span class="fixw">Agl:WheelDo</span> calls the setters of the Settings window (<span class="fixw">Agl:ScaledLineweightsSet</span>, <span class="fixw">Agl:DisplayColorsSet</span>) and of the phases (<span class="fixw">Remote&gt;&gt;Agl:PhaseSet</span>, <span class="fixw">Remote&gt;&gt;Agl:PhaseAutoSet</span>), or <span class="fixw">(Agl:LineweightMonitor "Toggle")</span>.</li>
+</ol>
+</div>
+
+<h2>The Box Of The Shortcut</h2>
+<p><span class="fixw">agl:Win.Shortcut="1"</span> on a text box (<span class="fixw">ShortcutBox</span>) makes it read only and writes what is pressed in it: <span class="fixw">Ctrl+Shift+W</span>, <span class="fixw">F9</span> (the <span class="fixw">Key</span> names of WPF, the digits as <span class="fixw">0</span> to <span class="fixw">9</span>), <span class="fixw">Mouse Back</span>, <span class="fixw">Mouse Forward</span>, <span class="fixw">Ctrl+Mouse Middle</span>. Backspace or Delete alone writes <span class="fixw">None</span> (no shortcut; empty would be the default again); Tab, Enter and Escape keep their use. A key that types (a letter, a digit, Space...) without Ctrl or Alt, or the middle button alone, is refused with a message in the error text of the window.</p>
+
+<p>A shortcut that AutoCAD has too is named under the box (the text <span class="fixw">whkNote</span>, <span class="fixw">ShortcutBox.Clash</span>), and in the status of <span class="fixw">(Agl:DisplayWheel "Status")</span>: <span class="fixw">AcadShortcuts.cs</span> reads the Shortcut keys (<span class="fixw">AcceleratorRoot.cui</span>, named by the macros of <span class="fixw">MenuGroup.cui</span>) of every CUIx of the menu groups loaded (<span class="fixw">MenuGroups</span> of COM, and <span class="fixw">MENUNAME</span>), once a session and off the thread of AutoCAD, and adds the keys AutoCAD keeps outside them (F1 to F12, Ctrl+B, Ctrl+W, Ctrl+Tab...).</p>
+
+<h2>Technical Limits</h2>
+<div class="spacedbullets">
+<ul>
+<li>The shortcut is seen only by the message loop of AutoCAD: not in a floating palette, a window of its own, or while a dialog is open (the main window disabled).</li>
+<li>A shortcut with Alt may still show the key tips of the ribbon when Alt is released.</li>
+<li>A mouse whose software maps the side buttons to <span class="fixw">WM_APPCOMMAND</span> or to keys sends those: the box then catches the key it sends.</li>
+<li>The current values are those when the ring opened; a menu is not refreshed while it is open.</li>
+</ul>
+</div>
+
+    </div>
+
+    <nav id="nav" aria-label="Pages">
+    <a class="space" href="../../../AggioCad/Layer/Agl-DisplayWheel.htm">&larr; Back to the User Guide</a>
+    <a class="mod" href="../../index.html">Developers</a>
+    <a class="mod" href="../../readme.html">Read me</a>
+    <details class="top"><summary>Conventions</summary><ul>
+    <li><a href="../../conventions.html">Core</a></li>
+    <li><a href="../../conventions/Claude.html">Claude</a></li>
+    <li><a href="../../conventions/Docs.html">Docs</a></li>
+    <li><a href="../../conventions/Modules.html">Modules</a></li>
+    <li><a href="../../conventions/PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="../../conventions/ProjectFiles.html">Project Files</a></li>
+    <li><a href="../../conventions/Ribbon.html">Ribbon</a></li>
+    <li><a href="../../conventions/Simulation.html">Simulation</a></li>
+    <li><a href="../../conventions/SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="../../conventions/VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="../../conventions/Windows.html">Windows</a></li>
+    </ul></details>
+    <a class="mod" href="../index.htm">AggioCad</a>
+    <div class="modtree">
+    <p class="sec">Basics</p>
+    <details><summary>Core</summary><ul>
+    <li><a href="../Core/Agl-Info.htm">Info And User Files</a></li>
+    <li class="window"><a href="../Core/Agl-WhatsNew.htm">What's New</a></li>
+    <li><a href="../Core/Agl-StartPage.htm">Start Page</a></li>
+    <li class="window"><a href="../Core/Agl-StartPagePreview.htm">Preview Picture</a></li>
+    <li><a href="../Core/Agl-Settings.htm">Settings</a></li>
+    <li><a href="../Core/Agl-Suite.htm">Startup Suite</a></li>
+    </ul></details>
+    <details><summary>Plugins</summary><ul>
+    <li><a href="../Plugins/AssistantExtension.htm">Assistant Extension</a></li>
+    <li><a href="../Plugins/CleanStartup.htm">Clean Startup</a></li>
+    <li><a href="../Plugins/ConvertedUnits.htm">Converted Units</a></li>
+    <li><a href="../Plugins/DisplayColors.htm">Display Colors</a></li>
+    <li><a href="../Plugins/Core.htm">Core</a></li>
+    <li><a href="../Plugins/SheetSets.htm">Reopen Sheet Sets</a></li>
+    <li><a href="../Plugins/ScaledLineweights.htm">Scaled Lineweights</a></li>
+    <li><a href="../Plugins/Ribbon.htm">Ribbon</a></li>
+    <li><a href="../Plugins/Windows.htm">Windows</a></li>
+    </ul></details>
+    <details><summary>Conventions</summary><ul>
+    <li><a href="../Conventions/LayerNaming.htm">Layer Naming</a></li>
+    </ul></details>
+    <p class="sec">Tools</p>
+    <details><summary>Analysis</summary><ul>
+    <li><a href="../Analysis/Agl-Simulation.htm">Simulation</a></li>
+    <li class="window"><a href="../Analysis/Agl-SimulationMonths.htm">Months</a></li>
+    </ul></details>
+    <details><summary>Draw</summary><ul>
+    <li><a href="../Draw/Agl-HatchPresets.htm">Hatch Presets</a></li>
+    <li><a href="../Draw/Agl-Manager.htm">Manager</a></li>
+    <li><a href="../Draw/Agl-Materials.htm">Materials</a></li>
+    <li><a href="../Draw/Agl-MaterialAssign.htm">Assign Material</a></li>
+    <li><a href="../Draw/Agl-QuickDraw.htm">Quick Draw</a></li>
+    <li class="window"><a href="../Draw/Agl-AssemblyPresets.htm">Assembly Presets</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBandSettings.htm">Band Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawBorderSettings.htm">Border Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-QuickDrawHatchSettings.htm">Hatch Settings</a></li>
+    <li class="window"><a href="../Draw/Agl-PresetGroups.htm">Preset Groups</a></li>
+    <li><a href="../Draw/Agl-Gallery.htm">Quick Draw Gallery</a></li>
+    <li><a href="../Draw/Agl-QuickShape.htm">Quick Shape</a></li>
+    <li><a href="../Draw/Agl-Shrinkwrap.htm">Shrinkwrap</a></li>
+    </ul></details>
+    <details open><summary>Layer</summary><ul>
+    <li class="on"><a href="Agl-DisplayWheel.htm" aria-current="page">Display Wheel</a></li>
+    <li><a href="Agl-DrawOrder.htm">Draw Order</a></li>
+    <li><a href="Agl-LayerKeys.htm">Layer Keys</a></li>
+    <li><a href="Agl-LayerPhase.htm">Layer Phase</a></li>
+    <li><a href="Agl-LayerTransfer.htm">Layer Transfer</a></li>
+    <li><a href="Agl-ObjectLayerKeys.htm">Object Layer Keys</a></li>
+    </ul></details>
+    <details><summary>Output</summary><ul>
+    <li><a href="../Output/Agl-CmdOptimizer.htm">Command Optimizer</a></li>
+    <li><a href="../Output/Agl-PrepDrawing.htm">Prep Drawing</a></li>
+    <li><a href="../Output/Agl-Revisions.htm">Revisions</a></li>
+    </ul></details>
+    <details><summary>Setup</summary><ul>
+    <li><a href="../Setup/Agl-SetFilePrefs.htm">Set File Preferences</a></li>
+    <li><a href="../Setup/Agl-SetUnits.htm">Set Units</a></li>
+    <li><a href="../Setup/Agl-StandardGrid.htm">Standard Grid</a></li>
+    <li><a href="../Setup/Agl-SysVars.htm">System Variables</a></li>
+    </ul></details>
+    <details><summary>Troubleshooting</summary><ul>
+    <li><a href="../Troubleshooting/Agl-Diagnostics.htm">Diagnostics</a></li>
+    <li><a href="../Troubleshooting/Agl-LineweightMonitor.htm">Lineweight Monitor</a></li>
+    </ul></details>
+    <details><summary>Utilities</summary><ul>
+    <li><a href="../Utilities/Agl-RebuildPat.htm">Rebuild Patterns</a></li>
+    </ul></details>
+    </div>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../../whats-new.html">What's New</a>
+    <a class="mod" href="../../../AggioCad/Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../../AggioCad/Licence.htm">Licence</a></p>
+    </div>
+</body>
+
+</html>

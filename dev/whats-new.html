@@ -44,6 +44,34 @@
   (<code>DynalispPresetShowLast</code>): All each time, or the group shown last, kept in
   <code>DynalispPresetShow&lt;tool&gt;</code> by <code>PresetTabs.cs</code> as the window closes</li>
 </ul>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/124">#124</a> Add the Display wheel, display choices in a ring at the cursor</h3>
+<ul>
+<li><code>Installer/Windows/Wheel.cs</code>: a see-through ring at the cursor (WPF,
+  <code>WS_EX_NOACTIVATE</code>, <code>Theme.Brushes</code>), its segments from
+  <code>DynalispDisplayWheelSlot1</code> to <code>8</code> (<code>WheelItems</code>: menus <code>slw</code>, <code>dcl</code>, <code>phs</code>,
+  their values, <code>aph</code>, <code>lwm</code>), 4 or 8 of them</li>
+<li>Its shortcut (<code>DynalispDisplayWheelKey</code>: a key or a side button of the mouse,
+  <code>Ctrl+W</code> while not set, <code>None</code>: none)
+  caught in <code>Application.PreTranslateMessage</code>, only in the main window of
+  AutoCAD with no dialog open; held and released over a segment, it picks it</li>
+<li>A choice sends <code>(Agl:WheelDo what value)</code> (<code>AggioCad.mnl</code>) when the drawing
+  is quiescent, else at idle once the command ends; the colors or lineweights
+  in use, clicked again, send an empty value (turned off)</li>
+<li>New host App <code>Agl-DisplayWheel</code> (alias <code>DW</code>, Drawing Behaviors), its icon,
+  docs EN/FR and DevDocs; <code>(Agl:DisplayWheel "Status")</code> in Agl-Diagnostics</li>
+<li>Agl-Settings &gt; Display &gt; Display wheel (<code>SettingsMore.cs</code>), its shortcut box
+  <code>agl:Win.Shortcut</code> (<code>Engine/Shortcut.cs</code>); the segments are chosen on the
+  wheel drawn (<code>agl:WheelPreview</code>, <code>Engine/WheelPreview.cs</code>), their lists
+  <code>wh1</code> to <code>wh8</code> hidden</li>
+<li><code>AcadShortcuts.cs</code>: the Shortcut keys of every CUIx loaded (menu groups, read
+  off the main thread as zips) and the keys AutoCAD keeps; a clash is named
+  under the box (<code>whkNote</code>, <code>ShortcutBox.Clash</code>) and in the wheel status</li>
+<li><code>PlotStyleCheck.cs</code>: in Plot style, a tab with no plot style table (or one
+  not found in the plot style folders) is shown as Not set by
+  <code>Wide.Width</code> and <code>Paints.PaintOf</code>, the setting kept; said at the command
+  line (once per drawing, tab and table), by <code>(Agl:PlotStyleTable)</code> after the
+  setters, in the Settings window (<code>Session.Note</code>) and on the wheel segments</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/123">#123</a> Time Display colors, Scaled lineweights and the reactors in DIAG-RECORD</h3>
 <ul>
 <li><code>Installer/Ribbon/Plugin/Steps.cs</code>, linked in DisplayColors, Lineweights and
