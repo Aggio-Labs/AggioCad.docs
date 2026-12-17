@@ -21,6 +21,17 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/123">#123</a> Time Display colors, Scaled lineweights and the reactors in DIAG-RECORD</h3>
+<ul>
+<li><code>Installer/Ribbon/Plugin/Steps.cs</code>, linked in DisplayColors, Lineweights and
+  Windows: steps named and timed only while a recording runs</li>
+<li>Each plugin publishes a <code>Func&lt;bool, object&gt;</code> in the AppDomain data
+  (<code>AggioCad.Work.&lt;source&gt;</code>); <code>Recorder.Collect</code> takes its steps each second</li>
+<li>Bursts of 5 ms or more named in the stalls; summaries give the time of each
+  plugin (ribbon, display colors, scaled lineweights, reactors)</li>
+<li>Recorder: the commands of the minute by name in its summary and in a Bug
+  now; the restack of Auto draw order after a layer command is its own step</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/122">#122</a> Show the lineweight and the properties of the object under the cursor</h3>
 <ul>
 <li>New host App <code>Agl-LineweightMonitor</code> (alias <code>LWM</code>, Troubleshooting): toggles
