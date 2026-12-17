@@ -367,10 +367,11 @@ agreed, add it here, with the reason for it.</p>
 </li>
 <li>The <strong>view choices</strong> of a window (the sort of its list, the group it shows)
   are not settings: they stay in the window, never in the Settings window. They
-  are kept for the session, or, with a <strong>Set default</strong> button beside them, saved
-  as the one the window opens on: a <code>Dynalisp*</code> user setting of the tool
-  (<code>DynalispPresetShow&lt;tool&gt;</code> for the Show group of the preset windows), off
-  (All) until the user sets it.</li>
+  are kept for the session. The Show group of the preset windows is the
+  exception: one setting for all of them (<em>Group shown at opening</em> of
+  Agl-Settings, <code>DynalispPresetShowLast</code>), each window opening on All, or on
+  the group it showed last (kept in <code>DynalispPresetShow&lt;tool&gt;</code> as it closes),
+  never a Set default button in the window (Samuel, 2026-12-15).</li>
 <li>A window that lists items and edits the selected one (presets, materials,
   layer keys, rules...) lets <strong>several items be selected</strong> in its list
   (<code>multiple_select = true</code>, <code>SelectionMode="Extended"</code> in WPF; Ctrl / Shift

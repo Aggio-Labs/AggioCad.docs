@@ -21,6 +21,29 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/114">#114</a> Settings in pages with a side bar and a search</h3>
+<ul>
+<li>Windows engine: windows of pages, <code>Engine/Pages.cs</code>, <code>Win.Page</code> (<code>"*"</code> the
+  main page), <code>Win.Search</code>, <code>Win.PageTitle</code>, the search marks what it finds
+  (<code>Dyl.Mark</code>) and reads the tooltips, the hints of the rows</li>
+<li><code>Agl-Settings.xaml</code> rebuilt as pages; the Display, Drawing Settings, File
+  Preferences and Converted units windows are now sections of its pages</li>
+<li>Open Docs is a small link at the bottom left of every window
+  (<code>Dyl.DocsLink</code>), a test before the Windows convention changes</li>
+<li>Shots: a section of a window of pages is drawn on its page (<code>ShowOf</code>)</li>
+<li>Everything set from Settings: <code>SettingsMore.cs</code> reads and writes the
+  settings read where they are used (reactor commands, preferred draw order
+  preset, measure shown, ribbon parts off, texts redrawn by
+  Display colors); open buttons 9 to 11 (User Files, Startup Suite, Layer
+  Keys) and 20 (window places reset in .NET)</li>
+<li>The window opens on All settings, its search box focused, and comes back to
+  the page shown after a command</li>
+<li>Agl-SysVars: <code>consp nil</code> on a profile without rows (<code>nth</code> of <code>nil</code> in
+  <code>sv:boxval</code> and <code>sv:vals</code>), the Default profile shipped empty</li>
+<li>Preset windows: Set default removed; one setting, Group shown at opening
+  (<code>DynalispPresetShowLast</code>): All each time, or the group shown last, kept in
+  <code>DynalispPresetShow&lt;tool&gt;</code> by <code>PresetTabs.cs</code> as the window closes</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/123">#123</a> Time Display colors, Scaled lineweights and the reactors in DIAG-RECORD</h3>
 <ul>
 <li><code>Installer/Ribbon/Plugin/Steps.cs</code>, linked in DisplayColors, Lineweights and
