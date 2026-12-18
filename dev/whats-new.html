@@ -21,6 +21,17 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/118">#118</a> Follow the AutoLISP conventions and check them</h3>
+<ul>
+<li>AutoLISP: every function has its <code>;;;</code> block right above it, every file its
+  <code>;;</code> header (copyright, or the credit of its author)</li>
+<li>Names: a function that is not a command is named <code>Prefix:Name</code>
+  (<code>Agl:LayTransfer</code>, <code>Dyl:LayerFilter</code>, <code>Dyl:LayerMake</code>...); the former names
+  a user module may call still work</li>
+<li>Check: <code>Installer/Check/Lisp.py</code> also checks the headers, the blocks, the
+  parentheses and the international command names; the variables with a
+  prefix are listed apart in <code>Lisp.txt</code>, not reviewed yet</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/117">#117</a> Bring the Python scripts to the Python convention</h3>
 <ul>
 <li>Python: every script formatted and checked by Ruff (<code>ruff.toml</code> of Aggio
