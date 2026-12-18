@@ -21,6 +21,14 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/120">#120</a> Follow the C# convention with StyleCop and XML comments</h3>
+<ul>
+<li>StyleCop.Analyzers and the XML documentation on in every project
+  (<code>Installer/Directory.Build.props</code>); members ordered, spaced and written as
+  StyleCop asks, accessibility always written</li>
+<li>The <code>//</code> comment above a type or member is now its <code>/// &lt;summary&gt;</code>; about
+  3,400 members still have none (warnings SA1600, CS1591)</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/119">#119</a> Bring the style sheet, the pages and Build.ps1 to their conventions</h3>
 <ul>
 <li>CSS: <code>docs.css</code> passes Stylelint, one declaration a line, its colours all
