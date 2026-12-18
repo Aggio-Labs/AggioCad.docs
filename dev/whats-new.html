@@ -21,6 +21,15 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/119">#119</a> Bring the style sheet, the pages and Build.ps1 to their conventions</h3>
+<ul>
+<li>CSS: <code>docs.css</code> passes Stylelint, one declaration a line, its colours all
+  custom properties; the sketch classes <code>sk-ha</code>...<code>sk-hd</code> (were <code>sk-hA</code>...)</li>
+<li>HTML: no inline style; the pages of the host and of Dynalisp pass
+  html-validate</li>
+<li>PowerShell: <code>Build.ps1</code> has a help block (<code>Get-Help</code>) and passes
+  PSScriptAnalyzer</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/118">#118</a> Follow the AutoLISP conventions and check them</h3>
 <ul>
 <li>AutoLISP: every function has its <code>;;;</code> block right above it, every file its
