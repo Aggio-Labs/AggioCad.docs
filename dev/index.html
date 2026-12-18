@@ -74,7 +74,8 @@
       return [all(t.name) ? 0 : all(t.cmds) ? 1 : 2, t];
     }).sort(function (a, b) { return a[0] - b[0] || a[1][0].localeCompare(b[1][0]); });
     hits.forEach(function (h) {
-      var t = h[1], tr = document.createElement('tr'), td = cell(tr), a = document.createElement('a');
+      var t = h[1], tr = document.createElement('tr'), td = cell(tr);
+      var a = document.createElement('a');
       a.href = t[1]; a.textContent = t[0]; td.appendChild(a);
       var where = document.createElement('span');
       where.className = 'where'; where.textContent = t[2] + (t[3] ? ' \u00b7 ' + t[3] : '');
@@ -102,7 +103,8 @@
     }
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === '/' && document.activeElement !== q && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+    var el = document.activeElement;
+    if (e.key === '/' && el !== q && !/INPUT|TEXTAREA/.test(el.tagName)) {
       e.preventDefault(); q.focus();
     }
   });
