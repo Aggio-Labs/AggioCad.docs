@@ -11,5 +11,6 @@ This repository is the docs website of AggioCad
 file of it, this one too, and `.github/workflows/docs.yml` pushes it here. Never
 edit, add or remove a file here: the next publication overwrites the change.
 Make it in AggioCad.bundle instead (the `Docs` and `DevDocs` folders of the host
-and of each module, or `BuildSite.py`), following its `AGENTS.md` and its
-conventions (`Conventions/README.md`).
+and of each module, or `BuildSite.py`), following its `AGENTS.md`, its
+conventions (`Conventions/README.md`) and those of Aggio Labs
+(<https://github.com/Aggio-Labs/.github/tree/main/conventions>).
