@@ -21,6 +21,37 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/127">#127</a> Add the console test bench (accoreconsole)</h3>
+<ul>
+<li>New <code>Installer/Console</code>: <code>Run.ps1</code> runs AggioCad in the AutoCAD Core Console
+  (<code>accoreconsole.exe</code>), isolated profile, timeout, summary and exit code</li>
+<li><code>Bench.lsp</code>: <code>Bench:Test</code>, <code>Bench:Equal</code>, <code>Bench:True</code>, <code>Bench:Skip</code>; core
+  loaded by <code>NETLOAD</code>; ActiveX errors skipped;
+  <code>results.txt</code> in <code>%TEMP%</code></li>
+<li>Tests: startup, each Lisp file loaded alone, CSV functions, core against
+  Lisp for every CSV file of the bundle, data of a drawing</li>
+<li><code>AggioCad.mnl</code>: the startup goes on without ActiveX (<code>*acad:obj</code> nil)</li>
+<li><code>AggioCad.Core.dll</code> reads a file with a byte order mark in its encoding, as
+  <code>open</code> does in AutoCAD 2027 (the French texts of UTF-8 files no longer
+  differ between the core and the Lisp)</li>
+<li><code>Commands.ps1</code> runs every command of the Startup Suite once, a Core Console
+  per command (PASS, ASKS, SKIP, CRASH, ERROR, STUCK); <code>60-Commands.lsp</code>
+  checks that every command, alias and ribbon button exists; <code>Common.ps1</code>
+  holds what both scripts share</li>
+<li>A command that needs a dialog box or <code>STARTAPP</code> (missing in the Core
+  Console) is SKIP, not ERROR</li>
+<li>Fixes found by the first run of every command: <code>Agl-DrawOrder</code> (its local
+  <code>ldo:scan</code> hid the function, now <code>ldo:found</code>); <code>Dyl:LayerMake</code> takes <code>Majr</code>
+  as the major group only in the Major column (<code>C-TOPO-MAJR</code>);
+  <code>Dyl-LayerImportFromCsv</code> finds its presets in the <code>Res</code> folder of the module</li>
+<li>The ten missing plan presets (<code>preset_arch_ceiling.csv</code> ... <code>preset_mechanical.csv</code>)
+  made from <code>preset_arch_floor.csv</code>: same layers, those of the plan in color
+  (the floor plan color of the layer, else a color per major group), the others
+  ACI 8</li>
+<li>Removed: the 212 MyTools rows of <code>StartupSuite.csv</code>; the Quick Draw presets
+  <code>cu-Test</code> and <code>cu-ModularBrick</code> and their aliases</li>
+<li>Conventions: <em>Tests</em>; <code>AGENTS.md</code>; <code>Lisp.py</code> reads <code>Installer/Console</code></li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/126">#126</a> Add the tool catalogs and the tool palette</h3>
 <ul>
 <li>Core: <code>Catalog.cs</code> reads the tool catalogs (palettes, tools, components,
