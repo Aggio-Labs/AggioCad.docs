@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catalogs Conventions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+    <link rel="stylesheet" href="../../docs.css">
+</head>
+<body>
+    <div id="header">
+        <a id="home" href="../index.html" title="Home"><picture class="mark"><source media="(prefers-color-scheme: dark)" srcset="../../images/aggiocad-logo-dark.svg"><img src="../../images/aggiocad-logo.svg" width="26" height="24" alt=""></picture>AggioCad <span>Docs</span></a>
+        <a class="menu" href="#nav">Pages</a>
+        <nav class="lang" aria-label="Language"><span class="on" title="English">EN</span><span class="off" title="The developer docs are in English only">FR</span></nav>
+    </div>
+    <div id="content" class="md">
+<p class="crumbs"><a href="../index.html">Developers</a><span>/</span><a href="../conventions.html">Conventions</a></p>
+<h1 id="catalogs">Catalogs</h1>
+<p>The Catalogs conventions of AggioCad, part of the <a href="../conventions.html">AggioCad
+Conventions</a>: read before changing the tool catalogs, their
+palettes, tools, components and sizes, or what shows them (the tool palette, the
+Gallery, the Components and Library tabs of the Manager). When a new convention
+of this topic is agreed, add it here, with the reason for it.</p>
+<ul>
+<li>The <strong>tool catalogs</strong> are AggioCad's own replacement of the Tool Palettes, the
+  Detail Component Manager and the Content Browser of AutoCAD Architecture
+  (plan of 2026-12-17): one set of catalogs, shown by a docked tool palette, the
+  Gallery and two tabs of the Manager (Components, Library). The reading and
+  the writing are <code>Installer\Core\Data\Catalog.cs</code>, without AutoCAD.</li>
+<li>A catalog is a <strong>folder of CSV files</strong>, never a database or an XML file:
+  <code>Catalog.csv</code> (its name, publisher, version, language), <code>Palettes.csv</code>,
+  <code>Tools.csv</code>, <code>Components.csv</code>, a <code>Sizes\&lt;component id&gt;.csv</code> per component,
+  later <code>Blocks\</code> and <code>Images\</code>. Its cells are read <strong>by the name of their
+  column</strong> (any case, any order): a column added later is read by the code that
+  knows it and kept, when the file is written again, by the code that does not.</li>
+<li>Every row has a stable <strong>id</strong> with its prefix: <code>pl-</code> a palette, <code>tl-</code> a tool,
+  <code>cp-</code> a component. A palette names its tools by id (<code>Tools</code>, ids joined by
+  <code>|</code>), a tool its component or preset by id: renaming never breaks a link, and
+  a path is always relative to its catalog.</li>
+<li>A <strong>tool</strong> is of one <strong>kind</strong> (<code>Kind</code>): <code>component</code> (a <code>cp-</code> id, its <code>Size</code>
+  the size drawn, empty for the first one), <code>preset</code> (<code>&lt;Tool&gt;:&lt;id&gt;</code> of a drawing
+  tool, <code>QuickDraw:qd-Brick</code>), <code>command</code> (a command line), <code>block</code>
+  (<code>&lt;file&gt;|&lt;block&gt;</code>) or <code>hatch</code> (an <code>hp-</code> id).</li>
+<li>A <strong>component is a preset with a table of sizes</strong>: its <code>Method</code> is the
+  drawing tool that draws it (<code>QuickShape</code>, <code>QuickDraw</code>; more methods are rows
+  of <code>Catalog.Methods</code>), its <code>Preset</code> the preset of that tool, its <code>Material</code>
+  (empty: that of the preset) the material put over it. A <strong>size</strong> is a row of
+  its Sizes file: its name first, then the columns of the preset it changes (the
+  <code>Shape</code> of a stud, the <code>Width</code> of a board), never <code>Id</code>, <code>Group</code> or <code>Name</code>; an
+  empty cell changes nothing. <code>Catalog.Apply</code> puts a size over the row of the
+  preset, never changing the row read. A component is grouped by the <strong>groups of
+  the materials</strong> (<code>MaterialGroups.csv</code>), with its <strong>MasterFormat</strong> number
+  beside (<code>MasterFormat</code>, optional, for the keynotes to come), never in a
+  MasterFormat tree.</li>
+<li>The catalogs are <strong>layered</strong>, the later over the earlier: the catalog of
+  AggioCad (<code>Res\Catalogs\AggioCad</code>, read only), then the catalogs of the office
+  (a network folder or a git repository, in the order the user lists them),
+  then the <strong>user's layer</strong>, the copy of the catalog of AggioCad under <code>User</code>
+  (<code>Bundle.UserPath</code>). A row whose id a later layer has again is replaced
+  <strong>whole</strong>; a row of a later layer with <code>Hidden</code> 1 hides it; the Sizes file of
+  the last layer that has one is read whole. Each item keeps the name of the
+  layer it comes from (<code>Source</code>).</li>
+<li>AggioCad writes only the <strong>user's layer</strong>: a row put there replaces the row
+  of its id (its cells not given and the columns AggioCad does not know kept,
+  <code>Catalog.PutRow</code>), hides one (<code>Catalog.HideRow</code>) or is taken out to show the
+  row of the layer under it again (<code>Catalog.ResetRow</code>); sizes are written whole
+  (<code>Catalog.PutSizes</code>).</li>
+<li>What refers to something that does not exist (a tool of a palette, the
+  component of a tool, the size of a tool, a method, a column a size cannot
+  change, an id twice in one file) is a line of <code>Catalog.Problems</code>, never an
+  error: the rest of the catalog is read all the same. A test checks the catalog
+  of AggioCad has none, and that every preset it names is a default preset.</li>
+<li>The <strong>tool palette</strong> (<code>Agl-ToolPalette</code>) is a palette set of AutoCAD
+  (<code>Installer\Windows\ToolPalette.cs</code>), docked or floating, never a window: it
+  reads the catalogs itself, the Lisp gives it only the preview of each tool and
+  draws the tool clicked (<code>Agl:ToolRun</code>), the size of a component put over its
+  preset as it is read (<code>Catalog.Overrides</code>, through <code>Agl:CatalogRun</code>), never
+  written to the presets file.</li>
+<li>The content of AutoCAD Architecture (its palettes, its detail component
+  database, its blocks) is <strong>imported on the user's computer</strong>, into the user's
+  layer or an office catalog, never committed to AggioCad: it is under the
+  licence of Autodesk. The catalog of AggioCad holds only AggioCad's own
+  presets, materials and shapes.</li>
+</ul>
+<p><em>Why: the Tool Palettes, the Detail Component Manager and the Content Browser
+keep their content in XML catalogs with absolute paths, an Access database and
+an XML recipe per component, which cannot be read, compared, merged or shared
+in git, and break when a drawing moves (Samuel, 2026-12-17: interesting but
+terrible to work with and maintain). A folder of CSV files read by column name
+is edited in any editor, compared and merged in git, and grows without breaking
+an older reader. A component that is a preset keeps the materials, hatches,
+assemblies and simulation of the presets, and two studs that differ only by
+their size are one component. Layers keep the defaults in git, the office's
+standards in one shared place and the user's changes apart, as the User Files
+do.</em></p>
+    </div>
+    <nav id="nav" aria-label="Pages">
+    <a class="space" href="../../index.html">&larr; Back to the User Guide</a>
+    <a class="mod" href="../index.html">Developers</a>
+    <a class="mod" href="../readme.html">Read me</a>
+    <details class="top" open><summary>Conventions</summary><ul>
+    <li><a href="../conventions.html">Core</a></li>
+    <li class="on"><a href="Catalogs.html" aria-current="page">Catalogs</a></li>
+    <li><a href="Claude.html">Claude</a></li>
+    <li><a href="Docs.html">Docs</a></li>
+    <li><a href="Modules.html">Modules</a></li>
+    <li><a href="PresetsAndMaterials.html">Presets And Materials</a></li>
+    <li><a href="ProjectFiles.html">Project Files</a></li>
+    <li><a href="Ribbon.html">Ribbon</a></li>
+    <li><a href="Simulation.html">Simulation</a></li>
+    <li><a href="SpellDictionaries.html">Spell Dictionaries</a></li>
+    <li><a href="VersionsAndUpdates.html">Versions And Updates</a></li>
+    <li><a href="Windows.html">Windows</a></li>
+    </ul></details>
+    <a class="mod" href="../AggioCad/index.htm">AggioCad</a>
+    <p class="sec mods">Modules</p>
+    <a class="mod sub" href="../Dynalisp/index.htm">DynALisp</a>
+    <a class="mod sub" href="../LeeMac/index.htm">LeeMac</a>
+    <a class="mod news" href="../whats-new.html">What's New</a>
+    <a class="mod" href="../../AggioCad/Licence.htm">Licence</a>
+    </nav>
+
+    <div id="footer">
+        <p>Author: Samuel Martineau, Copyright &copy; 2026 &ndash; free software, see the <a href="../../AggioCad/Licence.htm">Licence</a></p>
+    </div>
+</body>
+</html>

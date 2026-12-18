@@ -44,6 +44,10 @@ carries only the rules of its work.</em></p>
 <td>Quick Draw, Quick Shape, the assemblies, the materials, the hatch presets, the groups, the previews of a hatch or the AggioCad data of an object</td>
 </tr>
 <tr>
+<td><a href="conventions/Catalogs.html">Catalogs</a></td>
+<td>The tool catalogs, their palettes, tools, components and sizes, or what shows them</td>
+</tr>
+<tr>
 <td><a href="conventions/Simulation.html">Simulation</a></td>
 <td>The simulation, its zones, its climates or what it shows</td>
 </tr>
@@ -381,6 +385,19 @@ startup.</em></p>
 before changing Quick Draw, Quick Shape, the assemblies, the materials, the
 hatch presets, the groups, the previews of a hatch or the AggioCad data of an
 object.</p>
+<h2 id="catalogs">Catalogs</h2>
+<ul>
+<li>The tool palette, the Gallery and the Components and Library tabs of the
+  Manager show the <strong>tool catalogs</strong>, AggioCad's replacement of the Tool
+  Palettes, Detail Component Manager and Content Browser of AutoCAD
+  Architecture: folders of CSV files read by column name
+  (<code>Installer\Core\Data\Catalog.cs</code>), never a database.</li>
+<li>A component is a preset of a drawing tool with a table of sizes; the catalogs
+  are layered (AggioCad, the office, the user), and AggioCad writes only the
+  user's layer.</li>
+</ul>
+<p>The rest: <a href="conventions/Catalogs.html">Conventions/Catalogs.md</a>, read before changing the
+tool catalogs, their palettes, tools, components and sizes, or what shows them.</p>
 <h2 id="simulation">Simulation</h2>
 <ul>
 <li>The simulation of a 2D detail (<code>Agl-Simulation</code>) follows the methods of the
@@ -885,6 +902,7 @@ read before changing a spell dictionary.</p>
     <a class="mod" href="readme.html">Read me</a>
     <details class="top" open><summary>Conventions</summary><ul>
     <li class="on"><a href="conventions.html" aria-current="page">Core</a></li>
+    <li><a href="conventions/Catalogs.html">Catalogs</a></li>
     <li><a href="conventions/Claude.html">Claude</a></li>
     <li><a href="conventions/Docs.html">Docs</a></li>
     <li><a href="conventions/Modules.html">Modules</a></li>

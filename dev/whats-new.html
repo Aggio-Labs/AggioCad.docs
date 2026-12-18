@@ -21,6 +21,27 @@
 <p>Every change merged, newest first: each pull request and what it changed. What the users see of them is in the <a href="../AggioCad/Core/Agl-WhatsNew.htm">What's New</a> of the User Guide.</p>
 <div class="devnews">
 <h2>Next</h2>
+<h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/126">#126</a> Add the tool catalogs and the tool palette</h3>
+<ul>
+<li>Core: <code>Catalog.cs</code> reads the tool catalogs (palettes, tools, components,
+  sizes) from CSV folders by column name, layered AggioCad, office, user</li>
+<li>A component is a Quick Shape or Quick Draw preset with a table of sizes;
+  <code>Catalog.Apply</code> puts a size over the preset row</li>
+<li><code>Res/Catalogs/AggioCad</code>: the first catalog, built from the presets shipped;
+  <code>Conventions/Catalogs.md</code></li>
+<li>Tool palette (<code>Agl-ToolPalette</code>, alias TLP): a <code>PaletteSet</code> of AutoCAD
+  (<code>Installer/Windows/ToolPalette.cs</code>, <code>Theme.ApplyTo</code>) with search, a pill per
+  palette and a tile per tool, previews made by the Lisp
+  (<code>Apps/Draw/Agl-ToolPalette.lsp</code>); a click sends <code>(Agl:ToolRun id size)</code></li>
+<li>Core: <code>Agl:CatalogTools</code>, <code>Agl:CatalogRun</code> (<code>Catalog.Overrides</code>,
+  <code>Catalog.PresetOf</code>), <code>Agl:CatalogProblems</code></li>
+<li>Quick Draw: <code>Agl:QuickDrawBandOpts</code> gave <code>T</code> for the end angle, miter limit,
+  lap and joints of a preset with Custom band settings (<code>(and on value)</code>), so
+  Linear and Offset stopped with <em>bad argument type: numberp: T</em></li>
+<li>Aliases: the user copy of <code>Aliases.csv</code> gets the new default aliases
+  (<code>Agl:AliasRows</code>/<code>Agl:AliasRead</code>, <code>Aliases.Rows</code>/<code>Read</code>); a default alias the
+  user removed is written as a row with an empty command, so it stays removed</li>
+</ul>
 <h3><a class="num" href="https://github.com/Aggio-Labs/AggioCad.bundle/pull/128">#128</a> Import the rulesets with no bypass</h3>
 <ul>
 <li>Conventions, <em>Rules of GitHub</em>: no bypass of <code>main.json</code>, since no workflow
@@ -1339,6 +1360,7 @@
     <a class="mod" href="readme.html">Read me</a>
     <details class="top"><summary>Conventions</summary><ul>
     <li><a href="conventions.html">Core</a></li>
+    <li><a href="conventions/Catalogs.html">Catalogs</a></li>
     <li><a href="conventions/Claude.html">Claude</a></li>
     <li><a href="conventions/Docs.html">Docs</a></li>
     <li><a href="conventions/Modules.html">Modules</a></li>
